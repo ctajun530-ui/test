@@ -373,9 +373,7 @@
   const BR=t=>E(t).replace(/\n/g,'<br>');
   const $=id=>document.getElementById(id);
   const li=a=>(a||[]).map(x=>`<li>${E(x)}</li>`).join('');
-  var INQ='';
   function render(c){
-    INQ=c.inquiryUrl||'';
     const h=c.hero||{},g=c.greeting||{},p=c.profile||{},k=c.contact||{};
     $('c-hero-h').innerHTML=`${E(h.line1)}<br><em>${E(h.line2)}</em><br>${E(h.line3)}`;
     $('c-hero-d').textContent=h.desc||'';
@@ -405,11 +403,13 @@
   f.addEventListener('submit',async e=>{
     e.preventDefault();
     const tel=document.getElementById('c-phone').textContent;
-    if(!INQ){msg(`온라인 접수 준비 중입니다. 전화(${tel})로 문의해 주세요.`,false);return}
     btn.disabled=true;btn.textContent='보내는 중…';
     try{
-      await fetch(INQ,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))});
-      f.reset();msg('상담 신청이 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.',true);
+      const r=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+      const d=await r.json().catch(()=>({}));
+      if(d.ok){f.reset();msg('상담 신청이 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.',true)}
+      else if(d.error==='too_many')msg(`잠시 후 다시 시도하시거나 전화(${tel})로 문의해 주세요.`,false);
+      else throw 0;
     }catch(err){msg(`전송하지 못했습니다. 전화(${tel})로 문의해 주세요.`,false)}
     finally{btn.disabled=false;btn.textContent='상담 신청하기'}
   });
