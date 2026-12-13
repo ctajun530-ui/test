@@ -419,8 +419,9 @@ async function smsStatus(){
     if(d.on)h=`✅ 문자 인증 켜짐 · 발신번호 <b>${E(d.sender)}</b> · 오늘 발송 ${d.today}/${d.max}건`;
     else h=`문자 인증 꺼짐 · Railway Variables에 빠진 값: <b>${E((d.missing||[]).join(', '))}</b>`;
     if(d.balance!=null)h+=`<br>솔라피 잔액 <b>${won(d.balance)}원</b>${d.point?` · 포인트 ${won(d.point)}`:''}`;
-    else if(d.balanceError)h+=`<br>솔라피 연결 오류: ${E(d.balanceError)} (API Key·Secret을 확인해 주세요)`;
-    n.innerHTML=h;n.classList.toggle('ok',!!d.on&&!d.balanceError);
+    const noPerm=/권한|cash:read|permission/i.test(d.balanceError||'');
+    if(d.balance==null&&d.balanceError)h+=noPerm?'<br><span style="opacity:.8">잔액은 표시되지 않습니다 (API Key에 잔액 조회 권한 없음 · 문자 발송에는 영향 없음)</span>':`<br>솔라피 연결 오류: ${E(d.balanceError)} (API Key·Secret을 확인해 주세요)`;
+    n.innerHTML=h;n.classList.toggle('ok',!!d.on&&(!d.balanceError||noPerm));
   }catch(e){n.textContent='상태를 확인하지 못했습니다.'}
 }
 try{$('smsTo').value=localStorage.getItem('choitax-sms-to')||''}catch(e){}
@@ -431,7 +432,7 @@ $('smsTestBtn').addEventListener('click',async()=>{
   b.disabled=true;b.textContent='보내는 중…';o.style.color='';o.textContent='';
   try{const d=await (await fetch('/api/sms/admin/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to})})).json();
     if(d.ok){o.style.color='#059669';o.textContent=`✓ ${d.to}로 보냈습니다. 1분 안에 문자가 오는지 확인해 주세요.${d.statusMessage?' (솔라피: '+d.statusMessage+')':''} 안 오면 솔라피 콘솔의 발송 내역에서 결과를 확인하세요.`;smsStatus()}
-    else{o.style.color='#dc2626';o.textContent='보내지 못했습니다: '+(d.error||'알 수 없는 오류')+(d.code&&d.code!==d.error?` [${d.code}]`:'')}
+    else{o.style.color='#dc2626';const ipErr=/허용되지 않은 IP/.test(d.error||'');o.textContent='보내지 못했습니다: '+(d.error||'알 수 없는 오류')+(d.code&&d.code!==d.error?` [${d.code}]`:'')+(ipErr?' → 솔라피 콘솔의 API Key 설정에서 허용 IP 제한을 해제해 주세요.':'')}
   }catch(e){o.style.color='#dc2626';o.textContent='서버에 연결하지 못했습니다.'}
   finally{b.disabled=false;b.textContent='테스트 문자 보내기'}
 });
