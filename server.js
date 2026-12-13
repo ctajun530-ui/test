@@ -36,6 +36,49 @@ function saveInquiries() {
 }
 const clip = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 
+// ===== 문자 인증 (솔라피) =====
+// Railway 환경변수 SOLAPI_API_KEY, SOLAPI_API_SECRET, SOLAPI_SENDER(솔라피에 등록한 발신번호)를 넣으면
+// 상담 신청 전에 휴대폰 문자 인증을 받습니다. 셋 중 하나라도 없으면 인증 없이 접수됩니다.
+const SMS_KEY = process.env.SOLAPI_API_KEY || '';
+const SMS_SECRET = process.env.SOLAPI_API_SECRET || '';
+const SMS_FROM = String(process.env.SOLAPI_SENDER || '').replace(/\D/g, '');
+const SMS_API = process.env.SOLAPI_API_BASE || 'https://api.solapi.com';
+const SMS_ON = !!(SMS_KEY && SMS_SECRET && SMS_FROM);
+const SMS_DAILY_MAX = Number(process.env.SMS_DAILY_MAX || 100);   // 하루 최대 발송 건수 (요금 보호)
+const CODE_TTL = 3 * 60e3, VERIFIED_TTL = 20 * 60e3;
+const normTel = (t) => String(t || '').replace(/\D/g, '');
+const isMobile = (t) => /^01[016789]\d{7,8}$/.test(t);
+const fmtTel = (t) => t.length === 11 ? `${t.slice(0, 3)}-${t.slice(3, 7)}-${t.slice(7)}` : `${t.slice(0, 3)}-${t.slice(3, 6)}-${t.slice(6)}`;
+const codes = new Map();      // 전화번호 -> { hash, exp, tries, sentAt[] }
+const verified = new Map();   // 인증표 -> { tel, exp }
+let smsDay = '', smsCount = 0;
+const hashCode = (tel, code) => crypto.createHmac('sha256', SECRET).update(tel + ':' + code).digest('hex');
+function recent(list, ms) { const now = Date.now(); return (list || []).filter((t) => now - t < ms); }
+async function sendSms(to, text) {
+  const date = new Date().toISOString();
+  const salt = crypto.randomBytes(16).toString('hex');
+  const signature = crypto.createHmac('sha256', SMS_SECRET).update(date + salt).digest('hex');
+  const r = await fetch(`${SMS_API}/messages/v4/send`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `HMAC-SHA256 apiKey=${SMS_KEY}, date=${date}, salt=${salt}, signature=${signature}`,
+    },
+    body: JSON.stringify({ message: { to, from: SMS_FROM, text } }),
+    signal: AbortSignal.timeout(10000),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || d.errorCode) throw new Error(d.errorMessage || d.errorCode || `HTTP ${r.status}`);
+  return d;
+}
+// 오래된 인증 기록 정리
+setInterval(() => {
+  const now = Date.now();
+  for (const [k, v] of codes) if (now - Math.max(v.exp, ...(v.sentAt.length ? v.sentAt : [0])) > 3600e3) codes.delete(k);
+  for (const [k, v] of verified) if (v.exp < now) verified.delete(k);
+}, 10 * 60e3).unref();
+const smsIps = new Map();
+
 // ===== 텔레그램 알림 =====
 // Railway 환경변수 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID 를 넣으면 상담 접수 시 텔레그램으로 알려줍니다.
 // TELEGRAM_CHAT_ID 는 쉼표로 여러 개 넣을 수 있습니다 (예: 대표님, 직원).
@@ -62,7 +105,7 @@ async function notify(text) {
 function inquiryText(x, host) {
   const when = new Date(x.at).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(0, 16);
   return `📩 새 상담 접수\n\n` +
-    `성함/상호: ${x.name}\n연락처: ${x.tel}\n상담분야: ${x.type || '-'}\n접수: ${when}\n\n` +
+    `성함/상호: ${x.name}\n연락처: ${x.tel}${x.verified ? ' (문자 인증됨)' : ''}\n상담분야: ${x.type || '-'}\n접수: ${when}\n\n` +
     `${x.msg ? x.msg.slice(0, 1500) : '(문의 내용 없음)'}` +
     (host ? `\n\n관리자: https://${host}/admin` : '');
 }
@@ -161,16 +204,75 @@ async function api(req, res, p) {
     setSession(req, res, newToken(), SESSION_HOURS * 3600);
     return json(res, 200, { ok: true });
   }
+  // 홈페이지 설정 (누구나): 문자 인증 사용 여부
+  if (p === '/api/config' && req.method === 'GET') {
+    return json(res, 200, { ok: true, sms: SMS_ON });
+  }
+  // 인증번호 보내기
+  if (p === '/api/sms/send' && req.method === 'POST') {
+    if (!SMS_ON) return json(res, 400, { ok: false, error: 'off' });
+    const tel = normTel((await readBody(req)).tel);
+    if (!isMobile(tel)) return json(res, 400, { ok: false, error: 'tel' });
+    const ip = clientIp(req);
+    const ipList = recent(smsIps.get(ip), 3600e3);
+    if (ipList.length >= 5) return json(res, 429, { ok: false, error: 'too_many' });
+    const c = codes.get(tel) || { sentAt: [] };
+    c.sentAt = recent(c.sentAt, 3600e3);
+    const last = c.sentAt[c.sentAt.length - 1];
+    if (last && Date.now() - last < 60e3) return json(res, 429, { ok: false, error: 'wait', wait: Math.ceil((60e3 - (Date.now() - last)) / 1000) });
+    if (c.sentAt.length >= 5) return json(res, 429, { ok: false, error: 'too_many' });
+    const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+    if (day !== smsDay) { smsDay = day; smsCount = 0; }
+    if (smsCount >= SMS_DAILY_MAX) return json(res, 503, { ok: false, error: 'daily' });
+    const code = String(crypto.randomInt(0, 1e6)).padStart(6, '0');
+    try {
+      await sendSms(tel, `[세무사최주은사무소] 인증번호 [${code}]를 입력해 주세요. (3분 이내)`);
+    } catch (e) {
+      console.error('인증문자 발송 실패', e.message);
+      return json(res, 502, { ok: false, error: 'send' });
+    }
+    smsCount++;
+    ipList.push(Date.now()); smsIps.set(ip, ipList);
+    c.sentAt.push(Date.now());
+    Object.assign(c, { hash: hashCode(tel, code), exp: Date.now() + CODE_TTL, tries: 0 });
+    codes.set(tel, c);
+    return json(res, 200, { ok: true, ttl: CODE_TTL / 1000 });
+  }
+  // 인증번호 확인
+  if (p === '/api/sms/verify' && req.method === 'POST') {
+    if (!SMS_ON) return json(res, 400, { ok: false, error: 'off' });
+    const d = await readBody(req);
+    const tel = normTel(d.tel), code = String(d.code || '').replace(/\D/g, '');
+    const c = codes.get(tel);
+    if (!c || !c.hash) return json(res, 400, { ok: false, error: 'none' });
+    if (c.exp < Date.now()) { c.hash = null; return json(res, 400, { ok: false, error: 'expired' }); }
+    if (c.tries >= 5) { c.hash = null; return json(res, 400, { ok: false, error: 'tries' }); }
+    c.tries++;
+    const a = Buffer.from(hashCode(tel, code)), b = Buffer.from(c.hash);
+    if (code.length !== 6 || !crypto.timingSafeEqual(a, b)) return json(res, 400, { ok: false, error: 'wrong', left: 5 - c.tries });
+    c.hash = null;
+    const vt = crypto.randomBytes(24).toString('hex');
+    verified.set(vt, { tel, exp: Date.now() + VERIFIED_TTL });
+    return json(res, 200, { ok: true, token: vt });
+  }
+
   // 홈페이지 상담 신청 (누구나)
   if (p === '/api/inquiry' && req.method === 'POST') {
     const d = await readBody(req);
     if (d.website) return json(res, 200, { ok: true });            // 스팸 방지용 숨은 칸
     const name = clip(d.name, 80), tel = clip(d.tel, 40);
     if (!name || !tel) return json(res, 400, { ok: false, error: 'required' });
+    let telOut = tel, phoneVerified = false;
+    if (SMS_ON) {
+      const v = verified.get(String(d.vtoken || ''));
+      if (!v || v.exp < Date.now() || v.tel !== normTel(tel)) return json(res, 400, { ok: false, error: 'verify' });
+      verified.delete(String(d.vtoken));
+      telOut = fmtTel(v.tel); phoneVerified = true;
+    }
     if (tooManyPosts(clientIp(req))) return json(res, 429, { ok: false, error: 'too_many' });
     const item = {
       id: crypto.randomUUID(), at: new Date().toISOString(),
-      name, tel, type: clip(d.type, 40), msg: clip(d.msg, 3000), status: '접수', memo: '',
+      name, tel: telOut, type: clip(d.type, 40), msg: clip(d.msg, 3000), status: '접수', memo: '', verified: phoneVerified,
     };
     inquiries.push(item);
     await saveInquiries();
@@ -182,7 +284,7 @@ async function api(req, res, p) {
   if (p.startsWith('/api/inquiries')) {
     if (!validToken(cookies(req).admin_session)) return json(res, 401, { ok: false, error: 'login' });
     if (p === '/api/inquiries' && req.method === 'GET') {
-      return json(res, 200, { ok: true, persistent: !!VOLUME, list: inquiries.slice().reverse() });
+      return json(res, 200, { ok: true, persistent: !!VOLUME, sms: SMS_ON, smsToday: smsDay === new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }) ? smsCount : 0, smsMax: SMS_DAILY_MAX, list: inquiries.slice().reverse() });
     }
     if (p === '/api/inquiries.csv' && req.method === 'GET') {
       const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
@@ -289,6 +391,7 @@ http.createServer((req, res) => {
 }).listen(PORT, () => {
   console.log(`홈페이지 서버 실행: 포트 ${PORT}`);
   if (!PASSWORD) console.warn('경고: ADMIN_PASSWORD 환경변수가 없어 관리자 로그인이 잠겨 있습니다.');
+  console.log(SMS_ON ? `문자 인증: 켜짐 (발신번호 ${SMS_FROM})` : '문자 인증: 꺼짐 (SOLAPI_API_KEY, SOLAPI_API_SECRET, SOLAPI_SENDER 필요)');
   console.log(TG_TOKEN && TG_CHATS.length ? `텔레그램 알림: 켜짐 (${TG_CHATS.length}명)` : '텔레그램 알림: 꺼짐 (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID 필요)');
   console.log(VOLUME ? `상담 접수 저장 위치: ${INQ_FILE}` : '경고: Railway 볼륨이 없어 재배포하면 상담 접수 내역이 사라집니다.');
 });

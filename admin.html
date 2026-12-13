@@ -116,6 +116,7 @@
         <div class="row-h"><div><h2>상담 접수</h2><p class="hint">홈페이지 상담 신청 양식으로 들어온 내역입니다. 처리상태와 메모는 바로 저장되고, 1분마다 새 접수를 확인합니다.</p></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn b-ghost" type="button" id="inqReload">새로고침</button><a class="btn b-line" href="/api/inquiries.csv" style="text-decoration:none;display:inline-flex;align-items:center">엑셀(CSV) 내려받기</a></div></div>
         <div class="note" id="inqWarn" hidden>⚠ 서버에 저장 공간(볼륨)이 연결되지 않았습니다. 지금은 접수가 되지만, 홈페이지를 다시 배포하면 접수 내역이 사라집니다. Railway에서 볼륨을 연결해 주세요.</div>
+        <p class="hint" id="smsState" style="margin:-4px 0 12px"></p>
         <div class="inq-bar" id="inqFlt"></div>
         <div class="inq-bar"><input type="text" id="inqQ" placeholder="이름, 연락처, 내용, 메모로 검색" aria-label="상담 검색"></div>
         <div id="inqList"></div>
@@ -334,7 +335,7 @@ async function inqLoad(quiet){
     const r=await fetch('/api/inquiries',{cache:'no-store'});
     if(r.status===401){location.reload();return}
     const d=await r.json();if(!d.ok)throw 0;
-    INQ=d.list||[];$('inqWarn').hidden=!!d.persistent;
+    INQ=d.list||[];$('inqWarn').hidden=!!d.persistent;$('smsState').textContent=d.sms?`휴대폰 문자 인증 켜짐 · 오늘 발송 ${d.smsToday}/${d.smsMax}건`:'휴대폰 문자 인증 꺼짐 (Railway에 솔라피 환경변수를 넣으면 켜집니다)';
     inqDraw();tabBadge();
   }catch(e){if(!quiet)$('inqList').innerHTML='<div class="empty">접수 내역을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>'}
 }
@@ -344,7 +345,7 @@ function inqDraw(){
   const q=$('inqQ').value.trim().toLowerCase();
   const L=INQ.filter(x=>(iflt==='전체'||x.status===iflt)&&(!q||[x.name,x.tel,x.type,x.msg,x.memo].join(' ').toLowerCase().includes(q)));
   $('inqList').innerHTML=L.length?L.map(x=>`<div class="inq s-${E(x.status)}" data-id="${E(x.id)}">
-    <div class="hd"><span class="nm">${E(x.name)}</span><a class="tl" href="tel:${E(String(x.tel).replace(/[^0-9+]/g,''))}">${E(x.tel)}</a>${x.type?`<span class="ty">${E(x.type)}</span>`:''}<span class="at">${E(fmtAt(x.at))}</span></div>
+    <div class="hd"><span class="nm">${E(x.name)}</span><a class="tl" href="tel:${E(String(x.tel).replace(/[^0-9+]/g,''))}">${E(x.tel)}</a>${x.verified?'<span class="ty" style="background:#ecfdf5;color:#059669">문자 인증됨</span>':''}${x.type?`<span class="ty">${E(x.type)}</span>`:''}<span class="at">${E(fmtAt(x.at))}</span></div>
     <div class="ms">${E(x.msg)||'<span style="color:var(--muted)">(문의 내용 없음)</span>'}</div>
     <div class="ft"><select data-f="status" aria-label="처리상태">${ST.map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select>
     <input class="mm" data-f="memo" value="${E(x.memo)}" placeholder="메모 (예: 12/14 통화, 기장 견적 안내)" aria-label="메모">

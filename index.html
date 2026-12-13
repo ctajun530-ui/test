@@ -146,6 +146,13 @@
   .nt summary .pin{flex-shrink:0;font-size:12px;background:var(--blue);color:#fff;border-radius:6px;padding:2px 8px}
   .nt .bd{padding:0 8px 22px 118px;color:#4b5563;white-space:pre-line}
   @media(max-width:600px){.nt summary{flex-wrap:wrap;gap:6px}.nt .bd{padding-left:8px}}
+  .tel-row{display:flex;gap:8px}
+  .tel-row input{flex:1;min-width:0}
+  form .sms-btn{width:auto;margin-top:0;flex-shrink:0;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;padding:0 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:46px;white-space:nowrap}
+  form .sms-btn:disabled{opacity:.5;cursor:default}
+  .sms-timer{color:#dc2626;font-weight:700;margin-left:6px}
+  .sms-msg{font-size:14px;margin-top:8px;font-weight:600}
+  .tel-ok{background:#ecfdf5!important;border-color:#10b981!important}
   footer{background:#0a1633;color:#9ca3af;padding:50px 0;font-size:14px}
   footer .logo{color:#fff;margin-bottom:14px;display:block}
   footer p{line-height:1.9}
@@ -336,10 +343,17 @@
         <h3>온라인 상담 신청</h3>
         <form id="f">
           <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-          <div class="row">
+          <div>
             <div><label for="name">성함 / 상호</label><input id="name" name="name" required placeholder="홍길동"></div>
-            <div><label for="tel">연락처</label><input id="tel" name="tel" type="tel" required placeholder="010-0000-0000"></div>
+            <div><label for="tel">휴대폰 번호</label>
+              <div class="tel-row"><input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="010-0000-0000"><button type="button" class="sms-btn" id="smsSend" hidden>인증번호 받기</button></div>
+            </div>
           </div>
+          <div id="smsBox" hidden>
+            <label for="smsCode">인증번호 <span id="smsTimer" class="sms-timer"></span></label>
+            <div class="tel-row"><input id="smsCode" inputmode="numeric" autocomplete="one-time-code" placeholder="문자로 받은 6자리"><button type="button" class="sms-btn" id="smsOk">확인</button></div>
+          </div>
+          <p id="smsMsg" class="sms-msg" hidden role="status"></p>
           <label for="type">상담 분야</label>
           <select id="type" name="type">
             <option>기장대리</option><option>종합소득세·법인세 신고</option><option>양도소득세</option>
@@ -400,15 +414,47 @@
   }
   {
   const f=document.getElementById('f'),done=document.getElementById('done'),btn=f.querySelector('button[type=submit]');
+  const $=id=>document.getElementById(id);
   const msg=(t,ok)=>{done.textContent=t;done.style.color=ok?'var(--blue)':'#dc2626';done.hidden=false};
+  const smsMsg=(t,ok)=>{const m=$('smsMsg');m.textContent=t;m.style.color=ok?'#059669':'#dc2626';m.hidden=!t};
+  const digits=t=>String(t).replace(/\D/g,'');
+  let SMS=false,vtoken='',vtel='',timer=null;
+  fetch('/api/config',{cache:'no-store'}).then(r=>r.json()).then(d=>{SMS=!!d.sms;$('smsSend').hidden=!SMS}).catch(()=>{});
+  function resetVerify(){vtoken='';vtel='';$('tel').classList.remove('tel-ok');$('smsSend').textContent='인증번호 받기'}
+  $('tel').addEventListener('input',()=>{if(vtoken&&digits($('tel').value)!==vtel){resetVerify();smsMsg('번호가 바뀌어 다시 인증이 필요합니다.',false)}});
+  function countdown(sec){clearInterval(timer);const end=Date.now()+sec*1000;const tick=()=>{const l=Math.max(0,Math.round((end-Date.now())/1000));$('smsTimer').textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;if(!l){clearInterval(timer);if(!vtoken)smsMsg('인증 시간이 지났습니다. 인증번호를 다시 받아주세요.',false)}};tick();timer=setInterval(tick,1000)}
+  const SMSERR={tel:'휴대폰 번호(010으로 시작)를 정확히 입력해 주세요.',too_many:'인증 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',daily:'오늘 문자 인증이 많아 잠시 중단되었습니다. 전화로 문의해 주세요.',send:'문자를 보내지 못했습니다. 번호를 확인하시거나 전화로 문의해 주세요.',expired:'인증 시간이 지났습니다. 인증번호를 다시 받아주세요.',tries:'입력 횟수를 넘었습니다. 인증번호를 다시 받아주세요.',none:'먼저 인증번호를 받아주세요.'};
+  $('smsSend').addEventListener('click',async()=>{
+    const b=$('smsSend'),tel=digits($('tel').value);
+    if(!/^01[016789]\d{7,8}$/.test(tel))return smsMsg(SMSERR.tel,false);
+    b.disabled=true;
+    try{const d=await (await fetch('/api/sms/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tel})})).json();
+      if(d.ok){resetVerify();$('smsBox').hidden=false;$('smsCode').value='';$('smsCode').focus();countdown(d.ttl||180);smsMsg('인증번호를 보냈습니다. 문자를 확인해 주세요.',true);b.textContent='다시 받기'}
+      else smsMsg(d.error==='wait'?`${d.wait}초 후에 다시 받을 수 있습니다.`:(SMSERR[d.error]||SMSERR.send),false);
+    }catch(e){smsMsg(SMSERR.send,false)}
+    finally{b.disabled=false}
+  });
+  $('smsOk').addEventListener('click',async()=>{
+    const tel=digits($('tel').value),code=digits($('smsCode').value);
+    if(code.length!==6)return smsMsg('인증번호 6자리를 입력해 주세요.',false);
+    try{const d=await (await fetch('/api/sms/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tel,code})})).json();
+      if(d.ok){vtoken=d.token;vtel=tel;clearInterval(timer);$('smsBox').hidden=true;$('tel').classList.add('tel-ok');$('smsSend').textContent='인증 완료';smsMsg('✓ 휴대폰 인증이 완료되었습니다.',true)}
+      else{if(d.error==='wrong')$('smsCode').select();smsMsg(d.error==='wrong'?`인증번호가 맞지 않습니다. (남은 횟수 ${d.left}회)`:(SMSERR[d.error]||'인증하지 못했습니다.'),false)}
+    }catch(e){smsMsg('인증하지 못했습니다. 다시 시도해 주세요.',false)}
+  });
+  $('smsCode').addEventListener('input',e=>{const el=e.target,c=digits(el.value).slice(0,6);if(el.value!==c)el.value=c});
+  $('smsCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('smsOk').click()}});
   f.addEventListener('submit',async e=>{
     e.preventDefault();
     const tel=document.getElementById('c-phone').textContent;
+    if(SMS&&!vtoken){smsMsg('상담 신청 전에 휴대폰 인증을 해주세요.',false);$('smsSend').focus();return}
     btn.disabled=true;btn.textContent='보내는 중…';
     try{
-      const r=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+      const body=Object.fromEntries(new FormData(f));if(vtoken)body.vtoken=vtoken;
+      const r=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
       const d=await r.json().catch(()=>({}));
-      if(d.ok){f.reset();msg('상담 신청이 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.',true)}
+      if(d.ok){f.reset();resetVerify();smsMsg('',true);msg('상담 신청이 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.',true)}
+      else if(d.error==='verify'){resetVerify();smsMsg('인증이 만료되었습니다. 다시 인증해 주세요.',false)}
       else if(d.error==='too_many')msg(`잠시 후 다시 시도하시거나 전화(${tel})로 문의해 주세요.`,false);
       else throw 0;
     }catch(err){msg(`전송하지 못했습니다. 전화(${tel})로 문의해 주세요.`,false)}
