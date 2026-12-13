@@ -179,6 +179,24 @@
     </section>
 
     <section class="panel" data-t="저장 설정">
+      <div class="card" id="tgCard">
+        <h2>텔레그램 알림</h2>
+        <p class="hint">상담이 접수되면 텔레그램으로 바로 알려드립니다. 설정은 Railway 환경변수에 넣습니다.</p>
+        <div class="note" id="tgState">확인 중…</div>
+        <ol class="steps">
+          <li>텔레그램에서 <b>@BotFather</b>를 찾아 대화창에 <b>/newbot</b>을 보내고, 봇 이름과 아이디(끝이 bot)를 정합니다.</li>
+          <li>BotFather가 알려준 <b>토큰</b>(숫자:영문 형태)을 Railway 서비스 <b>Variables</b>에 <code>TELEGRAM_BOT_TOKEN</code> 이름으로 넣습니다. 다시 배포될 때까지 1~2분 기다립니다.</li>
+          <li>방금 만든 봇과의 대화창을 열어 <b>시작(Start)</b>을 누르거나 아무 말이나 보냅니다.</li>
+          <li>아래 <b>내 채팅 ID 찾기</b>를 눌러 나온 숫자를 Railway <b>Variables</b>에 <code>TELEGRAM_CHAT_ID</code> 이름으로 넣습니다. 직원도 받으려면 쉼표로 이어 적습니다 (예: 123,456).</li>
+          <li>다시 배포된 뒤 <b>테스트 알림 보내기</b>로 확인합니다.</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn b-ghost" type="button" id="tgFind">내 채팅 ID 찾기</button>
+          <button class="btn b-main" type="button" id="tgTest">테스트 알림 보내기</button>
+          <button class="btn b-ghost" type="button" id="tgRe">상태 다시 확인</button>
+        </div>
+        <div id="tgOut" style="margin-top:14px"></div>
+      </div>
       <div class="card">
         <h2>GitHub 저장 설정</h2>
         <p class="hint">'홈페이지에 저장'을 누르면 고친 내용이 GitHub 저장소의 content.json 파일에 저장되고, 홈페이지가 그 내용을 읽어 보여줍니다. 처음 한 번만 설정하면 이 브라우저에 기억됩니다.</p>
@@ -257,7 +275,7 @@ async function boot(){
   if(d&&store.get(DRAFT+'-dirty')){C=d;dirty=true}
   else{try{C=await loadRemote()}catch(e){C=d||{};toast('홈페이지 내용을 불러오지 못했습니다')}dirty=false}
   C.notices??=[];C.services??=[];C.profile??={};C.contact??={};C.hero??={};C.greeting??={};
-  fill();setState();cfgFill();inqLoad();
+  fill();setState();cfgFill();inqLoad();tgStatus();
 }
 
 /* simple fields */
@@ -354,6 +372,33 @@ $('inqList').addEventListener('click',async e=>{
   if(await inqSend(id,'DELETE')){INQ=INQ.filter(v=>v.id!==id);inqDraw();tabBadge();toast('삭제했습니다')}
 });
 setInterval(()=>{if(document.hidden)return;const a=document.activeElement;if(a&&$('inqList').contains(a))return;inqLoad(true)},60000);
+
+/* ===== 텔레그램 ===== */
+const tgSet=(t,ok)=>{const n=$('tgState');n.innerHTML=t;n.classList.toggle('ok',!!ok)};
+async function tgStatus(){
+  try{const d=await (await fetch('/api/telegram/status',{cache:'no-store'})).json();
+    if(!d.token)tgSet('아직 설정되지 않았습니다. 아래 순서대로 진행해 주세요.');
+    else if(!d.tokenValid)tgSet(`봇 토큰이 맞지 않습니다. TELEGRAM_BOT_TOKEN 값을 다시 확인해 주세요. (${E(d.error||'')})`);
+    else if(!d.chats)tgSet(`봇 <b>@${E(d.bot)}</b> 연결됨. 이제 봇에게 메시지를 보낸 뒤 <b>내 채팅 ID 찾기</b>를 눌러주세요.`);
+    else tgSet(`✅ 알림 켜짐: 봇 <b>@${E(d.bot)}</b> → ${d.chats}명에게 보냅니다.`,true);
+  }catch(e){tgSet('상태를 확인하지 못했습니다.')}
+}
+$('tgRe').addEventListener('click',tgStatus);
+$('tgFind').addEventListener('click',async()=>{
+  $('tgOut').innerHTML='';
+  try{const d=await (await fetch('/api/telegram/find-chat',{method:'POST'})).json();
+    if(d.error==='no_token')return toast('먼저 TELEGRAM_BOT_TOKEN을 넣고 다시 배포해 주세요');
+    if(!d.ok)return toast('찾지 못했습니다: '+(d.error||''));
+    if(!d.chats.length)return toast('찾은 대화가 없습니다. 봇에게 메시지를 보낸 뒤 다시 눌러주세요');
+    $('tgOut').innerHTML=d.chats.map(c=>`<div class="keybox" style="margin-top:8px"><input type="text" readonly value="${E(c.id)}" aria-label="채팅 ID"><span style="align-self:center;color:var(--muted)">${E(c.name)}</span><button class="btn b-ghost" type="button" data-cp="${E(c.id)}">복사</button></div>`).join('')+'<p class="hint" style="margin-top:8px">이 숫자를 Railway Variables의 TELEGRAM_CHAT_ID에 넣어주세요.</p>';
+  }catch(e){toast('찾지 못했습니다')}
+});
+$('tgOut').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.cp);toast('복사했습니다')}catch(err){toast('복사하지 못했습니다')}});
+$('tgTest').addEventListener('click',async()=>{
+  try{const d=await (await fetch('/api/telegram/test',{method:'POST'})).json();
+    toast(d.ok?`텔레그램으로 보냈습니다 (${d.sent}명)`:(d.errors||[]).includes('not_configured')?'아직 텔레그램 설정이 끝나지 않았습니다':'보내지 못했습니다: '+((d.errors||[])[0]||''))}
+  catch(e){toast('보내지 못했습니다')}
+});
 
 /* preview */
 $('bPrev').addEventListener('click',()=>{store.set(DRAFT,C);const w=window.open('index.html#preview','_blank');if(!w)location.href='index.html#preview'});

@@ -36,6 +36,37 @@ function saveInquiries() {
 }
 const clip = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 
+// ===== 텔레그램 알림 =====
+// Railway 환경변수 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID 를 넣으면 상담 접수 시 텔레그램으로 알려줍니다.
+// TELEGRAM_CHAT_ID 는 쉼표로 여러 개 넣을 수 있습니다 (예: 대표님, 직원).
+const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
+const TG_CHATS = String(process.env.TELEGRAM_CHAT_ID || '').split(',').map((x) => x.trim()).filter(Boolean);
+const TG_API = process.env.TELEGRAM_API_BASE || 'https://api.telegram.org';
+async function tg(method, body) {
+  const r = await fetch(`${TG_API}/bot${TG_TOKEN}/${method}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}),
+    signal: AbortSignal.timeout(10000),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!d.ok) throw new Error(d.description || `HTTP ${r.status}`);
+  return d.result;
+}
+async function notify(text) {
+  if (!TG_TOKEN || !TG_CHATS.length) return { sent: 0, errors: ['not_configured'] };
+  const out = { sent: 0, errors: [] };
+  await Promise.all(TG_CHATS.map((chat_id) => tg('sendMessage', { chat_id, text, disable_web_page_preview: true })
+    .then(() => { out.sent++; })
+    .catch((e) => { out.errors.push(e.message); console.error('텔레그램 알림 실패', chat_id, e.message); })));
+  return out;
+}
+function inquiryText(x, host) {
+  const when = new Date(x.at).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(0, 16);
+  return `📩 새 상담 접수\n\n` +
+    `성함/상호: ${x.name}\n연락처: ${x.tel}\n상담분야: ${x.type || '-'}\n접수: ${when}\n\n` +
+    `${x.msg ? x.msg.slice(0, 1500) : '(문의 내용 없음)'}` +
+    (host ? `\n\n관리자: https://${host}/admin` : '');
+}
+
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
@@ -71,6 +102,7 @@ function cookies(req) {
   return out;
 }
 const isHttps = (req) => req.headers['x-forwarded-proto'] === 'https';
+const publicHost = (req) => { const h = String(req.headers['x-forwarded-host'] || req.headers.host || ''); return /^[a-z0-9.-]+(:\d+)?$/i.test(h) && !/^(localhost|127\.)/.test(h) ? h : ''; };
 function setSession(req, res, value, maxAge) {
   res.setHeader('Set-Cookie',
     `admin_session=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${isHttps(req) ? '; Secure' : ''}`);
@@ -136,11 +168,13 @@ async function api(req, res, p) {
     const name = clip(d.name, 80), tel = clip(d.tel, 40);
     if (!name || !tel) return json(res, 400, { ok: false, error: 'required' });
     if (tooManyPosts(clientIp(req))) return json(res, 429, { ok: false, error: 'too_many' });
-    inquiries.push({
+    const item = {
       id: crypto.randomUUID(), at: new Date().toISOString(),
       name, tel, type: clip(d.type, 40), msg: clip(d.msg, 3000), status: '접수', memo: '',
-    });
+    };
+    inquiries.push(item);
     await saveInquiries();
+    notify(inquiryText(item, publicHost(req))).catch(() => {});   // 기다리지 않음: 알림이 늦어도 접수는 바로 완료
     return json(res, 200, { ok: true });
   }
 
@@ -179,6 +213,32 @@ async function api(req, res, p) {
       return json(res, 200, { ok: true });
     }
     return json(res, 405, { ok: false });
+  }
+  // 텔레그램 설정 확인·테스트 (관리자만)
+  if (p.startsWith('/api/telegram/')) {
+    if (!validToken(cookies(req).admin_session)) return json(res, 401, { ok: false, error: 'login' });
+    if (p === '/api/telegram/status' && req.method === 'GET') {
+      let bot = null;
+      if (TG_TOKEN) { try { bot = (await tg('getMe')).username; } catch (e) { return json(res, 200, { ok: true, token: true, tokenValid: false, chats: TG_CHATS.length, error: e.message }); } }
+      return json(res, 200, { ok: true, token: !!TG_TOKEN, tokenValid: !!bot, bot, chats: TG_CHATS.length });
+    }
+    if (p === '/api/telegram/find-chat' && req.method === 'POST') {
+      if (!TG_TOKEN) return json(res, 200, { ok: false, error: 'no_token' });
+      try {
+        const ups = await tg('getUpdates', { limit: 50 });
+        const seen = new Map();
+        for (const u of ups) {
+          const c = (u.message || u.edited_message || u.channel_post || {}).chat;
+          if (c) seen.set(String(c.id), { id: String(c.id), name: [c.first_name, c.last_name].filter(Boolean).join(' ') || c.title || c.username || '' });
+        }
+        return json(res, 200, { ok: true, chats: [...seen.values()] });
+      } catch (e) { return json(res, 200, { ok: false, error: e.message }); }
+    }
+    if (p === '/api/telegram/test' && req.method === 'POST') {
+      const r = await notify('✅ 세무사최주은사무소 홈페이지 텔레그램 알림 테스트입니다.\n상담이 접수되면 이렇게 알려드립니다.');
+      return json(res, 200, { ok: r.sent > 0, sent: r.sent, errors: r.errors });
+    }
+    return json(res, 404, { ok: false });
   }
   if (p === '/api/logout' && req.method === 'POST') {
     setSession(req, res, '', 0);
@@ -229,5 +289,6 @@ http.createServer((req, res) => {
 }).listen(PORT, () => {
   console.log(`홈페이지 서버 실행: 포트 ${PORT}`);
   if (!PASSWORD) console.warn('경고: ADMIN_PASSWORD 환경변수가 없어 관리자 로그인이 잠겨 있습니다.');
+  console.log(TG_TOKEN && TG_CHATS.length ? `텔레그램 알림: 켜짐 (${TG_CHATS.length}명)` : '텔레그램 알림: 꺼짐 (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID 필요)');
   console.log(VOLUME ? `상담 접수 저장 위치: ${INQ_FILE}` : '경고: Railway 볼륨이 없어 재배포하면 상담 접수 내역이 사라집니다.');
 });
