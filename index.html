@@ -138,6 +138,14 @@
   .map-bar .nv{background:#03c75a;color:#fff}
   .map-bar .rt{border:1px solid #03c75a;color:#03a94d}
 
+  .nt-list{max-width:860px;margin:0 auto;border-top:2px solid var(--navy)}
+  .nt{border-bottom:1px solid var(--line)}
+  .nt summary{display:flex;gap:18px;align-items:baseline;padding:20px 8px;cursor:pointer;list-style:none;font-weight:600;font-size:17px;color:var(--navy)}
+  .nt summary::-webkit-details-marker{display:none}
+  .nt summary time{flex-shrink:0;font-size:14px;font-weight:500;color:var(--muted);width:92px}
+  .nt summary .pin{flex-shrink:0;font-size:12px;background:var(--blue);color:#fff;border-radius:6px;padding:2px 8px}
+  .nt .bd{padding:0 8px 22px 118px;color:#4b5563;white-space:pre-line}
+  @media(max-width:600px){.nt summary{flex-wrap:wrap;gap:6px}.nt .bd{padding-left:8px}}
   footer{background:#0a1633;color:#9ca3af;padding:50px 0;font-size:14px}
   footer .logo{color:#fff;margin-bottom:14px;display:block}
   footer p{line-height:1.9}
@@ -179,6 +187,7 @@
         <li><a href="#services">업무분야</a></li>
         <li><a href="#profile">세무사 소개</a></li>
         <li><a href="#process">상담절차</a></li>
+        <li id="nav-notice" hidden><a href="#notice">공지사항</a></li>
         <li><a href="#contact" class="nav-cta">상담문의</a></li>
       </ul>
     </nav>
@@ -191,8 +200,8 @@
   <div class="wrap">
     <div class="hero-text">
       <span class="eyebrow">DAEGU TAX ACCOUNTANT</span>
-      <h1>사업의 모든 순간,<br><em>믿을 수 있는</em><br>세무 파트너</h1>
-      <p>대구 세무사최주은사무소는 대표 세무사가 직접 상담하고 책임지는 맞춤형 세무 서비스를 제공합니다.</p>
+      <h1 id="c-hero-h">사업의 모든 순간,<br><em>믿을 수 있는</em><br>세무 파트너</h1>
+      <p id="c-hero-d">대구 세무사최주은사무소는 대표 세무사가 직접 상담하고 책임지는 맞춤형 세무 서비스를 제공합니다.</p>
       <div class="btns">
         <a href="#contact" class="btn btn-white">무료 상담 신청</a>
         <a href="#services" class="btn btn-line">업무분야 보기</a>
@@ -219,10 +228,10 @@
     <div class="greet-photo"><img src="images/profile-1.jpg" alt="최주은 세무사 인사"></div>
     <div class="greet-text">
       <small>GREETING</small>
-      <h2>숫자 너머의 사람과 사업을<br>먼저 생각하겠습니다.</h2>
-      <p>안녕하세요. 세무사최주은사무소 대표 세무사 최주은입니다.</p>
+      <h2 id="c-greet-h">숫자 너머의 사람과 사업을<br>먼저 생각하겠습니다.</h2>
+      <div id="c-greet-b"><p>안녕하세요. 세무사최주은사무소 대표 세무사 최주은입니다.</p>
       <p>세금은 사업을 하는 모든 분들께 피할 수 없는 고민입니다. 복잡한 세법과 매년 바뀌는 제도 속에서 대표님은 본업에만 집중하실 수 있도록, 저희가 꼼꼼하게 살피고 미리 준비하겠습니다.</p>
-      <p>단순히 신고를 대신하는 것을 넘어, 사업의 성장 단계마다 꼭 필요한 절세 방안과 리스크를 먼저 알려드리는 든든한 파트너가 되겠습니다.</p>
+      <p>단순히 신고를 대신하는 것을 넘어, 사업의 성장 단계마다 꼭 필요한 절세 방안과 리스크를 먼저 알려드리는 든든한 파트너가 되겠습니다.</p></div>
       <p class="sign">대표 세무사 <b>최주은</b></p>
     </div>
   </div>
@@ -236,7 +245,7 @@
       <h2>업무분야</h2>
       <p>사업자부터 개인 자산관리까지, 필요한 세무 서비스를 한 곳에서</p>
     </div>
-    <div class="svc-grid">
+    <div class="svc-grid" id="c-svc">
       <div class="svc"><div class="ic">기장</div><h3>기장대리</h3><p>매월 장부 작성부터 각종 신고까지 정확하게 관리합니다.</p><ul><li>개인·법인 복식부기 기장</li><li>부가가치세 신고</li><li>원천세·4대보험 관리</li></ul></div>
       <div class="svc"><div class="ic">신고</div><h3>세무조정·신고</h3><p>종합소득세·법인세 신고를 절세 관점에서 검토합니다.</p><ul><li>종합소득세 신고</li><li>법인세 세무조정</li><li>성실신고확인</li></ul></div>
       <div class="svc"><div class="ic">양도</div><h3>양도소득세</h3><p>부동산·주식 양도 전 사전 검토로 세 부담을 줄입니다.</p><ul><li>1세대 1주택 비과세 검토</li><li>양도 시기·방법 컨설팅</li><li>양도소득세 신고</li></ul></div>
@@ -271,10 +280,10 @@
       <img src="images/profile-3.jpg" alt="최주은 세무사 프로필">
       <div>
         <h3>최주은<span>대표 세무사</span></h3>
-        <p class="tag">“고객의 입장에서 끝까지 고민하는 세무사가 되겠습니다.”</p>
-        <div class="pf-box"><h4>학력</h4><ul><li>경북대학교 경제통상학부 졸업</li></ul></div>
-        <div class="pf-box"><h4>경력</h4><ul><li>현) 세무사최주은사무소 대표 세무사</li><li>대구광역시 지역경제협의회 위원</li><li>대구광역시 중구 지방세심의위원</li><li>한국세무사회 전산세무회계 출제 및 검토위원</li><li>대구지방세무사회 연수교육위원</li><li>세무회계 출제위원 활동</li><li>대구가정법원 전문후견감독위원</li></ul></div>
-        <div class="pf-box"><h4>자격</h4><ul><li>세무사</li></ul></div>
+        <p class="tag" id="c-tag">“고객의 입장에서 끝까지 고민하는 세무사가 되겠습니다.”</p>
+        <div class="pf-box"><h4>학력</h4><ul id="c-edu"><li>경북대학교 경제통상학부 졸업</li></ul></div>
+        <div class="pf-box"><h4>경력</h4><ul id="c-car"><li>현) 세무사최주은사무소 대표 세무사</li><li>대구광역시 지역경제협의회 위원</li><li>대구광역시 중구 지방세심의위원</li><li>한국세무사회 전산세무회계 출제 및 검토위원</li><li>대구지방세무사회 연수교육위원</li><li>세무회계 출제위원 활동</li><li>대구가정법원 전문후견감독위원</li></ul></div>
+        <div class="pf-box"><h4>자격</h4><ul id="c-lic"><li>세무사</li></ul></div>
       </div>
     </div>
   </div>
@@ -293,6 +302,14 @@
   </div>
 </section>
 
+<!-- NOTICE -->
+<section class="notice" id="notice" hidden>
+  <div class="wrap">
+    <div class="sec-head"><small>NOTICE</small><h2>공지사항 · 세무일정</h2></div>
+    <div class="nt-list" id="c-notice"></div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
@@ -301,11 +318,11 @@
       <div class="card">
         <h3>사무소 안내</h3>
         <dl>
-          <div class="info-row"><dt>전화</dt><dd><a href="tel:053-716-2005">053-716-2005</a></dd></div>
-          <div class="info-row"><dt>팩스</dt><dd>053-722-2440</dd></div>
-          <div class="info-row"><dt>이메일</dt><dd><a href="mailto:choitax2018@naver.com">choitax2018@naver.com</a></dd></div>
-          <div class="info-row"><dt>주소</dt><dd>대구광역시 달서구 달구벌대로344길 68, 더영스퀘어 2층 202호 (두류동)</dd></div>
-          <div class="info-row"><dt>업무시간</dt><dd>평일 09:00 – 18:00<br>(토·일·공휴일 휴무, 사전 예약 시 상담 가능)</dd></div>
+          <div class="info-row"><dt>전화</dt><dd><a id="c-phone" href="tel:053-716-2005">053-716-2005</a></dd></div>
+          <div class="info-row"><dt>팩스</dt><dd id="c-fax">053-722-2440</dd></div>
+          <div class="info-row"><dt>이메일</dt><dd><a id="c-email" href="mailto:choitax2018@naver.com">choitax2018@naver.com</a></dd></div>
+          <div class="info-row"><dt>주소</dt><dd id="c-addr">대구광역시 달서구 달구벌대로344길 68, 더영스퀘어 2층 202호 (두류동)</dd></div>
+          <div class="info-row"><dt>업무시간</dt><dd id="c-hours">평일 09:00 – 18:00<br>(토·일·공휴일 휴무, 사전 예약 시 상담 가능)</dd></div>
         </dl>
         <div class="map">
           <a class="map-view" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EB%8B%AC%EA%B5%AC%EB%B2%8C%EB%8C%80%EB%A1%9C344%EA%B8%B8%2068%20%EB%8D%94%EC%98%81%EC%8A%A4%ED%80%98%EC%96%B4" target="_blank" rel="noopener" aria-label="네이버 지도에서 사무소 위치 보기"><span class="pin">세무사최주은사무소</span></a>
@@ -341,15 +358,44 @@
 <footer>
   <div class="wrap">
     <span class="logo">세무사최주은사무소</span>
-    <p>대표 세무사 최주은 | 이메일 choitax2018@naver.com<br>
+    <p id="c-foot">대표 세무사 최주은 | 이메일 choitax2018@naver.com<br>
     주소 대구광역시 달서구 달구벌대로344길 68, 더영스퀘어 2층 202호 (두류동) | 전화 053-716-2005 | 팩스 053-722-2440</p>
-    <p style="margin-top:14px">© 2026 세무사최주은사무소. All rights reserved.</p>
+    <p style="margin-top:14px">© 2026 세무사최주은사무소. All rights reserved. <a href="admin.html" style="margin-left:10px;opacity:.5">관리자</a></p>
   </div>
 </footer>
 
-<a href="tel:053-716-2005" class="float-call" aria-label="전화 상담">☎</a>
+<a id="c-float" href="tel:053-716-2005" class="float-call" aria-label="전화 상담">☎</a>
 
 <script>
+  {
+  const E=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const BR=t=>E(t).replace(/\n/g,'<br>');
+  const $=id=>document.getElementById(id);
+  const li=a=>(a||[]).map(x=>`<li>${E(x)}</li>`).join('');
+  function render(c){
+    const h=c.hero||{},g=c.greeting||{},p=c.profile||{},k=c.contact||{};
+    $('c-hero-h').innerHTML=`${E(h.line1)}<br><em>${E(h.line2)}</em><br>${E(h.line3)}`;
+    $('c-hero-d').textContent=h.desc||'';
+    $('c-greet-h').innerHTML=BR(g.title);
+    $('c-greet-b').innerHTML=String(g.body||'').split(/\n\s*\n/).map(x=>`<p>${BR(x.trim())}</p>`).join('');
+    $('c-svc').innerHTML=(c.services||[]).map(v=>`<div class="svc"><div class="ic">${E(v.ic)}</div><h3>${E(v.title)}</h3><p>${E(v.desc)}</p><ul>${li(v.items)}</ul></div>`).join('');
+    $('c-tag').textContent=p.tag||'';
+    $('c-edu').innerHTML=li(p.education);$('c-car').innerHTML=li(p.career);$('c-lic').innerHTML=li(p.license);
+    const tel='tel:'+String(k.phone||'').replace(/[^0-9+]/g,'');
+    $('c-phone').textContent=k.phone||'';$('c-phone').href=tel;$('c-float').href=tel;
+    $('c-fax').textContent=k.fax||'';
+    $('c-email').textContent=k.email||'';$('c-email').href='mailto:'+(k.email||'');
+    $('c-addr').textContent=k.address||'';$('c-hours').innerHTML=BR(k.hours);
+    $('c-foot').innerHTML=`대표 세무사 최주은 | 이메일 ${E(k.email)}<br>주소 ${E(k.address)} | 전화 ${E(k.phone)} | 팩스 ${E(k.fax)}`;
+    const ns=(c.notices||[]).slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||String(b.date).localeCompare(String(a.date)));
+    $('notice').hidden=!ns.length;$('nav-notice').hidden=!ns.length;
+    $('c-notice').innerHTML=ns.map(n=>`<details class="nt"><summary><time>${E(n.date)}</time>${n.pinned?'<span class="pin">중요</span>':''}<span>${E(n.title)}</span></summary><div class="bd">${E(n.body)}</div></details>`).join('');
+  }
+  let draft=null;
+  if(location.hash==='#preview'){try{draft=JSON.parse(localStorage.getItem('choitax-draft'))}catch(e){}}
+  if(draft){render(draft);document.body.insertAdjacentHTML('afterbegin','<div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#f59e0b;color:#111;text-align:center;padding:8px;font-weight:700">관리자 미리보기 화면입니다 (아직 저장되지 않은 내용)</div>')}
+  else fetch('content.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(c=>{if(c)render(c)}).catch(()=>{});
+  }
   document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('done').hidden=false;e.target.reset();});
   document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
 </script>

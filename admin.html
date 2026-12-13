@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자 | 세무사최주은사무소</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--navy:#0b1f4b;--blue:#1d4ed8;--sky:#3b82f6;--light:#eef4ff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--grad:linear-gradient(135deg,#0b1f4b 0%,#1d4ed8 60%,#3b82f6 100%)}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#f3f6fb;line-height:1.6;word-break:keep-all}
+  button,input,textarea,select{font:inherit;font-size:16px}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+
+  /* login */
+  #login{min-height:100vh;display:grid;place-items:center;background:var(--grad);padding:20px}
+  .lg{background:#fff;border-radius:20px;padding:40px 34px;width:100%;max-width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .lg h1{font-size:22px;color:var(--navy);margin-bottom:4px}
+  .lg p{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .lg input{width:100%;padding:14px;border:1px solid #d1d5db;border-radius:12px;text-align:center;margin-bottom:12px}
+  .lg .err{color:#dc2626;font-size:14px;min-height:22px}
+  .btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700;min-height:44px}
+  .b-main{background:var(--blue);color:#fff}
+  .b-line{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+  .b-ghost{background:#fff;color:#374151;border:1px solid var(--line)}
+  .b-del{background:#fff;color:#dc2626;border:1px solid #fecaca}
+  .lg .btn{width:100%}
+
+  /* app */
+  #app{display:none}
+  .top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+  .top .in{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .top h1{font-size:18px;flex:1}
+  .top h1 span{opacity:.6;font-weight:500;font-size:14px;margin-left:6px}
+  .top .btn{padding:9px 14px;min-height:40px;font-size:14px}
+  .top .b-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+  .state{font-size:13px;opacity:.85}
+  .tabs{background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tabs .in{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;gap:4px}
+  .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:14px 14px;font-weight:600;color:var(--muted);white-space:nowrap;min-height:48px}
+  .tabs button.on{color:var(--blue);border-color:var(--blue)}
+  main{max-width:1100px;margin:0 auto;padding:26px 20px 80px}
+  .panel{display:none}.panel.on{display:block}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:18px}
+  .card h2{font-size:18px;color:var(--navy);margin-bottom:4px}
+  .card .hint{color:var(--muted);font-size:14px;margin-bottom:16px}
+  label{display:block;font-size:14px;font-weight:600;color:#374151;margin:14px 0 6px}
+  input[type=text],input[type=date],input[type=password],textarea{width:100%;padding:11px 13px;border:1px solid #d1d5db;border-radius:10px;background:#fff}
+  textarea{min-height:90px;resize:vertical}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .g3{display:grid;grid-template-columns:170px 1fr;gap:0 16px}
+  .row-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .item{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;background:#fafcff}
+  .item .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .item .acts .btn{padding:7px 12px;min-height:38px;font-size:14px}
+  .chk{display:flex;align-items:center;gap:8px;font-weight:600;margin-top:12px}
+  .chk input{width:20px;height:20px}
+  .empty{color:var(--muted);text-align:center;padding:30px 10px;border:1px dashed #cbd5e1;border-radius:12px;margin-top:14px}
+  .note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+  .ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  @media(max-width:700px){.g2,.g3{grid-template-columns:1fr}.card{padding:20px 16px}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="lg" id="lgf">
+    <h1>세무사최주은사무소</h1>
+    <p>홈페이지 관리자</p>
+    <input type="password" id="pw" placeholder="비밀번호" autocomplete="current-password" aria-label="비밀번호">
+    <div class="err" id="lerr"></div>
+    <button class="btn b-main" type="submit">로그인</button>
+  </form>
+</div>
+
+<div id="app">
+  <div class="top"><div class="in">
+    <h1>홈페이지 관리<span>세무사최주은사무소</span></h1>
+    <span class="state" id="state"></span>
+    <button class="btn b-ghost" id="bPrev" type="button">미리보기</button>
+    <button class="btn b-main" id="bSave" type="button">홈페이지에 저장</button>
+    <button class="btn b-ghost" id="bOut" type="button">로그아웃</button>
+  </div></div>
+  <div class="tabs"><div class="in" id="tabs"></div></div>
+  <main>
+    <section class="panel" data-t="공지사항">
+      <div class="card">
+        <div class="row-h"><div><h2>공지사항 · 세무일정</h2><p class="hint">신고 기한 안내, 휴무 안내 등을 올리면 홈페이지에 '공지사항' 영역이 나타납니다. 하나도 없으면 영역이 숨겨집니다.</p></div>
+        <button class="btn b-main" type="button" id="addNotice">+ 공지 추가</button></div>
+        <div id="notices"></div>
+      </div>
+    </section>
+
+    <section class="panel" data-t="첫화면·인사말">
+      <div class="card">
+        <h2>첫 화면</h2><p class="hint">홈페이지 맨 위 큰 문구입니다. 두 번째 줄은 하늘색으로 강조됩니다.</p>
+        <div class="g2">
+          <div><label for="h1">첫째 줄</label><input type="text" id="h1" data-k="hero.line1"></div>
+          <div><label for="h2">둘째 줄 (강조)</label><input type="text" id="h2" data-k="hero.line2"></div>
+          <div><label for="h3">셋째 줄</label><input type="text" id="h3" data-k="hero.line3"></div>
+        </div>
+        <label for="hd">설명 문구</label><textarea id="hd" data-k="hero.desc"></textarea>
+      </div>
+      <div class="card">
+        <h2>인사말</h2><p class="hint">제목은 줄바꿈이 그대로 반영됩니다. 본문은 빈 줄로 문단을 나눕니다.</p>
+        <label for="gt">제목</label><textarea id="gt" data-k="greeting.title" style="min-height:70px"></textarea>
+        <label for="gb">본문</label><textarea id="gb" data-k="greeting.body" style="min-height:220px"></textarea>
+      </div>
+    </section>
+
+    <section class="panel" data-t="업무분야">
+      <div class="card">
+        <div class="row-h"><div><h2>업무분야</h2><p class="hint">카드 순서대로 홈페이지에 보입니다. 세부 항목은 한 줄에 하나씩 적어주세요.</p></div>
+        <button class="btn b-main" type="button" id="addSvc">+ 업무 추가</button></div>
+        <div id="svcs"></div>
+      </div>
+    </section>
+
+    <section class="panel" data-t="세무사 소개">
+      <div class="card">
+        <h2>세무사 소개</h2><p class="hint">학력·경력·자격은 한 줄에 하나씩 적어주세요.</p>
+        <label for="pt">한 줄 소개</label><input type="text" id="pt" data-k="profile.tag">
+        <label for="pe">학력</label><textarea id="pe" data-l="profile.education"></textarea>
+        <label for="pc">경력</label><textarea id="pc" data-l="profile.career" style="min-height:200px"></textarea>
+        <label for="pl">자격</label><textarea id="pl" data-l="profile.license"></textarea>
+      </div>
+    </section>
+
+    <section class="panel" data-t="연락처">
+      <div class="card">
+        <h2>사무소 연락처</h2><p class="hint">상담문의 영역, 맨 아래 정보, 전화 버튼에 함께 반영됩니다.</p>
+        <div class="g2">
+          <div><label for="kp">전화</label><input type="text" id="kp" data-k="contact.phone"></div>
+          <div><label for="kf">팩스</label><input type="text" id="kf" data-k="contact.fax"></div>
+        </div>
+        <label for="ke">이메일</label><input type="text" id="ke" data-k="contact.email">
+        <label for="ka">주소</label><input type="text" id="ka" data-k="contact.address">
+        <label for="kh">업무시간</label><textarea id="kh" data-k="contact.hours"></textarea>
+      </div>
+    </section>
+
+    <section class="panel" data-t="저장 설정">
+      <div class="card">
+        <h2>GitHub 저장 설정</h2>
+        <p class="hint">'홈페이지에 저장'을 누르면 고친 내용이 GitHub 저장소의 content.json 파일에 저장되고, 홈페이지가 그 내용을 읽어 보여줍니다. 처음 한 번만 설정하면 이 브라우저에 기억됩니다.</p>
+        <div class="note" id="tokNote">GitHub 토큰이 필요합니다. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens에서 저장소 <b>ctajun530-ui/test</b>만 고르고, 권한은 <b>Contents: Read and write</b> 하나만 주어 만든 뒤 아래에 붙여넣으세요.</div>
+        <div class="g2">
+          <div><label for="sOwner">저장소 주인</label><input type="text" id="sOwner"></div>
+          <div><label for="sRepo">저장소 이름</label><input type="text" id="sRepo"></div>
+        </div>
+        <label for="sBranch">브랜치</label><input type="text" id="sBranch">
+        <label for="sTok">GitHub 토큰</label><input type="password" id="sTok" placeholder="github_pat_로 시작하는 값" autocomplete="off">
+        <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn b-main" type="button" id="sSave">설정 저장</button>
+          <button class="btn b-ghost" type="button" id="sTest">연결 확인</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>백업 · 되돌리기</h2>
+        <p class="hint">저장하지 않은 수정 내용은 이 브라우저에 자동으로 임시 보관됩니다.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn b-ghost" type="button" id="bCopy">내용(JSON) 복사</button>
+          <button class="btn b-del" type="button" id="bReset">수정 취소 (홈페이지 내용 다시 불러오기)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PW='1';
+const DRAFT='choitax-draft', CFG='choitax-gh';
+const DEF_CFG={owner:'ctajun530-ui',repo:'test',branch:'claude/bold-franklin-fsezyd',token:''};
+const $=id=>document.getElementById(id);
+const E=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let C=null, dirty=false;
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+function setState(){ $('state').textContent=dirty?'저장 안 된 수정 있음':'저장된 상태'; }
+function touch(){dirty=true;store.set(DRAFT,C);store.set(DRAFT+'-dirty',true);setState()}
+const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const put=(o,p,v)=>{const ks=p.split('.');const last=ks.pop();ks.reduce((a,k)=>a[k]??={},o)[last]=v};
+const lines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
+
+/* login */
+function enter(){$('login').style.display='none';$('app').style.display='block';boot()}
+try{if(sessionStorage.getItem('choitax-auth')==='1')enter()}catch(e){}
+$('lgf').addEventListener('submit',e=>{e.preventDefault();
+  if($('pw').value===PW){try{sessionStorage.setItem('choitax-auth','1')}catch(e){}enter()}
+  else{$('lerr').textContent='비밀번호가 맞지 않습니다.';$('pw').select()}});
+$('bOut').addEventListener('click',()=>{try{sessionStorage.removeItem('choitax-auth')}catch(e){}location.reload()});
+
+/* tabs */
+const panels=[...document.querySelectorAll('.panel')];
+$('tabs').innerHTML=panels.map((p,i)=>`<button type="button" data-i="${i}">${E(p.dataset.t)}</button>`).join('');
+function tab(i){panels.forEach((p,j)=>p.classList.toggle('on',i===j));[...$('tabs').children].forEach((b,j)=>b.classList.toggle('on',i===j));try{sessionStorage.setItem('choitax-tab',i)}catch(e){}}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.i)});
+let t0=0;try{t0=+sessionStorage.getItem('choitax-tab')||0}catch(e){}tab(t0);
+
+/* load */
+async function loadRemote(){const r=await fetch('content.json',{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
+async function boot(){
+  const d=store.get(DRAFT);
+  if(d&&store.get(DRAFT+'-dirty')){C=d;dirty=true}
+  else{try{C=await loadRemote()}catch(e){C=d||{};toast('홈페이지 내용을 불러오지 못했습니다')}dirty=false}
+  C.notices??=[];C.services??=[];C.profile??={};C.contact??={};C.hero??={};C.greeting??={};
+  fill();setState();cfgFill();
+}
+
+/* simple fields */
+function fill(){
+  document.querySelectorAll('[data-k]').forEach(el=>el.value=get(C,el.dataset.k)??'');
+  document.querySelectorAll('[data-l]').forEach(el=>el.value=(get(C,el.dataset.l)||[]).join('\n'));
+  drawNotices();drawSvcs();
+}
+document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{put(C,el.dataset.k,el.value);touch()}));
+document.querySelectorAll('[data-l]').forEach(el=>el.addEventListener('input',()=>{put(C,el.dataset.l,lines(el.value));touch()}));
+
+/* notices */
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function drawNotices(){
+  const L=C.notices;
+  $('notices').innerHTML=L.length?L.map((n,i)=>`<div class="item" data-i="${i}">
+    <div class="g3"><div><label>날짜</label><input type="date" data-f="date" value="${E(n.date)}"></div>
+    <div><label>제목</label><input type="text" data-f="title" value="${E(n.title)}" placeholder="예: 12월 원천세 신고 안내"></div></div>
+    <label>내용</label><textarea data-f="body">${E(n.body)}</textarea>
+    <label class="chk"><input type="checkbox" data-f="pinned" ${n.pinned?'checked':''}> 중요 공지 (맨 위에 고정)</label>
+    <div class="acts"><button class="btn b-del" type="button" data-a="del">삭제</button></div></div>`).join('')
+    :'<div class="empty">등록된 공지가 없습니다. 홈페이지에는 공지사항 영역이 숨겨져 있습니다.</div>';
+}
+$('addNotice').addEventListener('click',()=>{C.notices.unshift({date:today(),title:'',body:'',pinned:false});touch();drawNotices();$('notices').querySelector('[data-f=title]').focus()});
+$('notices').addEventListener('input',e=>{const it=e.target.closest('.item');if(!it)return;const n=C.notices[+it.dataset.i],f=e.target.dataset.f;n[f]=f==='pinned'?e.target.checked:e.target.value;touch()});
+$('notices').addEventListener('click',e=>{const b=e.target.closest('[data-a=del]');if(!b)return;const i=+b.closest('.item').dataset.i;
+  if(b.dataset.sure){C.notices.splice(i,1);touch();drawNotices();toast('공지를 삭제했습니다')}else{b.dataset.sure=1;b.textContent='한 번 더 누르면 삭제'}});
+
+/* services */
+function drawSvcs(){
+  const L=C.services;
+  $('svcs').innerHTML=L.length?L.map((v,i)=>`<div class="item" data-i="${i}">
+    <div class="g3"><div><label>아이콘 글자</label><input type="text" data-f="ic" value="${E(v.ic)}" maxlength="3"></div>
+    <div><label>업무명</label><input type="text" data-f="title" value="${E(v.title)}"></div></div>
+    <label>설명</label><input type="text" data-f="desc" value="${E(v.desc)}">
+    <label>세부 항목 (한 줄에 하나)</label><textarea data-f="items">${E((v.items||[]).join('\n'))}</textarea>
+    <div class="acts"><button class="btn b-ghost" type="button" data-a="up" ${i?'':'disabled'}>▲ 위로</button><button class="btn b-ghost" type="button" data-a="down" ${i<L.length-1?'':'disabled'}>▼ 아래로</button><button class="btn b-del" type="button" data-a="del">삭제</button></div></div>`).join('')
+    :'<div class="empty">업무분야가 없습니다.</div>';
+}
+$('addSvc').addEventListener('click',()=>{C.services.push({ic:'',title:'',desc:'',items:[]});touch();drawSvcs();const its=$('svcs').querySelectorAll('.item');its[its.length-1].querySelector('[data-f=title]').focus()});
+$('svcs').addEventListener('input',e=>{const it=e.target.closest('.item');if(!it)return;const v=C.services[+it.dataset.i],f=e.target.dataset.f;v[f]=f==='items'?lines(e.target.value):e.target.value;touch()});
+$('svcs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const L=C.services,i=+b.closest('.item').dataset.i,a=b.dataset.a;
+  if(a==='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 삭제';return}L.splice(i,1)}
+  if(a==='up')[L[i-1],L[i]]=[L[i],L[i-1]];
+  if(a==='down')[L[i+1],L[i]]=[L[i],L[i+1]];
+  touch();drawSvcs()});
+
+/* preview */
+$('bPrev').addEventListener('click',()=>{store.set(DRAFT,C);const w=window.open('index.html#preview','_blank');if(!w)location.href='index.html#preview'});
+
+/* github settings */
+function cfg(){return {...DEF_CFG,...(store.get(CFG)||{})}}
+function cfgFill(){const c=cfg();$('sOwner').value=c.owner;$('sRepo').value=c.repo;$('sBranch').value=c.branch;$('sTok').value=c.token;tokNote()}
+function tokNote(){const has=!!cfg().token;$('tokNote').classList.toggle('ok',has);if(has)$('tokNote').textContent='토큰이 설정되어 있습니다. 토큰은 이 브라우저에만 보관됩니다.'}
+$('sSave').addEventListener('click',()=>{store.set(CFG,{owner:$('sOwner').value.trim(),repo:$('sRepo').value.trim(),branch:$('sBranch').value.trim(),token:$('sTok').value.trim()});tokNote();toast('설정을 저장했습니다')});
+const api=(c,path)=>`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${path}`;
+const hdr=c=>({'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json'});
+$('sTest').addEventListener('click',async()=>{const c=cfg();if(!c.token)return toast('먼저 토큰을 넣고 설정 저장을 눌러주세요');
+  try{const r=await fetch(api(c,'content.json')+'?ref='+encodeURIComponent(c.branch),{headers:hdr(c)});toast(r.ok?'연결 성공: 저장할 준비가 되었습니다':`연결 실패 (${r.status}) 토큰·저장소·브랜치를 확인해 주세요`)}catch(e){toast('연결 실패: 인터넷 연결을 확인해 주세요')}});
+
+function b64(s){const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=8192)x+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(x)}
+$('bSave').addEventListener('click',async()=>{
+  const c=cfg();
+  if(!c.token){tab(panels.findIndex(p=>p.dataset.t==='저장 설정'));return toast('처음 한 번 GitHub 토큰 설정이 필요합니다')}
+  const btn=$('bSave');btn.disabled=true;btn.textContent='저장 중…';
+  try{
+    const url=api(c,'content.json');
+    const g=await fetch(url+'?ref='+encodeURIComponent(c.branch),{headers:hdr(c)});
+    const sha=g.ok?(await g.json()).sha:undefined;
+    const body={message:'관리자 페이지에서 홈페이지 내용 수정',content:b64(JSON.stringify(C,null,2)+'\n'),branch:c.branch};
+    if(sha)body.sha=sha;
+    const r=await fetch(url,{method:'PUT',headers:{...hdr(c),'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error(r.status);
+    dirty=false;store.del(DRAFT+'-dirty');setState();toast('저장했습니다. 홈페이지에 1~2분 안에 반영됩니다');
+  }catch(e){toast(`저장 실패 (${e.message||'네트워크'}) 저장 설정을 확인해 주세요`)}
+  finally{btn.disabled=false;btn.textContent='홈페이지에 저장'}
+});
+
+/* backup */
+$('bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(C,null,2));toast('복사했습니다')}catch(e){toast('복사하지 못했습니다')}});
+$('bReset').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 수정 내용이 사라집니다';return}
+  delete b.dataset.sure;b.textContent='수정 취소 (홈페이지 내용 다시 불러오기)';
+  try{C=await loadRemote();store.del(DRAFT);store.del(DRAFT+'-dirty');dirty=false;C.notices??=[];C.services??=[];fill();setState();toast('홈페이지 내용을 다시 불러왔습니다')}catch(err){toast('불러오지 못했습니다')}});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+}
+</script>
+</body>
+</html>
