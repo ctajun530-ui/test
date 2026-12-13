@@ -335,20 +335,21 @@
       <div class="card">
         <h3>온라인 상담 신청</h3>
         <form id="f">
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
           <div class="row">
-            <div><label for="name">성함 / 상호</label><input id="name" required placeholder="홍길동"></div>
-            <div><label for="tel">연락처</label><input id="tel" type="tel" required placeholder="010-0000-0000"></div>
+            <div><label for="name">성함 / 상호</label><input id="name" name="name" required placeholder="홍길동"></div>
+            <div><label for="tel">연락처</label><input id="tel" name="tel" type="tel" required placeholder="010-0000-0000"></div>
           </div>
           <label for="type">상담 분야</label>
-          <select id="type">
+          <select id="type" name="type">
             <option>기장대리</option><option>종합소득세·법인세 신고</option><option>양도소득세</option>
             <option>상속·증여세</option><option>세무조사 대응</option><option>조세불복·경정청구</option><option>기타</option>
           </select>
           <label for="msg">문의 내용</label>
-          <textarea id="msg" placeholder="상담받고 싶은 내용을 간단히 적어주세요."></textarea>
+          <textarea id="msg" name="msg" placeholder="상담받고 싶은 내용을 간단히 적어주세요."></textarea>
           <label class="agree"><input type="checkbox" required> 개인정보 수집·이용에 동의합니다.</label>
           <button type="submit">상담 신청하기</button>
-          <p id="done" hidden style="margin-top:14px;color:var(--blue);font-weight:600;text-align:center">입력하신 내용이 확인되었습니다. (상담 접수 연동은 홈페이지 오픈 시 설정 필요)</p>
+          <p id="done" hidden role="status" style="margin-top:14px;font-weight:600;text-align:center"></p>
         </form>
       </div>
     </div>
@@ -372,7 +373,9 @@
   const BR=t=>E(t).replace(/\n/g,'<br>');
   const $=id=>document.getElementById(id);
   const li=a=>(a||[]).map(x=>`<li>${E(x)}</li>`).join('');
+  var INQ='';
   function render(c){
+    INQ=c.inquiryUrl||'';
     const h=c.hero||{},g=c.greeting||{},p=c.profile||{},k=c.contact||{};
     $('c-hero-h').innerHTML=`${E(h.line1)}<br><em>${E(h.line2)}</em><br>${E(h.line3)}`;
     $('c-hero-d').textContent=h.desc||'';
@@ -396,7 +399,21 @@
   if(draft){render(draft);document.body.insertAdjacentHTML('afterbegin','<div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#f59e0b;color:#111;text-align:center;padding:8px;font-weight:700">관리자 미리보기 화면입니다 (아직 저장되지 않은 내용)</div>')}
   else fetch('content.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(c=>{if(c)render(c)}).catch(()=>{});
   }
-  document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('done').hidden=false;e.target.reset();});
+  {
+  const f=document.getElementById('f'),done=document.getElementById('done'),btn=f.querySelector('button[type=submit]');
+  const msg=(t,ok)=>{done.textContent=t;done.style.color=ok?'var(--blue)':'#dc2626';done.hidden=false};
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const tel=document.getElementById('c-phone').textContent;
+    if(!INQ){msg(`온라인 접수 준비 중입니다. 전화(${tel})로 문의해 주세요.`,false);return}
+    btn.disabled=true;btn.textContent='보내는 중…';
+    try{
+      await fetch(INQ,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))});
+      f.reset();msg('상담 신청이 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.',true);
+    }catch(err){msg(`전송하지 못했습니다. 전화(${tel})로 문의해 주세요.`,false)}
+    finally{btn.disabled=false;btn.textContent='상담 신청하기'}
+  });
+  }
   document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
 </script>
 </body>

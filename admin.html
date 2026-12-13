@@ -60,6 +60,25 @@
   .empty{color:var(--muted);text-align:center;padding:30px 10px;border:1px dashed #cbd5e1;border-radius:12px;margin-top:14px}
   .note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:14px 16px;font-size:14px;margin-bottom:16px}
   .ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  .inq-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+  .inq-bar input{flex:1;min-width:180px}
+  .flt{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px;color:#374151}
+  .flt.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .inq{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px;background:#fff;border-left:5px solid var(--blue)}
+  .inq.s-처리중{border-left-color:#f59e0b}.inq.s-완료{border-left-color:#9ca3af;background:#fafafa}
+  .inq .hd{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .inq .nm{font-weight:700;font-size:17px;color:var(--navy)}
+  .inq .tl{font-weight:600;color:var(--blue)}
+  .inq .ty{font-size:13px;background:var(--light);color:var(--blue);border-radius:6px;padding:2px 8px;font-weight:600}
+  .inq .at{margin-left:auto;font-size:13px;color:var(--muted)}
+  .inq .ms{margin:10px 0 12px;white-space:pre-wrap;color:#374151}
+  .inq .ft{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .inq select{padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;min-height:40px}
+  .inq .mm{flex:1;min-width:200px;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;min-height:40px}
+  .cnt{display:inline-block;min-width:20px;font-size:12px;margin-left:4px;opacity:.8}
+  ol.steps{padding-left:20px;margin:6px 0 14px;font-size:15px}ol.steps li{margin:6px 0}
+  .keybox{display:flex;gap:8px;flex-wrap:wrap}.keybox input{flex:1;min-width:200px;font-family:ui-monospace,Menlo,monospace}
+  .badge-new{background:#dc2626;color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:6px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
   .toast.show{opacity:1}
   @media(max-width:700px){.g2,.g3{grid-template-columns:1fr}.card{padding:20px 16px}}
@@ -88,6 +107,21 @@
   </div></div>
   <div class="tabs"><div class="in" id="tabs"></div></div>
   <main>
+    <section class="panel" data-t="상담 접수">
+      <div class="card" id="inqOff" hidden>
+        <h2>상담 접수가 아직 연결되지 않았습니다</h2>
+        <p class="hint">홈페이지 상담 신청을 구글 시트로 받아 이 화면에서 확인하려면 처음 한 번 연결이 필요합니다.</p>
+        <button class="btn b-main" type="button" id="goSetup">연결하러 가기</button>
+      </div>
+      <div class="card" id="inqOn" hidden>
+        <div class="row-h"><div><h2>상담 접수</h2><p class="hint">홈페이지에서 들어온 상담 신청입니다. 처리상태와 메모는 바로 구글 시트에 저장됩니다.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn b-ghost" type="button" id="inqReload">새로고침</button><a class="btn b-line" id="inqSheet" target="_blank" rel="noopener" style="display:none;text-decoration:none">구글 시트 열기</a></div></div>
+        <div class="inq-bar" id="inqFlt"></div>
+        <div class="inq-bar"><input type="text" id="inqQ" placeholder="이름, 연락처, 내용으로 검색" aria-label="상담 검색"></div>
+        <div id="inqList"></div>
+      </div>
+    </section>
+
     <section class="panel" data-t="공지사항">
       <div class="card">
         <div class="row-h"><div><h2>공지사항 · 세무일정</h2><p class="hint">신고 기한 안내, 휴무 안내 등을 올리면 홈페이지에 '공지사항' 영역이 나타납니다. 하나도 없으면 영역이 숨겨집니다.</p></div>
@@ -145,6 +179,22 @@
     </section>
 
     <section class="panel" data-t="저장 설정">
+      <div class="card" id="inqSetup">
+        <h2>상담 접수 연결 (구글 시트)</h2>
+        <p class="hint">홈페이지 상담 신청이 대표님 구글 시트에 쌓이고, 접수될 때마다 메일 알림이 갑니다. 처음 한 번만 하시면 됩니다.</p>
+        <ol class="steps">
+          <li>아래 <b>스크립트 복사</b>를 누릅니다. (관리 키가 자동으로 만들어져 들어갑니다)</li>
+          <li>구글에 로그인한 상태에서 <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>를 열어 새 시트를 만들고, 이름을 '홈페이지 상담접수'로 바꿉니다.</li>
+          <li>시트 메뉴 <b>확장 프로그램 → Apps Script</b>를 누르고, 있던 내용을 모두 지운 뒤 붙여넣고 저장(💾)합니다.</li>
+          <li>오른쪽 위 <b>배포 → 새 배포</b> → 유형 톱니바퀴에서 <b>웹 앱</b> 선택 → 실행 계정 <b>나</b>, 액세스 권한 <b>모든 사용자</b> → <b>배포</b>. 권한 승인 창이 뜨면 본인 계정으로 허용합니다.</li>
+          <li>나오는 <b>웹 앱 URL</b>(https://script.google.com/macros/s/…/exec)을 아래 칸에 붙여넣고 <b>연결 확인</b> → 맨 위 <b>홈페이지에 저장</b>을 누릅니다.</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button class="btn b-main" type="button" id="cpScript">스크립트 복사</button></div>
+        <label for="iUrl">웹 앱 URL</label><input type="text" id="iUrl" placeholder="https://script.google.com/macros/s/.../exec">
+        <label for="iKey">관리 키 <span style="font-weight:400;color:var(--muted)">(다른 PC에서 접수를 보려면 이 키를 그 PC에도 넣어주세요)</span></label>
+        <div class="keybox"><input type="text" id="iKey" autocomplete="off"><button class="btn b-ghost" type="button" id="iKeyCp">키 복사</button></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn b-main" type="button" id="iTest">연결 확인</button></div>
+      </div>
       <div class="card">
         <h2>GitHub 저장 설정</h2>
         <p class="hint">'홈페이지에 저장'을 누르면 고친 내용이 GitHub 저장소의 content.json 파일에 저장되고, 홈페이지가 그 내용을 읽어 보여줍니다. 처음 한 번만 설정하면 이 브라우저에 기억됩니다.</p>
@@ -212,7 +262,7 @@ async function boot(){
   if(d&&store.get(DRAFT+'-dirty')){C=d;dirty=true}
   else{try{C=await loadRemote()}catch(e){C=d||{};toast('홈페이지 내용을 불러오지 못했습니다')}dirty=false}
   C.notices??=[];C.services??=[];C.profile??={};C.contact??={};C.hero??={};C.greeting??={};
-  fill();setState();cfgFill();
+  fill();setState();cfgFill();inqFill();inqLoad();
 }
 
 /* simple fields */
@@ -260,6 +310,76 @@ $('svcs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
   if(a==='down')[L[i+1],L[i]]=[L[i],L[i+1]];
   touch();drawSvcs()});
 
+/* ===== 상담 접수 ===== */
+const IKEY='choitax-inq-key';
+const ikey=()=>{try{return localStorage.getItem(IKEY)||''}catch(e){return ''}};
+const setIkey=v=>{try{localStorage.setItem(IKEY,v)}catch(e){}};
+let INQ=[],iflt='전체';
+const ST=['접수','처리중','완료'];
+function inqUrl(params){const u=new URL(C.inquiryUrl);u.searchParams.set('key',ikey());for(const k in params)u.searchParams.set(k,params[k]);return u}
+async function inqLoad(){
+  const on=!!(C.inquiryUrl&&ikey());
+  $('inqOff').hidden=on;$('inqOn').hidden=!on;
+  if(!on)return;
+  $('inqList').innerHTML='<div class="empty">불러오는 중…</div>';
+  try{
+    const r=await fetch(inqUrl({action:'list'}));const d=await r.json();
+    if(!d.ok)throw new Error(d.error==='key'?'관리 키가 맞지 않습니다':'오류');
+    INQ=d.list||[];
+    if(d.sheet){$('inqSheet').href=d.sheet;$('inqSheet').style.display='inline-flex';$('inqSheet').style.alignItems='center'}
+    inqDraw();tabBadge();
+  }catch(e){$('inqList').innerHTML=`<div class="empty">접수 목록을 불러오지 못했습니다. ${E(e.message||'')}<br>저장 설정의 웹 앱 URL과 관리 키를 확인해 주세요.</div>`}
+}
+function inqDraw(){
+  const n=s=>s==='전체'?INQ.length:INQ.filter(x=>x.status===s).length;
+  $('inqFlt').innerHTML=['전체',...ST].map(s=>`<button type="button" class="flt ${iflt===s?'on':''}" data-s="${s}">${s}<span class="cnt">${n(s)}</span></button>`).join('');
+  const q=$('inqQ').value.trim().toLowerCase();
+  const L=INQ.filter(x=>(iflt==='전체'||x.status===iflt)&&(!q||[x.name,x.tel,x.type,x.msg,x.memo].join(' ').toLowerCase().includes(q)));
+  $('inqList').innerHTML=L.length?L.map(x=>`<div class="inq s-${E(x.status)}" data-row="${E(x.row)}">
+    <div class="hd"><span class="nm">${E(x.name)}</span><a class="tl" href="tel:${E(String(x.tel).replace(/[^0-9+]/g,''))}">${E(x.tel)}</a><span class="ty">${E(x.type)}</span><span class="at">${E(x.at)}</span></div>
+    <div class="ms">${E(x.msg)||'<span style="color:var(--muted)">(문의 내용 없음)</span>'}</div>
+    <div class="ft"><select data-f="status" aria-label="처리상태">${ST.map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select>
+    <input class="mm" data-f="memo" value="${E(x.memo)}" placeholder="메모 (예: 12/14 통화, 기장 견적 안내)" aria-label="메모"></div></div>`).join('')
+    :`<div class="empty">${INQ.length?'조건에 맞는 접수가 없습니다.':'아직 접수된 상담이 없습니다.'}</div>`;
+}
+function tabBadge(){const b=$('tabs').children[0];const k=INQ.filter(x=>x.status==='접수').length;b.innerHTML='상담 접수'+(k?`<span class="badge-new">${k}</span>`:'')}
+async function inqUpdate(row,params){
+  try{const r=await fetch(inqUrl({action:'update',row,...params}));const d=await r.json();if(!d.ok)throw 0;toast('저장했습니다')}
+  catch(e){toast('저장하지 못했습니다. 새로고침 후 다시 시도해 주세요')}
+}
+$('inqFlt').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){iflt=b.dataset.s;inqDraw()}});
+$('inqQ').addEventListener('input',inqDraw);
+$('inqReload').addEventListener('click',inqLoad);
+$('inqList').addEventListener('change',e=>{
+  const el=e.target,it=el.closest('.inq');if(!it)return;const row=it.dataset.row,x=INQ.find(v=>String(v.row)===row);
+  if(el.dataset.f==='status'){x.status=el.value;inqUpdate(row,{status:el.value});inqDraw();tabBadge()}
+  if(el.dataset.f==='memo'){x.memo=el.value;inqUpdate(row,{memo:el.value})}
+});
+$('goSetup').addEventListener('click',()=>{tab(panels.findIndex(p=>p.dataset.t==='저장 설정'));$('inqSetup').scrollIntoView()});
+
+/* 연결 설정 */
+function newKey(){const a=new Uint8Array(18);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}
+function inqFill(){$('iUrl').value=C.inquiryUrl||'';$('iKey').value=ikey()}
+$('iKey').addEventListener('change',()=>setIkey($('iKey').value.trim()));
+$('iUrl').addEventListener('change',()=>{C.inquiryUrl=$('iUrl').value.trim();touch()});
+$('iKeyCp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('iKey').value);toast('관리 키를 복사했습니다')}catch(e){toast('복사하지 못했습니다')}});
+$('cpScript').addEventListener('click',async()=>{
+  try{
+    if(!ikey()){setIkey(newKey());$('iKey').value=ikey()}
+    const r=await fetch('inquiry-script.gs',{cache:'no-store'});if(!r.ok)throw 0;
+    const code=(await r.text()).replace('__ADMIN_KEY__',ikey());
+    await navigator.clipboard.writeText(code);toast('스크립트를 복사했습니다. Apps Script에 붙여넣으세요');
+  }catch(e){toast('복사하지 못했습니다')}
+});
+$('iTest').addEventListener('click',async()=>{
+  C.inquiryUrl=$('iUrl').value.trim();setIkey($('iKey').value.trim());
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(C.inquiryUrl))return toast('웹 앱 URL 형식을 확인해 주세요 (…/exec 로 끝나야 합니다)');
+  touch();
+  try{const r=await fetch(inqUrl({action:'list'}));const d=await r.json();
+    if(d.ok){toast('연결 성공! 맨 위 ‘홈페이지에 저장’을 눌러 마무리해 주세요');inqLoad()}else toast('관리 키가 맞지 않습니다. 스크립트를 다시 복사해 붙여넣고 새 배포해 주세요')}
+  catch(e){toast('연결 실패: 배포 시 액세스 권한을 ‘모든 사용자’로 했는지 확인해 주세요')}
+});
+
 /* preview */
 $('bPrev').addEventListener('click',()=>{store.set(DRAFT,C);const w=window.open('index.html#preview','_blank');if(!w)location.href='index.html#preview'});
 
@@ -295,7 +415,7 @@ $('bSave').addEventListener('click',async()=>{
 $('bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(C,null,2));toast('복사했습니다')}catch(e){toast('복사하지 못했습니다')}});
 $('bReset').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 수정 내용이 사라집니다';return}
   delete b.dataset.sure;b.textContent='수정 취소 (홈페이지 내용 다시 불러오기)';
-  try{C=await loadRemote();store.del(DRAFT);store.del(DRAFT+'-dirty');dirty=false;C.notices??=[];C.services??=[];fill();setState();toast('홈페이지 내용을 다시 불러왔습니다')}catch(err){toast('불러오지 못했습니다')}});
+  try{C=await loadRemote();store.del(DRAFT);store.del(DRAFT+'-dirty');dirty=false;C.notices??=[];C.services??=[];fill();setState();inqFill();toast('홈페이지 내용을 다시 불러왔습니다')}catch(err){toast('불러오지 못했습니다')}});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 }
 </script>
