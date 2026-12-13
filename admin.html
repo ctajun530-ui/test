@@ -225,7 +225,6 @@
 
 <script>
 {
-const PW='1';
 const DRAFT='choitax-draft', CFG='choitax-gh';
 const DEF_CFG={owner:'ctajun530-ui',repo:'test',branch:'main',token:''};
 const $=id=>document.getElementById(id);
@@ -241,12 +240,23 @@ const put=(o,p,v)=>{const ks=p.split('.');const last=ks.pop();ks.reduce((a,k)=>a
 const lines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
 
 /* login */
-function enter(){$('login').style.display='none';$('app').style.display='block';boot()}
-try{if(sessionStorage.getItem('choitax-auth')==='1')enter()}catch(e){}
-$('lgf').addEventListener('submit',e=>{e.preventDefault();
-  if($('pw').value===PW){try{sessionStorage.setItem('choitax-auth','1')}catch(e){}enter()}
-  else{$('lerr').textContent='비밀번호가 맞지 않습니다.';$('pw').select()}});
-$('bOut').addEventListener('click',()=>{try{sessionStorage.removeItem('choitax-auth')}catch(e){}location.reload()});
+let entered=false;
+function enter(){if(entered)return;entered=true;$('login').style.display='none';$('app').style.display='block';boot()}
+const lerr=t=>{$('lerr').textContent=t};
+fetch('/api/me',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  if(d.ok)enter();else if(!d.configured)lerr('서버에 관리자 비밀번호(ADMIN_PASSWORD)가 설정되지 않았습니다.');
+}).catch(()=>lerr('서버에 연결하지 못했습니다. Railway 주소로 접속해 주세요.'));
+$('lgf').addEventListener('submit',async e=>{e.preventDefault();
+  const b=e.target.querySelector('button');b.disabled=true;
+  try{
+    const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value})});
+    const d=await r.json().catch(()=>({}));
+    if(d.ok){$('pw').value='';lerr('');enter()}
+    else{lerr(d.error==='too_many'?'로그인 시도가 너무 많습니다. 15분 뒤 다시 시도해 주세요.':d.error==='not_configured'?'서버에 관리자 비밀번호(ADMIN_PASSWORD)가 설정되지 않았습니다.':'비밀번호가 맞지 않습니다.');$('pw').select()}
+  }catch(err){lerr('서버에 연결하지 못했습니다.')}
+  finally{b.disabled=false}
+});
+$('bOut').addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST'})}catch(e){}location.reload()});
 
 /* tabs */
 const panels=[...document.querySelectorAll('.panel')];
