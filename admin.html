@@ -177,7 +177,7 @@
 {
 const PW='1';
 const DRAFT='choitax-draft', CFG='choitax-gh';
-const DEF_CFG={owner:'ctajun530-ui',repo:'test',branch:'claude/bold-franklin-fsezyd',token:''};
+const DEF_CFG={owner:'ctajun530-ui',repo:'test',branch:'main',token:''};
 const $=id=>document.getElementById(id);
 const E=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
