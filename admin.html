@@ -79,6 +79,10 @@
   ol.steps{padding-left:20px;margin:6px 0 14px;font-size:15px}ol.steps li{margin:6px 0}
   .keybox{display:flex;gap:8px;flex-wrap:wrap}.keybox input{flex:1;min-width:200px;font-family:ui-monospace,Menlo,monospace}
   .badge-new{background:#dc2626;color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:6px}
+  .icp{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+  .ico{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#4b5563;font-size:12px;min-height:44px}
+  .ico:hover{border-color:var(--sky)}
+  .ico.on{background:var(--grad);color:#fff;border-color:transparent}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
   .toast.show{opacity:1}
   @media(max-width:700px){.g2,.g3{grid-template-columns:1fr}.card{padding:20px 16px}}
@@ -203,6 +207,7 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="icons.js"></script>
 <script>
 {
 const DRAFT='choitax-draft', CFG='choitax-gh';
@@ -285,16 +290,17 @@ $('notices').addEventListener('click',e=>{const b=e.target.closest('[data-a=del]
 function drawSvcs(){
   const L=C.services;
   $('svcs').innerHTML=L.length?L.map((v,i)=>`<div class="item" data-i="${i}">
-    <div class="g3"><div><label>아이콘 글자</label><input type="text" data-f="ic" value="${E(v.ic)}" maxlength="3"></div>
-    <div><label>업무명</label><input type="text" data-f="title" value="${E(v.title)}"></div></div>
+    <label>업무명</label><input type="text" data-f="title" value="${E(v.title)}">
+    <label>아이콘</label><div class="icp" role="radiogroup" aria-label="아이콘 선택">${Object.keys(ICONS).map(k=>`<button type="button" class="ico ${k===v.ic?'on':''}" data-ic="${k}" role="radio" aria-checked="${k===v.ic}" title="${E(ICONS[k].name)}">${iconSvg(k,24)}<span>${E(ICONS[k].name)}</span></button>`).join('')}</div>
     <label>설명</label><input type="text" data-f="desc" value="${E(v.desc)}">
     <label>세부 항목 (한 줄에 하나)</label><textarea data-f="items">${E((v.items||[]).join('\n'))}</textarea>
     <div class="acts"><button class="btn b-ghost" type="button" data-a="up" ${i?'':'disabled'}>▲ 위로</button><button class="btn b-ghost" type="button" data-a="down" ${i<L.length-1?'':'disabled'}>▼ 아래로</button><button class="btn b-del" type="button" data-a="del">삭제</button></div></div>`).join('')
     :'<div class="empty">업무분야가 없습니다.</div>';
 }
-$('addSvc').addEventListener('click',()=>{C.services.push({ic:'',title:'',desc:'',items:[]});touch();drawSvcs();const its=$('svcs').querySelectorAll('.item');its[its.length-1].querySelector('[data-f=title]').focus()});
+$('addSvc').addEventListener('click',()=>{C.services.push({ic:'report',title:'',desc:'',items:[]});touch();drawSvcs();const its=$('svcs').querySelectorAll('.item');its[its.length-1].querySelector('[data-f=title]').focus()});
 $('svcs').addEventListener('input',e=>{const it=e.target.closest('.item');if(!it)return;const v=C.services[+it.dataset.i],f=e.target.dataset.f;v[f]=f==='items'?lines(e.target.value):e.target.value;touch()});
-$('svcs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const L=C.services,i=+b.closest('.item').dataset.i,a=b.dataset.a;
+$('svcs').addEventListener('click',e=>{const ic=e.target.closest('[data-ic]');if(ic){const it=ic.closest('.item');C.services[+it.dataset.i].ic=ic.dataset.ic;touch();it.querySelectorAll('.ico').forEach(x=>{const on=x===ic;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});return}
+  const b=e.target.closest('[data-a]');if(!b)return;const L=C.services,i=+b.closest('.item').dataset.i,a=b.dataset.a;
   if(a==='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 삭제';return}L.splice(i,1)}
   if(a==='up')[L[i-1],L[i]]=[L[i],L[i-1]];
   if(a==='down')[L[i+1],L[i]]=[L[i],L[i+1]];
