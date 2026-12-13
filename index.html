@@ -129,7 +129,14 @@
   form button{margin-top:20px;width:100%;border:0;background:var(--grad);color:#fff;padding:16px;border-radius:12px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
   .agree{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:14px}
   .agree input{width:auto}
-  .map{margin-top:20px;border-radius:14px;height:200px;background:var(--light);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center}
+  .map{margin-top:20px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .map-view{display:block;position:relative;height:190px;background:#e8f0e3;background-image:linear-gradient(90deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%),linear-gradient(0deg,transparent 44%,#fff 44%,#fff 50%,transparent 50%),linear-gradient(30deg,transparent 70%,#f3f6fb 70%,#f3f6fb 74%,transparent 74%)}
+  .map-view .pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);background:#03c75a;color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+  .map-view .pin::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-top-color:#03c75a;border-bottom:0}
+  .map-bar{display:flex;gap:8px;padding:12px;background:#fff;flex-wrap:wrap}
+  .map-bar a{flex:1;min-width:130px;text-align:center;padding:11px;border-radius:10px;font-weight:700;font-size:14px}
+  .map-bar .nv{background:#03c75a;color:#fff}
+  .map-bar .rt{border:1px solid #03c75a;color:#03a94d}
 
   footer{background:#0a1633;color:#9ca3af;padding:50px 0;font-size:14px}
   footer .logo{color:#fff;margin-bottom:14px;display:block}
@@ -300,7 +307,13 @@
           <div class="info-row"><dt>주소</dt><dd>대구광역시 달서구 달구벌대로344길 68, 더영스퀘어 2층 202호 (두류동)</dd></div>
           <div class="info-row"><dt>업무시간</dt><dd>평일 09:00 – 18:00<br>(토·일·공휴일 휴무, 사전 예약 시 상담 가능)</dd></div>
         </dl>
-        <div class="map">지도 영역<br>(네이버·카카오 지도 퍼가기 코드를 넣어주세요)</div>
+        <div class="map">
+          <a class="map-view" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EB%8B%AC%EA%B5%AC%EB%B2%8C%EB%8C%80%EB%A1%9C344%EA%B8%B8%2068%20%EB%8D%94%EC%98%81%EC%8A%A4%ED%80%98%EC%96%B4" target="_blank" rel="noopener" aria-label="네이버 지도에서 사무소 위치 보기"><span class="pin">세무사최주은사무소</span></a>
+          <div class="map-bar">
+            <a class="nv" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EB%8B%AC%EA%B5%AC%EB%B2%8C%EB%8C%80%EB%A1%9C344%EA%B8%B8%2068%20%EB%8D%94%EC%98%81%EC%8A%A4%ED%80%98%EC%96%B4" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+            <a class="rt" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%9C%EA%B5%AC%20%EB%8B%AC%EA%B5%AC%EB%B2%8C%EB%8C%80%EB%A1%9C344%EA%B8%B8%2068%20%EB%8D%94%EC%98%81%EC%8A%A4%ED%80%98%EC%96%B4" target="_blank" rel="noopener">길찾기</a>
+          </div>
+        </div>
       </div>
       <div class="card">
         <h3>온라인 상담 신청</h3>
