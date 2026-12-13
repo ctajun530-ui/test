@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>세무사최주은사무소 | 대구 세무사</title>
+<meta name="description" content="대구 세무사최주은사무소 - 기장대리, 세무조정, 양도·상속·증여세, 세무조사 대응. 사업자 곁에서 함께 고민하는 세무 파트너.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#0b1f4b; --blue:#1d4ed8; --sky:#3b82f6; --light:#eef4ff;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --white:#fff;
+    --grad:linear-gradient(135deg,#0b1f4b 0%,#1d4ed8 60%,#3b82f6 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.7;word-break:keep-all;background:#fff}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-weight:800;font-size:20px;color:var(--navy);letter-spacing:-.02em}
+  .logo span{color:var(--blue)}
+  nav ul{display:flex;gap:32px;list-style:none}
+  nav a{font-weight:600;font-size:15px;color:#374151;transition:color .2s}
+  nav a:hover{color:var(--blue)}
+  .nav-cta{background:var(--blue);color:#fff!important;padding:9px 18px;border-radius:999px}
+  .menu-btn{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--navy)}
+
+  /* hero */
+  .hero{background:var(--grad);color:#fff;padding:140px 0 0;overflow:hidden;position:relative}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:480px;height:480px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;position:relative;z-index:1}
+  .hero-text{padding-bottom:110px}
+  .eyebrow{display:inline-block;font-size:14px;font-weight:600;letter-spacing:.08em;background:rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+  .hero h1{font-size:clamp(34px,5vw,54px);line-height:1.25;font-weight:800;letter-spacing:-.03em;margin-bottom:22px}
+  .hero h1 em{font-style:normal;color:#bfdbfe}
+  .hero p{font-size:18px;opacity:.9;margin-bottom:36px;max-width:520px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn-white{background:#fff;color:var(--navy)}
+  .btn-line{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+  .hero-photo img{width:100%;max-width:440px;margin-left:auto;border-radius:220px 220px 0 0;object-fit:cover;aspect-ratio:4/5;object-position:center top;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+
+  /* stats */
+  .stats{background:var(--navy);color:#fff}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+  .stat{padding:32px 10px;border-right:1px solid rgba(255,255,255,.1)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:22px;font-weight:800;color:#93c5fd}
+  .stat span{font-size:14px;opacity:.8}
+
+  /* sections */
+  section{padding:110px 0}
+  .sec-head{text-align:center;margin-bottom:60px}
+  .sec-head small{display:block;color:var(--blue);font-weight:700;letter-spacing:.15em;font-size:13px;margin-bottom:10px}
+  .sec-head h2{font-size:clamp(28px,3.5vw,38px);font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+  .sec-head p{color:var(--muted);margin-top:12px}
+
+  /* greeting */
+  .greet .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+  .greet-photo{position:relative}
+  .greet-photo img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;object-position:top}
+  .greet-photo::before{content:"";position:absolute;inset:24px -24px -24px 24px;border-radius:20px;background:var(--light);z-index:-1}
+  .greet-text small{color:var(--blue);font-weight:700;letter-spacing:.15em;font-size:13px}
+  .greet-text h2{font-size:clamp(26px,3vw,34px);font-weight:800;color:var(--navy);line-height:1.4;margin:12px 0 26px;letter-spacing:-.03em}
+  .greet-text p{color:#4b5563;margin-bottom:16px;font-size:17px}
+  .sign{margin-top:30px;font-size:17px;color:var(--muted)}
+  .sign b{font-size:24px;color:var(--navy);margin-left:8px}
+
+  /* services */
+  .services{background:#f8fafc}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px 30px;transition:all .25s}
+  .svc:hover{border-color:var(--sky);transform:translateY(-6px);box-shadow:0 18px 40px rgba(29,78,216,.12)}
+  .svc .ic{width:54px;height:54px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:24px;margin-bottom:22px}
+  .svc h3{font-size:20px;color:var(--navy);margin-bottom:10px;font-weight:700}
+  .svc p{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .svc ul{list-style:none;font-size:14px;color:#4b5563}
+  .svc li::before{content:"✓ ";color:var(--blue);font-weight:700}
+
+  /* why */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .why{text-align:center;padding:30px 18px}
+  .why .num{font-size:44px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .why h3{font-size:18px;color:var(--navy);margin:14px 0 8px}
+  .why p{font-size:15px;color:var(--muted)}
+
+  /* profile */
+  .profile{background:var(--grad);color:#fff}
+  .profile .sec-head small{color:#bfdbfe}.profile .sec-head h2{color:#fff}
+  .profile .wrap>.grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+  .profile img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;object-position:top;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .profile h3{font-size:32px;font-weight:800;margin-bottom:4px}
+  .profile h3 span{font-size:18px;font-weight:500;opacity:.8;margin-left:8px}
+  .profile .tag{opacity:.85;margin-bottom:30px}
+  .pf-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:26px 30px;margin-bottom:16px}
+  .pf-box h4{font-size:15px;color:#bfdbfe;margin-bottom:10px;letter-spacing:.05em}
+  .pf-box ul{list-style:none}
+  .pf-box li{padding:3px 0;font-size:16px}
+  .pf-box li::before{content:"· ";color:#93c5fd}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .step{position:relative;background:var(--light);border-radius:18px;padding:34px 24px}
+  .step::before{counter-increment:s;content:"STEP 0" counter(s);font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.1em}
+  .step h3{font-size:19px;color:var(--navy);margin:10px 0 6px}
+  .step p{font-size:15px;color:var(--muted)}
+
+  /* contact */
+  .contact{background:#f8fafc}
+  .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .card{background:#fff;border-radius:20px;padding:40px;border:1px solid var(--line)}
+  .card h3{font-size:22px;color:var(--navy);margin-bottom:22px}
+  .info-row{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .info-row:last-child{border-bottom:0}
+  .info-row dt{width:90px;flex-shrink:0;font-weight:700;color:var(--blue)}
+  .info-row dd{color:#374151}
+  form label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px;color:#374151}
+  form input,form select,form textarea{width:100%;padding:13px 14px;border:1px solid #d1d5db;border-radius:10px;font:inherit;font-size:15px}
+  form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--sky);border-color:transparent}
+  form textarea{min-height:110px;resize:vertical}
+  form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  form button{margin-top:20px;width:100%;border:0;background:var(--grad);color:#fff;padding:16px;border-radius:12px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+  .agree{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:14px}
+  .agree input{width:auto}
+  .map{margin-top:20px;border-radius:14px;height:200px;background:var(--light);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center}
+
+  footer{background:#0a1633;color:#9ca3af;padding:50px 0;font-size:14px}
+  footer .logo{color:#fff;margin-bottom:14px;display:block}
+  footer p{line-height:1.9}
+
+  .float-call{position:fixed;right:22px;bottom:22px;z-index:40;background:var(--blue);color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 10px 24px rgba(29,78,216,.4)}
+
+  @media(max-width:960px){
+    nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line)}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:0;padding:10px 24px}
+    nav li{padding:12px 0;border-bottom:1px solid #f3f4f6}
+    .menu-btn{display:block}
+    .hero .wrap,.greet .wrap,.profile .wrap>.grid,.contact .grid{grid-template-columns:1fr}
+    .hero-text{padding-bottom:20px}
+    .hero-photo img{margin:0 auto;max-width:340px}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .why-grid,.steps{grid-template-columns:1fr 1fr}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .greet-photo{max-width:420px;margin:0 auto}
+    .profile img{max-width:380px;margin:0 auto}
+    section{padding:80px 0}
+  }
+  @media(max-width:600px){
+    .svc-grid,.why-grid,.steps{grid-template-columns:1fr}
+    form .row{grid-template-columns:1fr}
+    .card{padding:28px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo">세무사<span>최주은</span>사무소</a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#greeting">인사말</a></li>
+        <li><a href="#services">업무분야</a></li>
+        <li><a href="#profile">세무사 소개</a></li>
+        <li><a href="#process">상담절차</a></li>
+        <li><a href="#contact" class="nav-cta">상담문의</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" aria-label="메뉴 열기" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow">DAEGU TAX ACCOUNTANT</span>
+      <h1>사업의 모든 순간,<br><em>믿을 수 있는</em><br>세무 파트너</h1>
+      <p>대구 세무사최주은사무소는 대표 세무사가 직접 상담하고 책임지는 맞춤형 세무 서비스를 제공합니다.</p>
+      <div class="btns">
+        <a href="#contact" class="btn btn-white">무료 상담 신청</a>
+        <a href="#services" class="btn btn-line">업무분야 보기</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="images/profile-2.jpg" alt="최주은 세무사">
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>1:1 직접상담</b><span>대표 세무사 책임 상담</span></div>
+    <div class="stat"><b>기장·신고</b><span>개인·법인 사업자 전문</span></div>
+    <div class="stat"><b>재산세제</b><span>양도·상속·증여 컨설팅</span></div>
+    <div class="stat"><b>신속 응대</b><span>궁금한 점은 바로 답변</span></div>
+  </div>
+</div>
+
+<!-- GREETING -->
+<section class="greet" id="greeting">
+  <div class="wrap">
+    <div class="greet-photo"><img src="images/profile-1.jpg" alt="최주은 세무사 인사"></div>
+    <div class="greet-text">
+      <small>GREETING</small>
+      <h2>숫자 너머의 사람과 사업을<br>먼저 생각하겠습니다.</h2>
+      <p>안녕하세요. 세무사최주은사무소 대표 세무사 최주은입니다.</p>
+      <p>세금은 사업을 하는 모든 분들께 피할 수 없는 고민입니다. 복잡한 세법과 매년 바뀌는 제도 속에서 대표님은 본업에만 집중하실 수 있도록, 저희가 꼼꼼하게 살피고 미리 준비하겠습니다.</p>
+      <p>단순히 신고를 대신하는 것을 넘어, 사업의 성장 단계마다 꼭 필요한 절세 방안과 리스크를 먼저 알려드리는 든든한 파트너가 되겠습니다.</p>
+      <p class="sign">대표 세무사 <b>최주은</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <small>SERVICES</small>
+      <h2>업무분야</h2>
+      <p>사업자부터 개인 자산관리까지, 필요한 세무 서비스를 한 곳에서</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><div class="ic">📒</div><h3>기장대리</h3><p>매월 장부 작성부터 각종 신고까지 정확하게 관리합니다.</p><ul><li>개인·법인 복식부기 기장</li><li>부가가치세 신고</li><li>원천세·4대보험 관리</li></ul></div>
+      <div class="svc"><div class="ic">📊</div><h3>세무조정·신고</h3><p>종합소득세·법인세 신고를 절세 관점에서 검토합니다.</p><ul><li>종합소득세 신고</li><li>법인세 세무조정</li><li>성실신고확인</li></ul></div>
+      <div class="svc"><div class="ic">🏠</div><h3>양도소득세</h3><p>부동산·주식 양도 전 사전 검토로 세 부담을 줄입니다.</p><ul><li>1세대 1주택 비과세 검토</li><li>양도 시기·방법 컨설팅</li><li>양도소득세 신고</li></ul></div>
+      <div class="svc"><div class="ic">👨‍👩‍👧</div><h3>상속·증여세</h3><p>가족의 자산 이전을 장기적인 계획으로 설계합니다.</p><ul><li>상속세 신고 및 재산평가</li><li>사전 증여 플랜 설계</li><li>가업승계 상담</li></ul></div>
+      <div class="svc"><div class="ic">🛡️</div><h3>세무조사 대응</h3><p>조사 준비부터 마무리까지 납세자 입장에서 대응합니다.</p><ul><li>세무조사 사전 진단</li><li>조사 입회 및 소명</li><li>소명자료 작성</li></ul></div>
+      <div class="svc"><div class="ic">⚖️</div><h3>조세불복·경정청구</h3><p>부당하거나 더 낸 세금, 되찾을 방법을 찾아드립니다.</p><ul><li>경정청구(환급)</li><li>이의신청·심사·심판청구</li><li>과세전적부심사</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <small>WHY US</small>
+      <h2>세무사최주은사무소를 선택하는 이유</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why"><div class="num">01</div><h3>대표 세무사 직접 상담</h3><p>모든 상담과 최종 검토를 대표 세무사가 직접 책임집니다.</p></div>
+      <div class="why"><div class="num">02</div><h3>먼저 알려드리는 관리</h3><p>신고 일정과 절세 포인트를 놓치지 않도록 미리 안내합니다.</p></div>
+      <div class="why"><div class="num">03</div><h3>이해하기 쉬운 설명</h3><p>어려운 세법 용어 대신, 대표님 상황에 맞춰 쉽게 설명합니다.</p></div>
+      <div class="why"><div class="num">04</div><h3>대구 지역 밀착</h3><p>대구 지역 사업자분들 가까이에서 언제든 찾아뵙습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="profile" id="profile">
+  <div class="wrap">
+    <div class="sec-head"><small>PROFILE</small><h2>세무사 소개</h2></div>
+    <div class="grid">
+      <img src="images/profile-3.jpg" alt="최주은 세무사 프로필">
+      <div>
+        <h3>최주은<span>대표 세무사</span></h3>
+        <p class="tag">“고객의 입장에서 끝까지 고민하는 세무사가 되겠습니다.”</p>
+        <!-- TODO: 실제 학력·경력·자격 사항으로 교체해 주세요 -->
+        <div class="pf-box"><h4>학력</h4><ul><li>[출신 학교 / 학과 입력]</li></ul></div>
+        <div class="pf-box"><h4>경력</h4><ul><li>현) 세무사최주은사무소 대표 세무사</li><li>[이전 경력 입력]</li><li>[위원·강의 등 활동 입력]</li></ul></div>
+        <div class="pf-box"><h4>자격</h4><ul><li>세무사</li><li>[기타 자격 입력]</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><small>PROCESS</small><h2>상담 절차</h2><p>처음 오시는 분도 편하게 시작하실 수 있습니다</p></div>
+    <div class="steps">
+      <div class="step"><h3>상담 신청</h3><p>전화 또는 아래 문의 양식으로 편하게 연락 주세요.</p></div>
+      <div class="step"><h3>현황 파악</h3><p>사업 현황과 고민을 듣고 필요한 자료를 안내드립니다.</p></div>
+      <div class="step"><h3>맞춤 제안</h3><p>상황에 맞는 서비스 범위와 수수료를 투명하게 제안합니다.</p></div>
+      <div class="step"><h3>업무 진행</h3><p>담당자가 정해져 처음부터 끝까지 책임지고 관리합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><small>CONTACT</small><h2>상담문의 · 오시는 길</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3>사무소 안내</h3>
+        <!-- TODO: 실제 연락처·주소로 교체해 주세요 -->
+        <dl>
+          <div class="info-row"><dt>전화</dt><dd><a href="tel:000-000-0000">[053-000-0000]</a></dd></div>
+          <div class="info-row"><dt>팩스</dt><dd>[053-000-0000]</dd></div>
+          <div class="info-row"><dt>이메일</dt><dd>[이메일 주소]</dd></div>
+          <div class="info-row"><dt>주소</dt><dd>대구광역시 [상세 주소 입력]</dd></div>
+          <div class="info-row"><dt>업무시간</dt><dd>평일 09:00 – 18:00<br>(토·일·공휴일 휴무, 사전 예약 시 상담 가능)</dd></div>
+        </dl>
+        <div class="map">지도 영역<br>(네이버·카카오 지도 퍼가기 코드를 넣어주세요)</div>
+      </div>
+      <div class="card">
+        <h3>온라인 상담 신청</h3>
+        <form onsubmit="event.preventDefault();alert('상담 신청이 접수되었습니다. 빠르게 연락드리겠습니다.');this.reset();">
+          <div class="row">
+            <div><label for="name">성함 / 상호</label><input id="name" required placeholder="홍길동"></div>
+            <div><label for="tel">연락처</label><input id="tel" type="tel" required placeholder="010-0000-0000"></div>
+          </div>
+          <label for="type">상담 분야</label>
+          <select id="type">
+            <option>기장대리</option><option>종합소득세·법인세 신고</option><option>양도소득세</option>
+            <option>상속·증여세</option><option>세무조사 대응</option><option>조세불복·경정청구</option><option>기타</option>
+          </select>
+          <label for="msg">문의 내용</label>
+          <textarea id="msg" placeholder="상담받고 싶은 내용을 간단히 적어주세요."></textarea>
+          <label class="agree"><input type="checkbox" required> 개인정보 수집·이용에 동의합니다.</label>
+          <button type="submit">상담 신청하기</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">세무사최주은사무소</span>
+    <p>대표 세무사 최주은 | 사업자등록번호 [000-00-00000]<br>
+    주소 대구광역시 [상세 주소] | 전화 [053-000-0000]</p>
+    <p style="margin-top:14px">© 2026 세무사최주은사무소. All rights reserved.</p>
+  </div>
+</footer>
+
+<a href="tel:000-000-0000" class="float-call" aria-label="전화 상담">📞</a>
+
+<script>
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body>
+</html>
