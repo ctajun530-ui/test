@@ -54,23 +54,28 @@ const verified = new Map();   // 인증표 -> { tel, exp }
 let smsDay = '', smsCount = 0;
 const hashCode = (tel, code) => crypto.createHmac('sha256', SECRET).update(tel + ':' + code).digest('hex');
 function recent(list, ms) { const now = Date.now(); return (list || []).filter((t) => now - t < ms); }
-async function sendSms(to, text) {
+function solapiAuth() {
   const date = new Date().toISOString();
   const salt = crypto.randomBytes(16).toString('hex');
   const signature = crypto.createHmac('sha256', SMS_SECRET).update(date + salt).digest('hex');
-  const r = await fetch(`${SMS_API}/messages/v4/send`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `HMAC-SHA256 apiKey=${SMS_KEY}, date=${date}, salt=${salt}, signature=${signature}`,
-    },
-    body: JSON.stringify({ message: { to, from: SMS_FROM, text } }),
+  return `HMAC-SHA256 apiKey=${SMS_KEY}, date=${date}, salt=${salt}, signature=${signature}`;
+}
+async function solapi(method, path, body) {
+  const r = await fetch(SMS_API + path, {
+    method,
+    headers: { 'Content-Type': 'application/json', Authorization: solapiAuth() },
+    body: body ? JSON.stringify(body) : undefined,
     signal: AbortSignal.timeout(10000),
   });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok || d.errorCode) throw new Error(d.errorMessage || d.errorCode || `HTTP ${r.status}`);
+  if (!r.ok || d.errorCode) {
+    const e = new Error(d.errorMessage || d.errorCode || `HTTP ${r.status}`);
+    e.code = d.errorCode || `HTTP ${r.status}`;
+    throw e;
+  }
   return d;
 }
+const sendSms = (to, text) => solapi('POST', '/messages/v4/send', { message: { to, from: SMS_FROM, text } });
 // 오래된 인증 기록 정리
 setInterval(() => {
   const now = Date.now();
@@ -316,6 +321,39 @@ async function api(req, res, p) {
     }
     return json(res, 405, { ok: false });
   }
+  // 문자(솔라피) 상태·테스트 발송 (관리자만)
+  if (p.startsWith('/api/sms/admin/')) {
+    if (!validToken(cookies(req).admin_session)) return json(res, 401, { ok: false, error: 'login' });
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+    const missing = [!SMS_KEY && 'SOLAPI_API_KEY', !SMS_SECRET && 'SOLAPI_API_SECRET', !SMS_FROM && 'SOLAPI_SENDER'].filter(Boolean);
+    if (p === '/api/sms/admin/status' && req.method === 'GET') {
+      const out = { ok: true, on: SMS_ON, missing, sender: SMS_FROM ? fmtTel(SMS_FROM) : '', today: smsDay === today ? smsCount : 0, max: SMS_DAILY_MAX };
+      if (SMS_KEY && SMS_SECRET) {
+        try { const b = await solapi('GET', '/cash/v1/balance'); out.balance = b.balance; out.point = b.point; }
+        catch (e) { out.balanceError = e.message; }
+      }
+      return json(res, 200, out);
+    }
+    if (p === '/api/sms/admin/test' && req.method === 'POST') {
+      if (!SMS_ON) return json(res, 200, { ok: false, error: '설정이 비어 있습니다: ' + missing.join(', ') });
+      const to = normTel((await readBody(req)).to);
+      if (!isMobile(to)) return json(res, 200, { ok: false, error: '받을 휴대폰 번호(010으로 시작)를 확인해 주세요.' });
+      if (Date.now() - (api.lastTest || 0) < 10e3) return json(res, 200, { ok: false, error: '10초 후에 다시 보내주세요.' });
+      if (smsDay !== today) { smsDay = today; smsCount = 0; }
+      if (smsCount >= SMS_DAILY_MAX) return json(res, 200, { ok: false, error: `오늘 발송 한도(${SMS_DAILY_MAX}건)를 넘었습니다.` });
+      api.lastTest = Date.now();
+      try {
+        const d = await sendSms(to, '[세무사최주은사무소] 홈페이지 문자 발송 테스트입니다. 이 문자가 오면 문자 인증이 정상입니다.');
+        smsCount++;
+        return json(res, 200, { ok: true, to: fmtTel(to), statusCode: d.statusCode, statusMessage: d.statusMessage });
+      } catch (e) {
+        console.error('테스트 문자 발송 실패', e.code, e.message);
+        return json(res, 200, { ok: false, error: e.message, code: e.code });
+      }
+    }
+    return json(res, 404, { ok: false });
+  }
+
   // 텔레그램 설정 확인·테스트 (관리자만)
   if (p.startsWith('/api/telegram/')) {
     if (!validToken(cookies(req).admin_session)) return json(res, 401, { ok: false, error: 'login' });
