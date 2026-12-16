@@ -388,7 +388,9 @@ async function api(req, res, p) {
 }
 
 function serveFile(req, res, p) {
+  if (p === '/v2') { res.writeHead(301, { Location: '/v2/' }); return res.end(); }
   if (p === '/' || p === '') p = '/index.html';
+  else if (p.endsWith('/')) p += 'index.html';
   if (p === '/admin') p = '/admin.html';
   let decoded;
   try { decoded = decodeURIComponent(p); } catch { return notFound(res); }
