@@ -388,7 +388,8 @@ async function api(req, res, p) {
 }
 
 function serveFile(req, res, p) {
-  if (p === '/v2') { res.writeHead(301, { Location: '/v2/' }); return res.end(); }
+  if (/^\/v2(\/[a-z-]+)*$/.test(p)) { res.writeHead(301, { Location: p + '/' }); return res.end(); }
+  if (/^\/v2\/services\/[a-z-]+\/$/.test(p)) p = '/v2/service.html';
   if (p === '/' || p === '') p = '/index.html';
   else if (p.endsWith('/')) p += 'index.html';
   if (p === '/admin') p = '/admin.html';

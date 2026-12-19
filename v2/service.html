@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>업무 안내 | 세무사최주은사무소</title>
+<meta name="description" content="세무사최주은사무소 업무 안내 — 어떤 세금인지, 누가 언제 신고하는지, 진행 순서와 준비 서류, 자주 묻는 질문을 정리했습니다.">
+<link rel="icon" href="/images/logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/v2/style.css">
+</head>
+<body>
+<main id="main"></main>
+<section class="sec tone" id="consult"></section>
+
+<script src="/icons.js"></script>
+<script src="/v2/data.js"></script>
+<script>
+(() => {
+  const T = window.TAX;
+  const id = (location.pathname.match(/\/v2\/services\/([a-z-]+)\/?$/) || [])[1];
+  const s = T.S[id];
+  const main = document.getElementById('main');
+  if (!s) { location.replace('/v2/services/'); return; }
+  document.getElementById('consult').dataset.type = s.name;
+  const grp = T.GROUPS.find(g => g.items.includes(id));
+  document.title = `${s.title} | 대구 달서구 세무사최주은사무소`;
+  document.querySelector('meta[name=description]').content = s.lead;
+  window.__svc = { id, s, grp };
+})();
+</script>
+<script src="/v2/common.js"></script>
+<script>
+(() => {
+  if (!window.__svc) return;
+  const { id, s, grp } = window.__svc, T = window.TAX, { E, ic, svc, ARR, TEL, KAKAO } = window.V2;
+  const DOC = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
+  const tabs = [['what', '어떤 세금'], ['who', '신고 대상'], ['when', '신고 기한'], ['flow', '진행 순서'], ['docs', '준비 서류'], ['faq', '자주 묻는 질문'], ['consult', '상담 신청']];
+  const cols = T.COLS.filter(c => c.rel.includes(id));
+  const others = T.GROUPS.flatMap(g => g.items).filter(x => x !== id);
+  document.getElementById('main').innerHTML = `
+  <section class="phero"><div class="w">
+    <div class="crumb"><a href="/v2/">홈</a> › <a href="/v2/services/">업무 안내</a> › ${E(grp.name)}</div>
+    <span class="k">${E(grp.name)}</span>
+    <h1>${E(s.title)}</h1>
+    <p>${E(s.lead)}</p>
+    <div class="btns"><a class="btn b-o" href="#consult">${E(s.name)} 상담 신청</a><a class="btn b-k" data-c="kakao" href="${E(window.V2.C.kakao)}" target="_blank" rel="noopener">${KAKAO}카카오톡</a><a class="btn b-line" data-tel href="tel:0537162005">${TEL}<span data-c="phone"></span></a></div>
+  </div></section>
+  <nav class="ptabs" aria-label="이 페이지 목차"><div class="w">${tabs.map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}</div></nav>
+  <div class="w">
+    <section class="blk" id="what">
+      <h2><span class="no">01</span>${E(s.name)}는 어떤 세금인가요?</h2>
+      <div class="what"><div class="txt">${s.what.map(p => `<p>${E(p)}</p>`).join('')}</div>
+      <div class="keybox"><h3>한눈에 보기</h3><ul>${s.key.map(([k, v]) => `<li><b>${E(k)}</b> · ${E(v)}</li>`).join('')}</ul></div></div>
+    </section>
+    <section class="blk" id="who">
+      <h2><span class="no">02</span>이런 분이 신고합니다</h2>
+      <ul class="chk">${s.who.map(x => `<li>${E(x)}</li>`).join('')}</ul>
+    </section>
+    <section class="blk" id="when">
+      <h2><span class="no">03</span>언제 신고하나요?</h2>
+      <table class="when"><tbody>${s.when.map(([k, v]) => `<tr><th scope="row">${E(k)}</th><td>${v}</td></tr>`).join('')}</tbody></table>
+      <p class="fnote">기한이 토요일·공휴일이면 다음 영업일까지입니다. 전체 일정은 <a href="/v2/calendar/" style="color:var(--b);font-weight:700">월별 세무 일정</a>에서 볼 수 있습니다.</p>
+    </section>
+    <section class="blk">
+      <h2><span class="no">04</span>상담하면 이렇게 봅니다</h2>
+      <div class="two"><div><h3>먼저 확인하는 것</h3><ul>${s.check.map(x => `<li>${E(x)}</li>`).join('')}</ul></div><div><h3>맡기시면 하는 일</h3><ul>${s.doing.map(x => `<li>${E(x)}</li>`).join('')}</ul></div></div>
+    </section>
+    <section class="blk" id="flow">
+      <h2><span class="no">05</span>진행 순서</h2>
+      <ol class="flow">${s.flow.map(([a, b]) => `<li><b>${E(a)}</b><span>${E(b)}</span></li>`).join('')}</ol>
+    </section>
+    <section class="blk" id="docs">
+      <h2><span class="no">06</span>상담 전 준비 서류</h2>
+      <ul class="docs">${s.docs.map(([a, b]) => `<li>${DOC}<div>${E(a)}${b ? `<small>${E(b)}</small>` : ''}</div></li>`).join('')}</ul>
+      <p class="fnote">서류가 다 없어도 괜찮습니다. 있는 것만 가지고 먼저 상담받으시면 필요한 서류와 발급 방법을 알려 드립니다.</p>
+      ${s.calc ? `<p style="margin-top:20px"><a class="pill" href="/v2/?calc=${s.calc}#calc">${E(s.name)} 계산기로 대략 계산해 보기 <span class="ar">${ARR}</span></a></p>` : ''}
+      ${s.fee ? `<p style="margin-top:20px"><a class="pill" href="/v2/#fees">신고대행 보수 ${E(s.fee)} <span class="ar">${ARR}</span></a></p>` : ''}
+    </section>
+    <section class="blk" id="faq">
+      <h2><span class="no">07</span>자주 묻는 질문</h2>
+      <div>${s.faq.map(([q, a]) => `<details class="qa"><summary>${E(q)}</summary><div class="a">${E(a)}</div></details>`).join('')}</div>
+    </section>
+    ${cols.length ? `<section class="blk"><h2>관련 칼럼</h2><div class="col-g">${cols.map(c => `<a class="cc" href="${E(c.u)}" target="_blank" rel="noopener"><span class="tg">${E(c.tg)} · 블로그</span><h3>${E(c.t)}</h3><p>${E(c.d)}</p><time>${E(c.dt)}</time></a>`).join('')}</div></section>` : ''}
+    <section class="blk"><h2>다른 업무도 보기</h2><div class="rel">${others.map(x => `<a href="${svc(x)}">${E(T.S[x].name)}</a>`).join('')}</div></section>
+  </div>`;
+  window.V2.paint();
+  const links = [...document.querySelectorAll('.ptabs a')];
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+  if (location.hash) setTimeout(() => { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }, 50);
+})();
+</script>
+</body>
+</html>
