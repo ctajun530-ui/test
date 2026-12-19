@@ -11,12 +11,11 @@
 </head>
 <body>
 <section class="phero"><div class="w">
-  <div class="crumb"><a href="/v2/">홈</a> › 업무 안내</div>
-  <h1>업무 안내</h1>
-  <p>세금마다 누가, 언제 신고하는지와 준비 서류를 정리했습니다. 어떤 세금인지 모르겠다면 상황부터 골라 보세요.</p>
-  <div class="btns"><a class="btn b-o" href="/v2/#situ">내 상황으로 세금 찾기</a><a class="btn b-line" href="/v2/calendar/">월별 세무 일정</a></div>
+  <div class="k">업무 안내</div>
+  <h1>어떤 세금이 궁금하신가요?</h1>
+  <p>세금 이름을 누르면 신고 대상, 기한, 준비 서류를 볼 수 있습니다.</p>
 </div></section>
-<main class="w" id="list"></main>
+<main class="w idx" id="list"></main>
 <section class="sec tone" id="consult"></section>
 <script src="/icons.js"></script>
 <script src="/v2/data.js"></script>
@@ -24,10 +23,8 @@
 <script>
 (() => {
   const T = window.TAX, { E, ic, svc } = window.V2;
-  document.getElementById('list').innerHTML = T.GROUPS.map(g => `<section class="blk" id="${g.id}">
-    <h2><span style="color:var(--o)">${ic(g.icon, 26)}</span>${E(g.name)}</h2>
-    <div class="svc-list">${g.items.map(id => { const s = T.S[id]; return `<a class="svc-card" href="${svc(id)}"><h3>${E(s.name)}<span style="color:var(--o)">›</span></h3><p>${E(s.what[0])}</p><span class="due">신고 · ${E(s.due)}</span></a>`; }).join('')}</div>
-  </section>`).join('') + `<section class="blk"><h2>그 밖의 업무</h2><div class="rel"><a href="#consult" data-consult="그 밖의 상담">연말정산</a><a href="#consult" data-consult="급여 · 원천세">4대보험 상담</a><a href="#consult" data-consult="그 밖의 상담">고용지원금 안내</a><a href="#consult" data-consult="종합소득세">부동산임대업 신고</a></div></section>`;
+  document.getElementById('list').innerHTML = T.GROUPS.map(g => `<section id="${g.id}"><h2>${ic(g.icon, 24)}${E(g.name)}</h2>
+    <div class="svc-list">${g.items.map(id => { const s = T.S[id]; return `<a class="svc-card" href="${svc(id)}"><b>${E(s.name)}</b><span>${E(s.due)}</span></a>`; }).join('')}</div></section>`).join('');
 })();
 </script>
 </body>

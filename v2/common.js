@@ -17,7 +17,7 @@ const megaHtml = T.GROUPS.map(g => `<div><h4>${E(g.name)}</h4>${g.items.map(id =
 const hd = document.createElement('header');
 hd.className = 'hd';
 hd.innerHTML = `<div class="w">
-  <a href="/v2/" class="logo"><img src="/images/logo.png" alt="" width="36" height="31">세무사최주은사무소</a>
+  <a href="/v2/" class="logo"><img src="/images/logo.png" alt="" width="30" height="26">세무사최주은사무소</a>
   <ul class="gnb">${navMain.map(([h, t], i) => `<li><a href="${h}"${(i === 0 && here.startsWith('/v2/services')) || (i === 1 && here.startsWith('/v2/calendar')) ? ' class="on"' : ''}>${t}</a>${i === 0 ? `<div class="mega">${megaHtml}</div>` : ''}</li>`).join('')}</ul>
   <div class="hd-r"><a class="hd-tel" data-tel href="tel:0537162005">${TEL}<span data-c="phone"></span></a><a class="btn b-o" href="#consult">상담 신청</a></div>
   <button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -52,7 +52,7 @@ if (cons) {
       <div class="f" id="smsBox" hidden><label for="smsCode">인증번호 <span id="smsTimer" class="sms-timer"></span></label><div class="tel-row"><input id="smsCode" inputmode="numeric" autocomplete="one-time-code" placeholder="문자로 받은 6자리"><button type="button" class="sms-btn" id="smsOk">확인</button></div></div>
       <p id="smsMsg" class="sms-msg" hidden role="status"></p>
       <div class="f"><label for="cType">상담 분야</label><select id="cType" name="type">${T.TYPES.map(t => `<option${t === preset ? ' selected' : ''}>${E(t)}</option>`).join('')}</select></div>
-      <div class="f"><label for="cMsg">상담 내용</label><textarea id="cMsg" name="msg" placeholder="예: 작년에 프리랜서로 일했는데 무슨 신고를 해야 하는지 궁금합니다."></textarea></div>
+      <div class="f"><label for="cMsg">상담 내용</label><textarea id="cMsg" name="msg" placeholder="상황을 간단히 적어 주세요."></textarea></div>
       <div class="attach" id="cAttach"></div>
       <div class="f"><label class="agree"><input type="checkbox" required> 상담 안내를 위해 이름·연락처·상담 내용을 수집·이용하는 데 동의합니다.</label></div>
       <button type="submit" class="btn b-o submit">상담 신청하기</button>
@@ -65,7 +65,7 @@ if (cons) {
 const ft = document.createElement('footer');
 ft.className = 'ft';
 ft.innerHTML = `<div class="w"><div class="top">
-  <div><span class="logo"><img src="/images/logo.png" alt="" width="36" height="31">세무사최주은사무소</span><p>감삼역 3번 출구 근처 세무사최주은사무소. 양도·상속·증여 등 재산 세금과 기장·부가세·종합소득세·법인세 신고, 법인 설립, 경정청구, 세무조사 대응을 상담합니다.</p></div>
+  <div><span class="logo"><img src="/images/logo.png" alt="" width="30" height="26">세무사최주은사무소</span><p>감삼역 3번 출구 도보 5분.<br>재산 세금부터 사업자 세무까지 세무사가 직접 상담합니다.</p></div>
   <div class="cols">${T.GROUPS.map(g => `<div><h4>${E(g.name)}</h4>${g.items.map(id => `<a href="${svc(id)}">${E(T.S[id].name)}</a>`).join('')}</div>`).join('')}
   <div><h4>안내</h4><a href="/v2/services/">업무 안내</a><a href="/v2/calendar/">세무 일정</a><a href="/v2/#fees">보수 안내</a><a href="/v2/#calc">세금 계산기</a><a href="/v2/#faq">자주 묻는 질문</a></div></div>
 </div><div class="bt" id="ftInfo"></div>
