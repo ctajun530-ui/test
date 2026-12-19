@@ -1,12 +1,14 @@
 /* 세무사최주은사무소 v2
-   포인트: 브랜드 오렌지(#FC6D26) + 스카이 블루(#00A6F4)
+   포인트: 오렌지(#F2711C) + 블루(#1A8FD6)
    나머지: 흰색 · 연회색 · 먹색 / 글꼴: SUIT */
 :root{
-  --o:#fc6d26;--o-d:#e0561a;--o-t:#fff2eb;          /* 브랜드 오렌지 */
-  --tf:#00a6f4;--tf-d:#0090d6;--tf-t:#eaf7fe;       /* 스카이 블루 */
-  --tx:#0078b8;                                      /* 흰 바탕 위 스카이 글자 */
-  --ink:#1d2127;--sub:#555b63;--muted:#888e96;--line:#e6e8eb;--soft:#f5f6f8;
-  --kakao:#ffcb2f;--kakao-ink:#2a2200;--r:14px;      /* 오렌지·스카이와 어울리는 골드 옐로 */
+  /* 두 색의 밝기와 채도를 비슷하게 맞춰 서로 부딪히지 않게 함
+     파랑 = 신뢰(구조·정보), 오렌지 = 행동(상담 버튼·금액) */
+  --o:#f2711c;--o-d:#d95e0c;--o-t:#fef2e9;          /* 오렌지 (에르메스 계열) */
+  --tf:#1a8fd6;--tf-d:#1479b8;--tf-t:#ebf5fc;       /* 블루 (로고 파랑과 하늘색 사이) */
+  --tx:#14709f;                                      /* 흰 바탕 위 블루 글자 */
+  --ink:#1e2329;--sub:#565c64;--muted:#8a9098;--line:#e5e8ec;--soft:#f5f7f9;
+  --kakao:#ffc83a;--kakao-ink:#2a2200;--r:14px;
 }
 @font-face{font-family:'SUIT Variable';font-weight:100 900;font-display:swap;src:url('/fonts/SUIT-Variable.woff2') format('woff2-variations'),url('/fonts/SUIT-Variable.woff2') format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -214,7 +216,7 @@ details.more[open] summary{margin-bottom:18px}
 .loc dd{font-weight:600;white-space:pre-line}
 .loc .ico{color:var(--tx);padding-top:2px}
 .mapcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;border-radius:18px;overflow:hidden;padding:26px;background:repeating-linear-gradient(0deg,transparent 0 38px,#e9ebee 38px 40px),repeating-linear-gradient(90deg,transparent 0 38px,#e9ebee 38px 40px),var(--soft);border:1px solid var(--line)}
-.mapcard .pin{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-45deg);width:46px;height:46px;border-radius:50% 50% 50% 0;background:var(--o);box-shadow:0 8px 18px rgba(252,109,38,.35)}
+.mapcard .pin{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-45deg);width:46px;height:46px;border-radius:50% 50% 50% 0;background:var(--o);box-shadow:0 8px 18px rgba(242,113,28,.32)}
 .mapcard .pin::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff}
 .mapcard b{font-size:18px}.mapcard span{color:var(--sub);font-size:14px;margin-top:2px}
 .mapcard:hover b{color:var(--o)}
