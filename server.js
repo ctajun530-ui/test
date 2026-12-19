@@ -390,6 +390,7 @@ async function api(req, res, p) {
 function serveFile(req, res, p) {
   if (/^\/v2(\/[a-z-]+)*$/.test(p)) { res.writeHead(301, { Location: p + '/' }); return res.end(); }
   if (/^\/v2\/services\/[a-z-]+\/$/.test(p)) p = '/v2/service.html';
+  if (/^\/v2\/(fees|faq|column|about|calculator)\/$/.test(p)) p = '/v2/page.html';
   if (p === '/' || p === '') p = '/index.html';
   else if (p.endsWith('/')) p += 'index.html';
   if (p === '/admin') p = '/admin.html';
@@ -407,7 +408,7 @@ function serveFile(req, res, p) {
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Not found'); }
     const headers = { 'Content-Type': TYPES[ext], 'X-Content-Type-Options': 'nosniff' };
-    headers['Cache-Control'] = ['.html', '.json', '.gs'].includes(ext) ? 'no-cache' : 'public, max-age=86400';
+    headers['Cache-Control'] = ['.html', '.json', '.gs', '.css', '.js'].includes(ext) ? 'no-cache' : 'public, max-age=86400';
     if (rel === 'admin.html') { headers['X-Robots-Tag'] = 'noindex'; headers['X-Frame-Options'] = 'DENY'; }
     res.writeHead(200, headers);
     res.end(data);

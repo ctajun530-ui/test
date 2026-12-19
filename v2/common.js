@@ -12,17 +12,17 @@ const KAKAO = '<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M
 const here = location.pathname;
 
 /* ---------- 머리글 ---------- */
-const navMain = [['/v2/services/', '업무 안내'], ['/v2/calendar/', '세무 일정'], ['/v2/#fees', '보수 안내'], ['/v2/#calc', '세금 계산기'], ['/v2/#column', '칼럼'], ['/v2/#about', '사무소 소개']];
+const navMain = [['/v2/services/', '업무 안내'], ['/v2/fees/', '보수 안내'], ['/v2/calculator/', '세금 계산기'], ['/v2/column/', '세무 칼럼'], ['/v2/about/', '사무소 소개']];
 const megaHtml = T.GROUPS.map(g => `<div><h4>${E(g.name)}</h4>${g.items.map(id => `<a href="${svc(id)}">${E(T.S[id].name)}</a>`).join('')}</div>`).join('');
 const hd = document.createElement('header');
 hd.className = 'hd';
 hd.innerHTML = `<div class="w">
   <a href="/v2/" class="logo"><img src="/images/logo.png" alt="" width="30" height="26">세무사최주은사무소</a>
-  <ul class="gnb">${navMain.map(([h, t], i) => `<li><a href="${h}"${(i === 0 && here.startsWith('/v2/services')) || (i === 1 && here.startsWith('/v2/calendar')) ? ' class="on"' : ''}>${t}</a>${i === 0 ? `<div class="mega">${megaHtml}</div>` : ''}</li>`).join('')}</ul>
+  <ul class="gnb">${navMain.map(([h, t], i) => `<li><a href="${h}"${here.startsWith(h) ? ' class="on"' : ''}>${t}</a>${i === 0 ? `<div class="mega">${megaHtml}</div>` : ''}</li>`).join('')}</ul>
   <div class="hd-r"><a class="hd-tel" data-tel href="tel:0537162005">${TEL}<span data-c="phone"></span></a><a class="btn b-o" href="#consult">상담 신청</a></div>
   <button class="mbtn" type="button" aria-label="메뉴 열기" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
-<nav class="mnav">${T.GROUPS.map(g => `<h4>${E(g.name)}</h4>${g.items.map(id => `<a href="${svc(id)}">${E(T.S[id].name)}</a>`).join('')}`).join('')}<h4>안내</h4>${navMain.slice(1).map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="#consult">상담 신청</a></nav>`;
+<nav class="mnav">${T.GROUPS.map(g => `<h4>${E(g.name)}</h4>${g.items.map(id => `<a href="${svc(id)}">${E(T.S[id].name)}</a>`).join('')}`).join('')}<h4>안내</h4>${navMain.slice(1).map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="/v2/faq/">자주 묻는 질문</a><a href="/v2/calendar/">세무 일정</a><a href="#consult">상담 신청</a></nav>`;
 document.body.prepend(hd);
 const mb = hd.querySelector('.mbtn'), mn = hd.querySelector('.mnav');
 mb.addEventListener('click', () => { const o = mn.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
@@ -34,7 +34,7 @@ if (cons) {
   const preset = cons.dataset.type || '';
   cons.innerHTML = `<div class="w"><div class="cons">
     <div class="cinfo">
-      <h2>상담 신청</h2><p>상황을 남겨 주시면 세무사가 직접 연락드립니다.</p>
+      <h2>${E(cons.dataset.title || '상담 신청')}</h2><p>${E(cons.dataset.desc || '상황을 남겨 주시면 세무사가 직접 연락드립니다.')}</p>
       <dl>
         <div><dt>전화</dt><dd><a data-tel href="tel:0537162005"><span data-c="phone"></span></a></dd></div>
         <div><dt>카카오톡</dt><dd><a data-c="kakao" href="${C.kakao}" target="_blank" rel="noopener">채널로 상담하기 ›</a></dd></div>
@@ -67,7 +67,7 @@ ft.className = 'ft';
 ft.innerHTML = `<div class="w"><div class="top">
   <div><span class="logo"><img src="/images/logo.png" alt="" width="30" height="26">세무사최주은사무소</span><p>감삼역 3번 출구 도보 5분.<br>재산 세금부터 사업자 세무까지 세무사가 직접 상담합니다.</p></div>
   <div class="cols">${T.GROUPS.map(g => `<div><h4>${E(g.name)}</h4>${g.items.map(id => `<a href="${svc(id)}">${E(T.S[id].name)}</a>`).join('')}</div>`).join('')}
-  <div><h4>안내</h4><a href="/v2/services/">업무 안내</a><a href="/v2/calendar/">세무 일정</a><a href="/v2/#fees">보수 안내</a><a href="/v2/#calc">세금 계산기</a><a href="/v2/#faq">자주 묻는 질문</a></div></div>
+  <div><h4>안내</h4><a href="/v2/fees/">보수 안내</a><a href="/v2/calculator/">세금 계산기</a><a href="/v2/column/">세무 칼럼</a><a href="/v2/faq/">자주 묻는 질문</a><a href="/v2/calendar/">세무 일정</a><a href="/v2/about/">사무소 소개</a></div></div>
 </div><div class="bt" id="ftInfo"></div>
 <p style="margin-top:6px">사이트의 세금 정보와 계산 결과는 일반적인 안내이며, 실제 세액과 처리는 사실관계에 따라 달라질 수 있습니다. <a href="/admin" style="opacity:.5;margin-left:6px">관리자</a></p></div>`;
 document.body.append(ft);
@@ -109,7 +109,7 @@ const smsMsg = (t, ok) => { const m = $('smsMsg'); if (!m) return; m.textContent
 function resetVerify() { vtoken = ''; vtel = ''; $('cTel').classList.remove('tel-ok'); $('smsSend').textContent = '인증번호'; }
 if (f) {
   const done = $('cDone'), btn = f.querySelector('.submit');
-  const msg = (t, ok) => { done.textContent = t; done.style.color = ok ? 'var(--b)' : '#dc2626'; done.hidden = false; };
+  const msg = (t, ok) => { done.textContent = t; done.style.color = ok ? 'var(--tx)' : '#dc2626'; done.hidden = false; };
   fetch('/api/config', { cache: 'no-store' }).then(r => r.json()).then(d => { SMS = !!d.sms; $('smsSend').hidden = !SMS; }).catch(() => {});
   $('cTel').addEventListener('input', () => { if (vtoken && digits($('cTel').value) !== vtel) { resetVerify(); smsMsg('번호가 바뀌어 다시 인증이 필요합니다.', false); } });
   const countdown = sec => {
