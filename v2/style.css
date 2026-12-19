@@ -8,7 +8,7 @@
   --tf:#1a8fd6;--tf-d:#1479b8;--tf-t:#ebf5fc;       /* 블루 (로고 파랑과 하늘색 사이) */
   --tx:#14709f;                                      /* 흰 바탕 위 블루 글자 */
   --ink:#1e2329;--sub:#565c64;--muted:#8a9098;--line:#e5e8ec;--soft:#f5f7f9;
-  --kakao:#ffc83a;--kakao-ink:#2a2200;--r:14px;
+  --kakao:#fee500;--kakao-ink:#3a1d1d;--r:14px;
 }
 @font-face{font-family:'SUIT Variable';font-weight:100 900;font-display:swap;src:url('/fonts/SUIT-Variable.woff2') format('woff2-variations'),url('/fonts/SUIT-Variable.woff2') format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -29,7 +29,9 @@ svg.i{width:20px;height:20px;flex-shrink:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:10px;font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
 .b-o{background:var(--o);color:#fff}.b-o:hover{background:var(--o-d)}
 .b-t{background:var(--tf);color:#fff}.b-t:hover{background:var(--tf-d)}
-.b-k{background:var(--kakao);color:var(--kakao-ink)}
+/* 카카오 버튼: 노란 면 대신 흰 버튼 + 노란 말풍선 배지 → 오렌지 옆에서도 차분함 */
+.b-k{background:#fff;color:var(--ink);border-color:var(--line)}.b-k:hover{border-color:var(--ink)}
+.b-k svg.i,.bar .k svg.i{box-sizing:content-box;width:14px;height:14px;padding:4px;border-radius:50%;background:var(--kakao);color:var(--kakao-ink)}
 .b-w{background:#fff;color:var(--ink);border-color:var(--line)}.b-w:hover{border-color:var(--ink)}
 .pill{display:inline-flex;align-items:center;gap:10px;background:var(--soft);border-radius:999px;padding:5px 5px 5px 16px;font-weight:700;font-size:14px;border:0;cursor:pointer}
 .pill .ar{width:26px;height:26px;border-radius:50%;background:var(--tf);color:#fff;display:grid;place-items:center;transition:background .15s,color .15s}
@@ -265,7 +267,7 @@ details.more[open] summary{margin-bottom:18px}
 /* bottom bar */
 .bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
 .bar a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px}
-.bar .t{background:var(--tf-t);color:var(--tx)}.bar .k{background:var(--kakao);color:var(--kakao-ink)}.bar .c{background:var(--o);color:#fff}
+.bar .t{background:var(--tf-t);color:var(--tx)}.bar .k{background:var(--soft);color:var(--ink)}.bar .c{background:var(--o);color:#fff}
 
 /* sub page header */
 .phero{text-align:center;padding:44px 0 56px}
