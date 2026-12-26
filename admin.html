@@ -140,6 +140,7 @@
           <div><label for="h3">셋째 줄</label><input type="text" id="h3" data-k="hero.line3"></div>
         </div>
         <label for="hd">설명 문구</label><textarea id="hd" data-k="hero.desc"></textarea>
+        <label for="hb">사진 옆 작은 배지 (한 줄에 하나)</label><textarea id="hb" data-l="hero.badges"></textarea>
       </div>
       <div class="card">
         <h2>인사말</h2><p class="hint">제목은 줄바꿈이 그대로 반영됩니다. 본문은 빈 줄로 문단을 나눕니다.</p>
@@ -161,7 +162,8 @@
         <h2>세무사 소개</h2><p class="hint">학력·경력·자격은 한 줄에 하나씩 적어주세요.</p>
         <label for="pt">한 줄 소개</label><input type="text" id="pt" data-k="profile.tag">
         <label for="pe">학력</label><textarea id="pe" data-l="profile.education"></textarea>
-        <label for="pc">경력</label><textarea id="pc" data-l="profile.career" style="min-height:200px"></textarea>
+        <label for="ps">경력 숫자 (한 줄에 하나, 예: 4년 | 대구광역시 마을세무사)</label><textarea id="ps" data-l="profile.stats"></textarea>
+        <label for="pc">경력 (‘## 묶음 이름’ 줄로 묶음을 나누고, ‘내용 | 기간’으로 쓰면 기간이 오른쪽에 표시됩니다)</label><textarea id="pc" data-l="profile.career" style="min-height:320px"></textarea>
         <label for="pl">자격</label><textarea id="pl" data-l="profile.license"></textarea>
       </div>
     </section>
