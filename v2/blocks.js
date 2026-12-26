@@ -57,7 +57,7 @@ B.wire = (root = document) => {
     const g = c.greeting || {}, p = c.profile || {};
     root.querySelectorAll('[data-g=title]').forEach(el => { if (g.title) el.textContent = g.title; });
     root.querySelectorAll('[data-g=body]').forEach(el => { if (g.body) el.innerHTML = String(g.body).split(/\n\s*\n/).map(x => `<p>${E(x.trim())}</p>`).join(''); });
-    root.querySelectorAll('[data-g=cv]').forEach(el => { el.innerHTML = [...(p.education || []), ...(p.career || []), ...(p.license || [])].filter(x => !/^\s*#/.test(x)).map(x => `<li>${E(String(x).split('|')[0].trim())}</li>`).join(''); });
+    root.querySelectorAll('[data-g=cv]').forEach(el => { el.innerHTML = [...(p.education || []), ...(p.career || []), ...(p.license || [])].map(x => `<li>${E(x)}</li>`).join(''); });
     drawQA();
   });
 };

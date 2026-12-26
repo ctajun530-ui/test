@@ -93,7 +93,7 @@ function paint() {
 }
 paint();
 let CONTENT = null;
-fetch('/content.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(c => {
+fetch('/v2/content.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(c => {
   if (!c) return;
   CONTENT = c;
   Object.entries(c.contact || {}).forEach(([k, v]) => { if (v) C[k] = v; });
