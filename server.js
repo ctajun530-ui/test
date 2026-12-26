@@ -160,6 +160,55 @@ function json(res, code, obj) {
   res.end(JSON.stringify(obj));
 }
 
+// ---------- 네이버 블로그 칼럼 ----------
+// RSS에는 최근 글만 있으므로, 한 번 읽은 글은 data/blog.json에 남겨 둡니다.
+const BLOG_RSS = process.env.BLOG_RSS || 'https://rss.blog.naver.com/choitax2018.xml';
+const BLOG_FILE = path.join(DATA_DIR, 'blog.json');
+const BLOG_SEED = [];
+let blogSaved = null, blogAt = 0, blogBusy = null;
+function blogLoad() {
+  if (blogSaved) return blogSaved;
+  try { blogSaved = JSON.parse(fs.readFileSync(BLOG_FILE, 'utf8')); } catch { blogSaved = []; }
+  if (!Array.isArray(blogSaved)) blogSaved = [];
+  return blogSaved;
+}
+const xmlText = (x) => String(x || '').replace(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/, '$1')
+  .replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+  .replace(/\s+/g, ' ').trim();
+const tag = (item, name) => { const m = item.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`)); return m ? m[1] : ''; };
+function blogMerge(list) {
+  const seen = new Map();
+  for (const x of [...list, ...BLOG_SEED]) {
+    const key = String(x.u).replace(/^https?:\/\/(m\.)?/, '').replace(/\?.*$/, '').replace(/\/$/, '');
+    if (!seen.has(key)) seen.set(key, x);
+  }
+  return [...seen.values()].sort((a, b) => String(b.dt).localeCompare(String(a.dt))).slice(0, 12);
+}
+async function blogRefresh() {
+  const r = await fetch(BLOG_RSS, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error('rss ' + r.status);
+  const xml = await r.text();
+  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+  const fresh = [];
+  for (const it of items) {
+    const u = xmlText(tag(it, 'link'));
+    if (!/^https:\/\/(m\.)?blog\.naver\.com\/choitax2018\//.test(u)) continue;
+    const d = new Date(xmlText(tag(it, 'pubDate')));
+    const desc = xmlText(tag(it, 'description'));
+    fresh.push({ t: xmlText(tag(it, 'title')).slice(0, 120), d: desc.length > 90 ? desc.slice(0, 90) + '…' : desc,
+      dt: isNaN(d) ? '' : new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10), c: xmlText(tag(it, 'category')).slice(0, 20), u: u.replace(/\?.*$/, '') });
+  }
+  blogSaved = blogMerge([...fresh, ...blogLoad()]);
+  try { fs.writeFileSync(BLOG_FILE, JSON.stringify(blogSaved)); } catch {}
+}
+async function blogPosts() {
+  if (Date.now() - blogAt > 3600e3 && !blogBusy) {
+    blogBusy = blogRefresh().catch(() => {}).finally(() => { blogAt = Date.now(); blogBusy = null; });
+    if (!blogAt) await blogBusy;   // 서버를 켠 뒤 처음 한 번만 기다림
+  }
+  return blogMerge(blogLoad());
+}
+
 // 로그인 시도 제한: 같은 IP에서 15분에 10번까지
 const tries = new Map();
 function tooMany(ip) {
@@ -208,6 +257,10 @@ async function api(req, res, p) {
     tries.delete(ip);
     setSession(req, res, newToken(), SESSION_HOURS * 3600);
     return json(res, 200, { ok: true });
+  }
+  // 세무 칼럼 (누구나): 네이버 블로그 최신 글
+  if (p === '/api/blog' && req.method === 'GET') {
+    return json(res, 200, { ok: true, posts: await blogPosts() });
   }
   // 홈페이지 설정 (누구나): 문자 인증 사용 여부
   if (p === '/api/config' && req.method === 'GET') {

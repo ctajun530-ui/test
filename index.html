@@ -3,170 +3,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>세무사최주은사무소 | 대구 세무사</title>
-<meta name="claude:search" content="대구 세무사최주은사무소의 소개 홈페이지입니다. 인사말, 업무분야, 세무사 경력, 상담절차, 상담문의 양식과 오시는 길로 구성되어 있습니다. 오렌지와 터키 블루를 포인트로 쓴 세무사 사무소 웹사이트입니다.">
-<meta name="description" content="대구 세무사최주은사무소 - 기장대리, 세무조정, 양도·상속·증여세, 세무조사 대응. 사업자 곁에서 함께 고민하는 세무 파트너.">
+<title>세무사최주은사무소 | 대구 달서구 세무사 · 상속 양도 증여 기장</title>
+<meta name="claude:search" content="대구 세무사최주은사무소의 소개 홈페이지입니다. 세무사의 이야기와 경력, 업무, 일하는 방식, 고객 후기, 세무 칼럼, 상담 신청과 오시는 길로 구성되어 있습니다. 오렌지와 터키 블루를 포인트로 쓴 세무사 사무소 웹사이트입니다.">
+<meta name="description" content="대구 달서구 세무사최주은사무소. 국세청 국선대리인·대구가정법원 전문후견감독위원 최주은 세무사가 먼저 듣고 쉽게 풀어 드립니다. 기장·신고, 양도·상속·증여, 세무조사·불복.">
 <link rel="preload" href="/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/images/logo.png">
 <style>
   @font-face{font-family:'SUIT Variable';font-weight:100 900;font-display:swap;src:url('/fonts/SUIT-Variable.woff2') format('woff2-variations'),url('/fonts/SUIT-Variable.woff2') format('woff2')}
-  /* 포인트: 오렌지 #F58227 + 터키 블루 #0CBCBF (모로칸오일 계열) / 나머지: 흰색 · 연회색 · 먹색 */
+  /* 포인트: 오렌지 #F58227 + 터키 블루 #0CBCBF / 나머지: 흰색 · 연회색 · 먹색 */
   :root{
-    --o:#f58227; --o-d:#dd6c12; --o-t:#fef3ea;
-    --tq:#0cbcbf; --tq-d:#0a9a9d; --tq-t:#e8f8f8; --tq-x:#08807f;
-    --ink:#1e2329; --sub:#565c64; --muted:#8a9098; --line:#e5e8ec; --soft:#f6f7f8; --white:#fff;
+    --o:#f58227;--o-d:#dd6c12;--o-t:#fef3ea;
+    --tq:#0cbcbf;--tq-d:#0a9a9d;--tq-t:#e8f8f8;--tq-x:#08807f;
+    --ink:#1e2329;--sub:#565c64;--muted:#8a9098;--line:#e5e8ec;--soft:#f6f7f8;--deep:#17282b;
     --kakao:#ffd66e;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:72px}
   body{font-family:"SUIT Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.7;word-break:keep-all;background:#fff;font-weight:500;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
-  img{max-width:100%;display:block}
+  img{max-width:100%;height:auto;display:block}
   a{color:inherit;text-decoration:none}
   :focus-visible{outline:2px solid var(--o);outline-offset:2px}
   .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  section{padding:110px 0}
+  .kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--tq-x)}
+  .kick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o)}
+  .h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.32;margin-top:14px}
+  .h2 em{font-style:normal;color:var(--tq-d)}
+  .lead{color:var(--sub);font-size:17px;margin-top:14px}
+  .center{text-align:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:12px;font-weight:700;font-size:16px;border:1px solid transparent;transition:background .2s,border-color .2s;cursor:pointer}
+  .btn-o{background:var(--o);color:#fff}.btn-o:hover{background:var(--o-d)}
+  .btn-line{background:#fff;border-color:var(--line);color:var(--ink)}.btn-line:hover{border-color:var(--ink)}
+  .btn-k{background:var(--kakao);color:#3b2a06}
 
   /* header */
   header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;color:var(--ink);letter-spacing:-.02em}
+  .logo{display:flex;align-items:center;gap:9px;font-size:20px;color:var(--ink);letter-spacing:-.02em}
   .logo img{width:30px;height:auto}
   .logo b{font-weight:800}.logo span{color:var(--tq-d)}
-  nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  nav ul{display:flex;gap:28px;list-style:none;align-items:center}
   nav a{font-weight:600;font-size:15px;color:#3d4248;transition:color .2s}
   nav a:hover{color:var(--o)}
   .nav-cta{background:var(--o);color:#fff!important;padding:9px 18px;border-radius:999px}
-  .nav-cta:hover{background:var(--o-d)}
   .menu-btn{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
 
   /* hero */
-  .hero{background:var(--soft);padding:150px 0 90px;overflow:hidden;position:relative}
-  .hero::before{content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:var(--tq-t)}
-  .hero::after{content:"";position:absolute;left:-90px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:var(--o-t)}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:1}
-  .eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--tq-x);margin-bottom:20px}
-  .eyebrow::before{content:"";display:inline-block;width:22px;height:2px;background:var(--o);vertical-align:middle;margin-right:10px}
-  .hero h1{font-size:clamp(34px,4.8vw,54px);line-height:1.28;font-weight:800;letter-spacing:-.04em;margin-bottom:22px}
+  .hero{background:var(--soft);padding:140px 0 90px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:var(--tq-t)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:60px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--tq-x)}
+  .eyebrow::before{content:"";width:24px;height:2px;background:var(--o)}
+  .hero h1{font-size:clamp(36px,5vw,58px);line-height:1.24;font-weight:800;letter-spacing:-.045em;margin:20px 0 24px}
   .hero h1 em{font-style:normal;color:var(--o)}
-  .hero p{font-size:18px;color:var(--sub);margin-bottom:34px;max-width:540px;white-space:pre-line}
+  .hero .desc{border-left:3px solid var(--tq);padding-left:18px;color:var(--sub);font-size:17px;white-space:pre-line;max-width:540px;margin-bottom:34px}
   .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 28px;border-radius:12px;font-weight:700;font-size:16px;transition:background .2s,border-color .2s}
-  .btn-o{background:var(--o);color:#fff}.btn-o:hover{background:var(--o-d)}
-  .btn-line{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-line:hover{border-color:var(--ink)}
-  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
   .badges span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--sub)}
-  .badges span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tq);margin-right:8px;vertical-align:middle}
-  .hero-photo{position:relative;max-width:400px;margin-left:auto;width:100%}
-  .hero-photo::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:24px;background:var(--tq);opacity:.18}
-  .hero-photo img{position:relative;width:100%;border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:top;background:#e9ecef}
+  .hero-photo{position:relative;max-width:420px;width:100%;margin-left:auto}
+  .hero-photo::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:26px;background:var(--tq);opacity:.2}
+  .hero-photo img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:26px;background:#e9ecef}
+  .hero-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;border-radius:0 0 26px 26px;background:linear-gradient(transparent,rgba(23,40,43,.78));color:#fff}
+  .hero-photo .cap b{display:block;font-size:22px;letter-spacing:-.02em}
+  .hero-photo .cap span{font-size:14px;opacity:.85}
+
+  /* story */
+  .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .story-photo{position:relative}
+  .story-photo img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;object-position:top;width:100%}
+  .story-photo::before{content:"";position:absolute;inset:24px 24px -24px -24px;border-radius:22px;background:var(--o-t);z-index:-1}
+  .story-photo blockquote{position:absolute;right:-28px;bottom:36px;max-width:300px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 16px 40px rgba(0,0,0,.1);font-weight:700;line-height:1.55}
+  .story-photo blockquote::before{content:"“";display:block;font-size:40px;line-height:.6;color:var(--o);margin-bottom:8px}
+  .story-text .h2{white-space:pre-line}
+  .story-text .body p{color:var(--sub);font-size:17px;margin-top:16px}
+  .story-text .body p b{color:var(--ink)}
+  .sign{margin-top:26px;color:var(--muted)}
+  .sign b{font-size:22px;color:var(--ink);margin-left:8px}
 
   /* stats */
-  .stats{background:#fff;border-bottom:1px solid var(--line)}
+  .stats{background:var(--deep);color:#fff;padding:0}
   .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-  .stat{padding:34px 18px;border-right:1px solid var(--line);text-align:center}
+  .stat{padding:40px 16px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
   .stat:last-child{border-right:0}
-  .stat b{display:block;font-size:30px;font-weight:800;color:var(--o);letter-spacing:-.03em;line-height:1.2}
-  .stat span{font-size:14px;color:var(--sub)}
-
-  /* sections */
-  section{padding:110px 0}
-  .sec-head{text-align:center;margin-bottom:56px}
-  .sec-head small{display:block;color:var(--tq-x);font-weight:700;letter-spacing:.15em;font-size:13px;margin-bottom:10px}
-  .sec-head h2{font-size:clamp(28px,3.5vw,38px);font-weight:800;letter-spacing:-.035em;color:var(--ink)}
-  .sec-head h2::after{content:"";display:block;width:36px;height:3px;background:var(--o);margin:18px auto 0}
-  .sec-head p{color:var(--sub);margin-top:14px}
-
-  /* greeting */
-  .greet .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
-  .greet-photo{position:relative}
-  .greet-photo img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;object-position:top}
-  .greet-photo::before{content:"";position:absolute;inset:24px -24px -24px 24px;border-radius:20px;background:var(--o-t);z-index:-1}
-  .greet-text small{color:var(--tq-x);font-weight:700;letter-spacing:.15em;font-size:13px}
-  .greet-text h2{font-size:clamp(26px,3vw,34px);font-weight:800;color:var(--ink);line-height:1.42;margin:12px 0 26px;letter-spacing:-.035em}
-  .greet-text p{color:var(--sub);margin-bottom:16px;font-size:17px}
-  .sign{margin-top:30px;font-size:17px;color:var(--muted)}
-  .sign b{font-size:24px;color:var(--ink);margin-left:8px}
-
-  /* services */
-  .services{background:var(--soft)}
-  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .svc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 30px;transition:border-color .25s,transform .25s}
-  .svc:hover{border-color:var(--tq);transform:translateY(-4px)}
-  .svc .ic{width:54px;height:54px;border-radius:14px;background:var(--tq-t);color:var(--tq-d);display:grid;place-items:center;font-size:15px;font-weight:700;margin-bottom:22px}
-  .svc h3{font-size:20px;color:var(--ink);margin-bottom:10px;font-weight:700}
-  .svc p{color:var(--sub);font-size:15px;margin-bottom:14px}
-  .svc ul{list-style:none;font-size:14px;color:var(--sub)}
-  .svc li::before{content:"✓ ";color:var(--tq-d);font-weight:700}
-
-  /* why */
-  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .why{padding:30px 24px;border:1px solid var(--line);border-radius:18px;background:#fff}
-  .why .num{font-size:15px;font-weight:800;color:#fff;background:var(--tq-d);width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
-  .why h3{font-size:19px;color:var(--ink);margin:18px 0 8px;letter-spacing:-.02em}
-  .why p{font-size:15px;color:var(--sub)}
-  .why em{font-style:normal;color:var(--tq-x);font-weight:700}
+  .stat b{display:block;font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--tq)}
+  .stat b small{font-size:.5em;margin-left:2px;color:#fff}
+  .stat span{font-size:14px;opacity:.75}
 
   /* profile */
   .profile{background:var(--soft)}
-  .pf-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:26px;margin-bottom:28px;border-bottom:2px solid var(--ink)}
-  .pf-top h3{font-size:32px;font-weight:800;letter-spacing:-.03em}
-  .pf-top h3 span{font-size:17px;font-weight:600;color:var(--sub);margin-left:10px}
-  .pf-top .tag{color:var(--sub);margin-top:6px}
-  .pf-chips{display:flex;flex-wrap:wrap;gap:8px}
-  .pf-chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-  .pf-chips small{color:var(--muted);margin-right:6px;font-weight:600}
-  .pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .pf-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 18px}
-  .pf-box.now{border:2px solid var(--tq)}
-  .pf-box h4{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;color:var(--ink);padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
-  .pf-box h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--o)}
-  .pf-box.now h4::before{background:var(--tq)}
-  .pf-box ul{list-style:none}
-  .pf-box li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px;border-bottom:1px dashed #eceef1}
-  .pf-box li:last-child{border-bottom:0}
-  .pf-box li time{flex-shrink:0;color:var(--muted);font-size:13px;font-weight:600;padding-top:2px}
+  .pf{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start;margin-top:48px}
+  .pf-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px}
+  .pf-card h3{font-size:30px;font-weight:800;letter-spacing:-.03em}
+  .pf-card h3 span{font-size:16px;font-weight:600;color:var(--sub);margin-left:8px}
+  .pf-card .tag{color:var(--sub);margin:8px 0 22px}
+  .pf-card dl div{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+  .pf-card dt{color:var(--muted);font-weight:600}
+  .pf-card dd{font-weight:600}
+  .keys{list-style:none;display:grid;gap:14px}
+  .keys li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+  .keys .n{width:44px;height:44px;border-radius:12px;background:var(--tq-t);color:var(--tq-x);display:grid;place-items:center;font-weight:800}
+  .keys b{display:block;font-size:18px;letter-spacing:-.02em}
+  .keys p{color:var(--sub);font-size:15px;margin-top:4px}
+  details.more{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px}
+  details.more summary{list-style:none;cursor:pointer;padding:18px 24px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::after{content:"+";font-size:22px;color:var(--tq-d)}
+  details.more[open] summary::after{content:"−"}
+  .all{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 36px;padding:0 24px 22px}
+  .all h4{grid-column:1/-1;font-size:14px;color:var(--tq-x);margin-top:14px}
+  .all li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;color:var(--sub);border-bottom:1px dashed #eceef1}
+  .all li time{flex-shrink:0;color:var(--muted);font-size:13px}
 
-  /* process */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
-  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 24px}
-  .step::before{counter-increment:s;content:"STEP 0" counter(s);font-size:13px;font-weight:800;color:var(--o);letter-spacing:.1em}
-  .step h3{font-size:19px;color:var(--ink);margin:10px 0 6px}
-  .step p{font-size:15px;color:var(--sub)}
+  /* services */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:40px 0 24px}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;color:var(--sub)}
+  .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .svc-grid[hidden]{display:none}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px}
+  .svc .ic{width:52px;height:52px;border-radius:14px;background:var(--tq-t);color:var(--tq-d);display:grid;place-items:center;margin-bottom:18px}
+  .svc h3{font-size:21px;letter-spacing:-.02em}
+  .svc p{color:var(--sub);font-size:15px;margin:6px 0 14px}
+  .svc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+  .svc li{font-size:14px;color:var(--sub);padding:4px 0}
+  .svc li::before{content:"✓";color:var(--tq-d);font-weight:800;margin-right:6px}
+
+  /* why */
+  .why{background:var(--deep);color:#fff}
+  .why .kick{color:var(--tq)}
+  .why .lead{color:rgba(255,255,255,.7)}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+  .wy{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:30px 28px}
+  .wy .num{font-size:40px;font-weight:800;color:rgba(255,255,255,.14);line-height:1}
+  .wy h3{font-size:20px;margin:14px 0 8px;letter-spacing:-.02em}
+  .wy h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--o);margin-right:10px;vertical-align:middle}
+  .wy p{font-size:15px;color:rgba(255,255,255,.72)}
+
+  /* reviews */
+  .rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .rv{background:var(--soft);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column}
+  .rv .st{color:var(--o);letter-spacing:2px}
+  .rv p{margin:14px 0 20px;flex:1}
+  .rv small{color:var(--muted);font-weight:600;border-top:1px solid var(--line);padding-top:14px}
+
+  /* faq */
+  .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+  .qa{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
+  .qa summary{list-style:none;display:flex;gap:12px;align-items:center;padding:18px 22px;cursor:pointer;font-weight:700}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::before{content:"Q";color:var(--tq-d);font-weight:800}
+  .qa summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--muted)}
+  .qa[open]{border-color:var(--tq)}
+  .qa[open] summary::after{content:"−"}
+  .qa .a{padding:0 22px 20px 46px;color:var(--sub)}
+
+  /* column */
+  .column{background:var(--soft)}
+  .col-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .col-head .btn{background:#03c75a;color:#fff}
+  .col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .cc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,border-color .2s}
+  .cc:hover{transform:translateY(-4px);border-color:var(--tq)}
+  .cc .cv{position:relative;background:var(--deep);color:#fff;padding:26px 24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+  .cc .cv::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--tq);opacity:.18}
+  .cc .cv .tg{align-self:flex-start;background:var(--tq);color:#06302f;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+  .cc .cv b{position:relative;font-size:19px;line-height:1.45;letter-spacing:-.02em;margin-top:18px}
+  .cc .bd{padding:18px 24px 20px;display:flex;flex-direction:column;flex:1}
+  .cc .bd p{color:var(--sub);font-size:14px;flex:1}
+  .cc .bd div{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--muted)}
+  .cc .bd div span{color:var(--o);font-weight:700}
 
   /* contact */
+  .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:10px}
+  .card{background:#fff;border-radius:20px;padding:36px;border:1px solid var(--line)}
+  .card h3{font-size:22px;margin-bottom:16px}
+  .card-sub{color:var(--sub);font-size:15px;margin:-8px 0 8px}
+  .card .btn-k{width:100%;margin-bottom:10px}
+  .sec-head{text-align:center;margin-bottom:44px}
+  .sec-head small{display:block;color:var(--tq-x);font-weight:800;letter-spacing:.14em;font-size:13px;margin-bottom:10px}
+  .sec-head h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;letter-spacing:-.04em}
+  .sec-head p{color:var(--sub);margin-top:12px}
   .contact{background:var(--soft)}
-  .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .card{background:#fff;border-radius:20px;padding:40px;border:1px solid var(--line)}
-  .card h3{font-size:22px;color:var(--ink);margin-bottom:22px}
-  .info-row{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .info-row{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
   .info-row:last-child{border-bottom:0}
-  .info-row dt{width:90px;flex-shrink:0;font-weight:700;color:var(--tq-x)}
+  .info-row dt{width:80px;flex-shrink:0;font-weight:700;color:var(--tq-x)}
   .info-row dd{color:#374151}
   form label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px;color:#3d4248}
   form input,form select,form textarea{width:100%;padding:13px 14px;border:1px solid #d6dade;border-radius:10px;font:inherit;font-size:15px}
   form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--tq);border-color:transparent}
   form textarea{min-height:110px;resize:vertical}
-  form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   form button{margin-top:20px;width:100%;border:0;background:var(--o);color:#fff;padding:16px;border-radius:12px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
   form button:hover{background:var(--o-d)}
   .agree{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:14px}
   .agree input{width:auto;accent-color:var(--o)}
-  .map{margin-top:20px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-  .map-view{display:block;position:relative;height:190px;background:#e8f0e3;background-image:linear-gradient(90deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%),linear-gradient(0deg,transparent 44%,#fff 44%,#fff 50%,transparent 50%),linear-gradient(30deg,transparent 70%,#f3f6fb 70%,#f3f6fb 74%,transparent 74%)}
+  .map{margin-top:18px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .map-view{display:block;position:relative;height:180px;background:#e8f0e3;background-image:linear-gradient(90deg,transparent 47%,#fff 47%,#fff 53%,transparent 53%),linear-gradient(0deg,transparent 44%,#fff 44%,#fff 50%,transparent 50%),linear-gradient(30deg,transparent 70%,#f3f6fb 70%,#f3f6fb 74%,transparent 74%)}
   .map-view .pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);background:#03c75a;color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.2)}
   .map-view .pin::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:7px solid transparent;border-top-color:#03c75a;border-bottom:0}
   .map-bar{display:flex;gap:8px;padding:12px;background:#fff;flex-wrap:wrap}
   .map-bar a{flex:1;min-width:130px;text-align:center;padding:11px;border-radius:10px;font-weight:700;font-size:14px}
   .map-bar .nv{background:#03c75a;color:#fff}
   .map-bar .rt{border:1px solid #03c75a;color:#03a94d}
-
-  .nt-list{max-width:860px;margin:0 auto;border-top:2px solid var(--ink)}
-  .nt{border-bottom:1px solid var(--line)}
-  .nt summary{display:flex;gap:18px;align-items:baseline;padding:20px 8px;cursor:pointer;list-style:none;font-weight:600;font-size:17px;color:var(--ink)}
-  .nt summary::-webkit-details-marker{display:none}
-  .nt summary time{flex-shrink:0;font-size:14px;font-weight:500;color:var(--muted);width:92px}
-  .nt summary .pin{flex-shrink:0;font-size:12px;background:var(--o);color:#fff;border-radius:6px;padding:2px 8px}
-  .nt .bd{padding:0 8px 22px 118px;color:var(--sub);white-space:pre-line}
-  @media(max-width:600px){.nt summary{flex-wrap:wrap;gap:6px}.nt .bd{padding-left:8px}}
   .tel-row{display:flex;gap:8px}
   .tel-row input{flex:1;min-width:0}
   form .sms-btn{width:auto;margin-top:0;flex-shrink:0;border:1px solid var(--tq-d);background:var(--tq-t);color:var(--tq-x);border-radius:10px;padding:0 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:46px;white-space:nowrap}
@@ -175,10 +212,18 @@
   .sms-timer{color:#dc2626;font-weight:700;margin-left:6px}
   .sms-msg{font-size:14px;margin-top:8px;font-weight:600}
   .tel-ok{background:var(--tq-t)!important;border-color:var(--tq-d)!important}
+
+  .nt-list{max-width:860px;margin:0 auto;border-top:2px solid var(--ink)}
+  .nt{border-bottom:1px solid var(--line)}
+  .nt summary{display:flex;gap:18px;align-items:baseline;padding:20px 8px;cursor:pointer;list-style:none;font-weight:600;font-size:17px}
+  .nt summary::-webkit-details-marker{display:none}
+  .nt summary time{flex-shrink:0;font-size:14px;font-weight:500;color:var(--muted);width:92px}
+  .nt summary .pin{flex-shrink:0;font-size:12px;background:var(--o);color:#fff;border-radius:6px;padding:2px 8px}
+  .nt .bd{padding:0 8px 22px 118px;color:var(--sub);white-space:pre-line}
+
   footer{background:var(--ink);color:#a3a9b1;padding:50px 0;font-size:14px}
   footer .logo{color:#fff;margin-bottom:14px}
   footer p{line-height:1.9}
-
   .float-call{position:fixed;right:22px;bottom:22px;z-index:40;background:var(--o);color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 10px 24px rgba(245,130,39,.35)}
 
   @media(max-width:960px){
@@ -187,23 +232,25 @@
     nav ul{flex-direction:column;gap:0;padding:10px 24px;align-items:stretch}
     nav li{padding:12px 0;border-bottom:1px solid #f3f4f6}
     .menu-btn{display:block}
-    .hero .wrap,.greet .wrap,.contact .grid{grid-template-columns:1fr}
-    .hero{padding:120px 0 70px}
-    .hero-photo{margin:10px auto 0;max-width:320px}
-    .svc-grid,.pf-grid{grid-template-columns:1fr 1fr}
-    .why-grid,.steps{grid-template-columns:1fr 1fr}
+    .hero .wrap,.story .wrap,.pf,.faq .wrap,.contact .grid{grid-template-columns:1fr}
+    .hero{padding:110px 0 70px}
+    .hero-photo{margin:10px auto 0;max-width:340px}
+    .story-photo{max-width:420px;margin:0 auto}
+    .story-photo blockquote{right:-8px}
+    .why-grid,.rv-grid,.col-grid{grid-template-columns:1fr 1fr}
     .stats .wrap{grid-template-columns:1fr 1fr}
     .stat:nth-child(2){border-right:0}
-    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-    .greet-photo{max-width:420px;margin:0 auto}
+    .stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}
     section{padding:80px 0}
   }
   @media(max-width:600px){
-    .svc-grid,.why-grid,.steps,.pf-grid{grid-template-columns:1fr}
-    form .row{grid-template-columns:1fr}
-    .card{padding:28px 22px}
-    .stat b{font-size:24px}
+    .why-grid,.rv-grid,.col-grid,.svc-grid,.all{grid-template-columns:1fr}
+    .svc ul{grid-template-columns:1fr}
+    .card,.pf-card{padding:26px 22px}
+    .stat b{font-size:28px}
+    .story-photo blockquote{position:relative;right:auto;bottom:auto;margin:-40px 16px 0;max-width:none}
     .hero-photo::before{inset:14px -12px -14px 12px}
+    .nt summary{flex-wrap:wrap;gap:6px}.nt .bd{padding-left:8px}
   }
 </style>
 </head>
@@ -214,12 +261,12 @@
     <a href="#top" class="logo"><img src="images/logo.png" alt="" width="30" height="26"><b>세무사<span>최주은</span>사무소</b></a>
     <nav id="nav">
       <ul>
-        <li><a href="#greeting">인사말</a></li>
-        <li><a href="#services">업무분야</a></li>
+        <li><a href="#story">세무사 이야기</a></li>
         <li><a href="#profile">경력</a></li>
-        <li><a href="#process">상담절차</a></li>
+        <li><a href="#services">업무</a></li>
+        <li><a href="#column">세무 칼럼</a></li>
         <li id="nav-notice" hidden><a href="#notice">공지사항</a></li>
-        <li><a href="#contact" class="nav-cta">상담문의</a></li>
+        <li><a href="#contact" class="nav-cta">상담 신청</a></li>
       </ul>
     </nav>
     <button class="menu-btn" aria-label="메뉴 열기" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
@@ -229,43 +276,66 @@
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="wrap">
-    <div class="hero-text">
-      <span class="eyebrow">대구 달서구 · 세무사최주은사무소</span>
+    <div>
+      <span class="eyebrow">대구 달서구 · 상속 · 양도 · 기장</span>
       <h1 id="c-hero-h">고객의 이야기 속에<br><em>가장 좋은 답이</em><br>있습니다.</h1>
-      <p id="c-hero-d">숫자보다 사람을, 서류보다 상황을 먼저 살피겠습니다.
+      <p class="desc" id="c-hero-d">숫자보다 사람을, 서류보다 상황을 먼저 살피겠습니다.
 무엇을 물어야 할지 막막하실 때에도 차근차근 쉽게 풀어 드리겠습니다.</p>
       <div class="btns">
-        <a href="#contact" class="btn btn-o">상담 신청</a>
-        <a href="#profile" class="btn btn-line">세무사 경력 보기</a>
+        <a href="#contact" class="btn btn-o">상담 신청하기</a>
+        <a href="#services" class="btn btn-line">업무 알아보기</a>
       </div>
       <div class="badges" id="c-badges"><span>국세청 국선대리인</span><span>대구가정법원 전문후견감독위원</span><span>대구 달서구 지방세심의위원</span></div>
     </div>
     <div class="hero-photo">
-      <img src="images/hero-1.jpg" alt="최주은 대표 세무사" width="840" height="1050">
+      <img src="images/profile-3.jpg" alt="최주은 대표 세무사" width="1200" height="1499">
+      <div class="cap"><b>최주은 세무사</b><span>세무사최주은사무소 대표</span></div>
     </div>
   </div>
 </section>
 
-<div class="stats">
-  <div class="wrap" id="c-stats">
-    <div class="stat"><b>4년</b><span>대구광역시 마을세무사</span></div>
-    <div class="stat"><b>4회 위촉</b><span>대구가정법원 전문후견감독위원</span></div>
-    <div class="stat"><b>10곳</b><span>국세청 · 세무서 · 법원 · 지자체 위원 활동</span></div>
-    <div class="stat"><b>4건</b><span>표창 · 감사패 · 공로상</span></div>
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="story-photo">
+      <img src="images/hero-1.jpg" alt="최주은 세무사" width="840" height="1050">
+      <blockquote>무엇을 여쭤야 할지 모르셔도 괜찮습니다. 필요한 질문은 제가 먼저 드리겠습니다.</blockquote>
+    </div>
+    <div class="story-text">
+      <span class="kick">OUR STORY</span>
+      <h2 class="h2" id="c-greet-h">숫자 너머의 사람과 사업,
+상황을 먼저 생각하겠습니다.</h2>
+      <div class="body" id="c-greet-b"></div>
+      <p class="sign">대표 세무사 <b>최주은</b></p>
+    </div>
   </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap" id="c-stats"></div>
 </div>
 
-<!-- GREETING -->
-<section class="greet" id="greeting">
+<!-- PROFILE -->
+<section class="profile" id="profile">
   <div class="wrap">
-    <div class="greet-photo"><img src="images/profile-3.jpg" alt="최주은 세무사 인사"></div>
-    <div class="greet-text">
-      <small>GREETING</small>
-      <h2 id="c-greet-h">숫자 너머의 사람과 사업을<br>먼저 생각하겠습니다.</h2>
-      <div id="c-greet-b"><p>안녕하세요. 세무사최주은사무소 대표 세무사 최주은입니다.</p>
-      <p>세금은 사업을 하는 모든 분들께 피할 수 없는 고민입니다. 복잡한 세법과 매년 바뀌는 제도 속에서 대표님은 본업에만 집중하실 수 있도록, 저희가 꼼꼼하게 살피고 미리 준비하겠습니다.</p>
-      <p>단순히 신고를 대신하는 것을 넘어, 사업의 성장 단계마다 꼭 필요한 절세 방안과 리스크를 먼저 알려드리는 든든한 파트너가 되겠습니다.</p></div>
-      <p class="sign">대표 세무사 <b>최주은</b></p>
+    <span class="kick">PROFILE</span>
+    <h2 class="h2">고객의 일과 맞닿은 경험,<br><em>그 자리에서 배운 것</em>을 상담에 씁니다.</h2>
+    <div class="pf">
+      <div class="pf-card">
+        <h3>최주은<span>대표 세무사</span></h3>
+        <p class="tag" id="c-tag"></p>
+        <dl>
+          <div><dt>학력</dt><dd id="c-edu"></dd></div>
+          <div><dt>자격</dt><dd id="c-lic"></dd></div>
+          <div><dt>강의</dt><dd>계명문화대학교 · 영남이공대학교 출강</dd></div>
+          <div><dt>수상</dt><dd>대구광역시장 감사패 외 3건</dd></div>
+        </dl>
+      </div>
+      <div>
+        <ul class="keys" id="c-keys"></ul>
+        <details class="more"><summary>전체 경력 보기</summary><div class="all" id="c-car"></div></details>
+      </div>
     </div>
   </div>
 </section>
@@ -273,60 +343,54 @@
 <!-- SERVICES -->
 <section class="services" id="services">
   <div class="wrap">
-    <div class="sec-head">
-      <small>SERVICES</small>
-      <h2>업무분야</h2>
-      <p>사업자부터 개인 자산관리까지, 필요한 세무 서비스를 한 곳에서</p>
-    </div>
-    <div class="svc-grid" id="c-svc">
-      <div class="svc"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M8 7.5h8M8 11h8M8 14.5h5"/></svg></div><h3>기장대리</h3><p>매월 장부 작성부터 각종 신고까지 정확하게 관리합니다.</p><ul><li>개인·법인 복식부기 기장</li><li>부가가치세 신고</li><li>원천세·4대보험 관리</li></ul></div>
-      <div class="svc"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg></div><h3>세무조정·신고</h3><p>종합소득세·법인세 신고를 절세 관점에서 검토합니다.</p><ul><li>종합소득세 신고</li><li>법인세 세무조정</li><li>성실신고확인</li></ul></div>
-      <div class="svc"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></div><h3>양도소득세</h3><p>부동산·주식 양도 전 사전 검토로 세 부담을 줄입니다.</p><ul><li>1세대 1주택 비과세 검토</li><li>양도 시기·방법 컨설팅</li><li>양도소득세 신고</li></ul></div>
-      <div class="svc"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20.5a6 6 0 0 1 12 0"/><circle cx="17.2" cy="9.3" r="2.5"/><path d="M15.6 14.6A5 5 0 0 1 21.5 19.6"/></svg></div><h3>상속·증여세</h3><p>가족의 자산 이전을 장기적인 계획으로 설계합니다.</p><ul><li>상속세 신고 및 재산평가</li><li>사전 증여 플랜 설계</li><li>가업승계 상담</li></ul></div>
-      <div class="svc"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 4.6-3.4 8.3-8 9.2C7.4 20.3 4 16.6 4 12V6z"/><path d="m8.6 12.2 2.4 2.4 4.6-5"/></svg></div><h3>세무조사 대응</h3><p>조사 준비부터 마무리까지 납세자 입장에서 대응합니다.</p><ul><li>세무조사 사전 진단</li><li>조사 입회 및 소명</li><li>소명자료 작성</li></ul></div>
-      <div class="svc"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M12 4v3"/><path d="M5 7 2.5 13a2.6 2.6 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.6 2.6 0 0 0 5 0z"/></svg></div><h3>조세불복·경정청구</h3><p>부당하거나 더 낸 세금, 되찾을 방법을 찾아드립니다.</p><ul><li>경정청구(환급)</li><li>이의신청·심사·심판청구</li><li>과세전적부심사</li></ul></div>
-    </div>
+    <span class="kick">SERVICES</span>
+    <h2 class="h2">사업의 세금부터 가족의 재산까지,<br><em>한곳에서 상담하세요.</em></h2>
+    <div class="tabs" role="tablist" id="svcTabs"></div>
+    <div id="c-svc"></div>
   </div>
 </section>
 
 <!-- WHY -->
-<section id="why">
+<section class="why" id="why">
   <div class="wrap">
-    <div class="sec-head">
-      <small>WHY US</small>
-      <h2>세무사최주은사무소가 일하는 방식</h2>
-    </div>
+    <span class="kick">WHY CHOITAX</span>
+    <h2 class="h2">세무사최주은사무소가<br>일하는 방식</h2>
+    <p class="lead">처음 상담부터 신고를 마칠 때까지, 대표 세무사가 직접 챙깁니다.</p>
     <div class="why-grid">
-      <div class="why"><div class="num">01</div><h3>먼저 충분히 듣습니다</h3><p>고객의 상황과 고민을 끝까지 듣는 것에서 상담을 시작합니다. 이야기를 들어야 답이 보입니다.</p></div>
-      <div class="why"><div class="num">02</div><h3>쉬운 말로 풀어 드립니다</h3><p><em>대학 강의</em>와 <em>마을세무사 상담</em>에서 쌓은 경험으로, 어려운 세법을 이해하실 수 있게 설명합니다.</p></div>
-      <div class="why"><div class="num">03</div><h3>납세자의 편에서</h3><p><em>국세청 국선대리인</em>, 전 <em>대구지방국세청 납세자보호위원</em>으로서 납세자의 권리를 먼저 생각합니다.</p></div>
-      <div class="why"><div class="num">04</div><h3>꼼꼼하게 검토합니다</h3><p><em>세무조정 및 성실신고 감리위원</em> 경험을 살려 신고서를 한 번 더 세심하게 살핍니다.</p></div>
+      <div class="wy"><div class="num">01</div><h3>대표 세무사 직접 관리</h3><p>상담, 검토, 최종 신고까지 대표 세무사가 직접 맡습니다. 담당자가 바뀌어 같은 이야기를 반복하실 일이 없습니다.</p></div>
+      <div class="wy"><div class="num">02</div><h3>빠른 소통</h3><p>카카오톡 채널과 전화로 편하게 물어보세요. 기다리지 않으시도록 가능한 한 빨리 답변드립니다.</p></div>
+      <div class="wy"><div class="num">03</div><h3>먼저 여쭙고, 쉽게 설명</h3><p>필요한 질문은 제가 먼저 드립니다. 결론과 이유를 이해하실 수 있는 말로, 서류 하나까지 설명드립니다.</p></div>
+      <div class="wy"><div class="num">04</div><h3>먼저 챙기는 일정과 절세</h3><p>신고 기한과 준비 서류를 미리 안내하고, 받을 수 있는 공제와 감면이 빠지지 않았는지 먼저 확인합니다.</p></div>
+      <div class="wy"><div class="num">05</div><h3>가족의 사정까지 함께</h3><p>상속 · 증여는 세금만의 문제가 아닙니다. 가족의 형편과 앞으로의 계획을 함께 듣고 방향을 정합니다.</p></div>
+      <div class="wy"><div class="num">06</div><h3>보수는 시작 전에</h3><p>일을 시작하기 전에 맡을 범위와 보수를 먼저 말씀드립니다. 나중에 예상하지 못한 비용이 생기지 않게 합니다.</p></div>
     </div>
   </div>
 </section>
 
-<!-- PROFILE -->
-<section class="profile" id="profile">
+<!-- REVIEWS -->
+<section class="reviews" id="reviews" hidden>
   <div class="wrap">
-    <div class="sec-head"><small>PROFILE</small><h2>세무사 경력</h2></div>
-    <div class="pf-top">
-      <div><h3>최주은<span>대표 세무사</span></h3><p class="tag" id="c-tag">“고객의 입장에서 듣고, 쉽게 풀어 드리는 세무사가 되겠습니다.”</p></div>
-      <div class="pf-chips"><span><small>학력</small><b id="c-edu">경북대학교 경제통상학부 졸업</b></span><span><small>자격</small><b id="c-lic">세무사</b></span></div>
-    </div>
-    <div class="pf-grid" id="c-car"></div>
+    <div class="center"><span class="kick">CLIENT REVIEW</span><h2 class="h2">고객님들이 남겨 주신 이야기</h2></div>
+    <div class="rv-grid" id="c-reviews"></div>
   </div>
 </section>
 
-<!-- PROCESS -->
-<section id="process">
+<!-- FAQ -->
+<section class="faq" id="faq">
   <div class="wrap">
-    <div class="sec-head"><small>PROCESS</small><h2>상담 절차</h2><p>처음 오시는 분도 편하게 시작하실 수 있습니다</p></div>
-    <div class="steps">
-      <div class="step"><h3>상담 신청</h3><p>전화 또는 아래 문의 양식으로 편하게 연락 주세요.</p></div>
-      <div class="step"><h3>현황 파악</h3><p>사업 현황과 고민을 듣고 필요한 자료를 안내드립니다.</p></div>
-      <div class="step"><h3>맞춤 제안</h3><p>상황에 맞는 서비스 범위와 수수료를 투명하게 제안합니다.</p></div>
-      <div class="step"><h3>업무 진행</h3><p>담당자가 정해져 처음부터 끝까지 책임지고 관리합니다.</p></div>
+    <div><span class="kick">FAQ</span><h2 class="h2">자주 묻는 질문</h2><p class="lead">궁금한 점을 먼저 확인해 보세요.<br>더 궁금하신 점은 편하게 상담 주세요.</p></div>
+    <div id="c-faq"></div>
+  </div>
+</section>
+
+<!-- COLUMN -->
+<section class="column" id="column">
+  <div class="wrap">
+    <div class="col-head">
+      <div><span class="kick">TAX COLUMN</span><h2 class="h2">최주은 세무사의<br><em>세무 칼럼</em></h2><p class="lead">신고 때마다 준비 서류와 바뀐 내용을 블로그에 정리합니다.</p></div>
+      <a class="btn" href="https://blog.naver.com/choitax2018" target="_blank" rel="noopener">블로그에서 전체 글 보기 →</a>
     </div>
+    <div class="col-grid" id="c-col"></div>
   </div>
 </section>
 
@@ -341,10 +405,11 @@
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="sec-head"><small>CONTACT</small><h2>상담문의 · 오시는 길</h2></div>
+    <div class="sec-head"><small>CONTACT</small><h2>상담 신청 · 오시는 길</h2><p>무엇을 여쭤야 할지 정리되지 않으셔도 괜찮습니다. 지금 상황만 남겨 주세요.</p></div>
     <div class="grid">
       <div class="card">
         <h3>사무소 안내</h3>
+        <a class="btn btn-k" id="c-kakao" href="https://pf.kakao.com/_hbZHT" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .9.1 1.3.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡 채널로 바로 상담</a>
         <dl>
           <div class="info-row"><dt>전화</dt><dd><a id="c-phone" href="tel:053-716-2005">053-716-2005</a></dd></div>
           <div class="info-row"><dt>팩스</dt><dd id="c-fax">053-722-2440</dd></div>
@@ -361,7 +426,7 @@
         </div>
       </div>
       <div class="card">
-        <h3>온라인 상담 신청</h3>
+        <h3>온라인 상담 신청</h3><p class="card-sub">남겨 주시면 대표 세무사가 확인하고 연락드립니다.</p>
         <form id="f">
           <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
           <div>
@@ -381,7 +446,7 @@
             <option>상속·증여세</option><option>세무조사 대응</option><option>조세불복·경정청구</option><option>기타</option>
           </select>
           <label for="msg">문의 내용</label>
-          <textarea id="msg" name="msg" placeholder="상담받고 싶은 내용을 간단히 적어주세요."></textarea>
+          <textarea id="msg" name="msg" placeholder="예) 아버지가 돌아가셨는데 무엇부터 해야 할지 모르겠어요."></textarea>
           <label class="agree"><input type="checkbox" required> 개인정보 수집·이용에 동의합니다.</label>
           <button type="submit">상담 신청하기</button>
           <p id="done" hidden role="status" style="margin-top:14px;font-weight:600;text-align:center"></p>
@@ -393,7 +458,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="logo">세무사최주은사무소</span>
+    <span class="logo"><b>세무사최주은사무소</b></span>
     <p id="c-foot">대표 세무사 최주은 | 이메일 choitax2018@naver.com<br>
     주소 대구광역시 달서구 달구벌대로344길 68, 더영스퀘어 2층 202호 (두류동) | 전화 053-716-2005 | 팩스 053-722-2440</p>
     <p style="margin-top:14px">© 2026 세무사최주은사무소. All rights reserved. <a href="admin.html" style="margin-left:10px;opacity:.5">관리자</a></p>
@@ -408,31 +473,54 @@
   const E=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const BR=t=>E(t).replace(/\n/g,'<br>');
   const $=id=>document.getElementById(id);
-  const li=a=>(a||[]).map(x=>`<li>${E(x)}</li>`).join('');
+  const split=x=>{const[a,...b]=String(x).split('|');return[a.trim(),b.join('|').trim()]};
+  const FAQ=[
+    ['무엇을 물어봐야 할지 모르겠어요.','괜찮습니다. 지금 상황만 말씀해 주시면 필요한 질문은 제가 먼저 드리고, 어떤 신고가 필요한지부터 알려 드립니다.'],
+    ['기장 비용은 어느 정도인가요?','업종과 매출 규모, 직원 수에 따라 달라집니다. 상담 때 범위와 보수를 먼저 안내해 드립니다.'],
+    ['지금 맡긴 세무사무소에서 옮기기 어렵지 않나요?','어렵지 않습니다. 이전에 필요한 자료 요청과 절차는 저희가 안내하고 챙겨 드립니다.'],
+    ['상속이 생겼는데 무엇부터 해야 하나요?','상속세 신고 기한은 돌아가신 달 말일부터 6개월입니다. 재산과 빚을 먼저 확인하고, 가족 상황에 맞는 순서를 함께 정리해 드립니다.'],
+    ['상담은 어떻게 하나요?','전화, 카카오톡 채널, 아래 상담 신청으로 연락 주세요. 사무실 방문 상담은 미리 예약해 주시면 됩니다.'],
+  ];
+  $('c-faq').innerHTML=FAQ.map(([q,a])=>`<details class="qa"><summary>${E(q)}</summary><div class="a">${E(a)}</div></details>`).join('');
+  const GROUPS=[['기장 · 신고',[0,1]],['양도 · 상속 · 증여',[2,3]],['세무조사 · 불복',[4,5]]];
   function render(c){
     const h=c.hero||{},g=c.greeting||{},p=c.profile||{},k=c.contact||{};
     $('c-hero-h').innerHTML=`${E(h.line1)}<br><em>${E(h.line2)}</em><br>${E(h.line3)}`;
     $('c-hero-d').textContent=h.desc||'';
-    $('c-greet-h').innerHTML=BR(g.title);
-    $('c-greet-b').innerHTML=String(g.body||'').split(/\n\s*\n/).map(x=>`<p>${BR(x.trim())}</p>`).join('');
-    $('c-svc').innerHTML=(c.services||[]).map(v=>`<div class="svc"><div class="ic">${(window.iconSvg&&iconSvg(v.ic))||E(v.ic)}</div><h3>${E(v.title)}</h3><p>${E(v.desc)}</p><ul>${li(v.items)}</ul></div>`).join('');
     if(h.badges&&h.badges.length)$('c-badges').innerHTML=h.badges.map(x=>`<span>${E(x)}</span>`).join('');
-    if(p.stats&&p.stats.length)$('c-stats').innerHTML=p.stats.map(x=>{const[a,b]=String(x).split('|');return `<div class="stat"><b>${E((a||'').trim())}</b><span>${E((b||'').trim())}</span></div>`}).join('');
+    $('c-greet-h').textContent=g.title||'';
+    $('c-greet-b').innerHTML=String(g.body||'').split(/\n\s*\n/).map(x=>`<p>${BR(x.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('');
+    $('c-stats').innerHTML=(p.stats||[]).map(x=>{const[a,b]=split(x);const m=a.match(/^([\d.,]+)(.*)$/);return `<div class="stat"><b>${m?E(m[1])+'<small>'+E(m[2])+'</small>':E(a)}</b><span>${E(b)}</span></div>`}).join('');
     $('c-tag').textContent=p.tag||'';
     $('c-edu').textContent=(p.education||[]).join(' · ');$('c-lic').textContent=(p.license||[]).join(' · ');
-    /* 경력: '## 제목' 줄로 묶음을 나누고, '내용 | 기간'은 오른쪽에 기간을 표시 */
-    const groups=[];(p.career||[]).forEach(x=>{x=String(x).trim();if(!x)return;if(x.startsWith('#')){groups.push({t:x.replace(/^#+\s*/,''),i:[]});return}if(!groups.length)groups.push({t:'경력',i:[]});groups[groups.length-1].i.push(x)});
-    $('c-car').innerHTML=groups.map((g,n)=>`<div class="pf-box${n===0&&/현재/.test(g.t)?' now':''}"><h4>${E(g.t)}</h4><ul>${g.i.map(x=>{const[a,b]=x.split('|');return `<li><span>${E(a.trim())}</span>${b?`<time>${E(b.trim())}</time>`:''}</li>`}).join('')}</ul></div>`).join('');
+    $('c-keys').innerHTML=(p.keys||[]).map((x,i)=>{const[a,b]=split(x);return `<li><span class="n">${String(i+1).padStart(2,'0')}</span><div><b>${E(a)}</b>${b?`<p>${E(b)}</p>`:''}</div></li>`}).join('');
+    let html='';(p.career||[]).forEach(x=>{x=String(x).trim();if(!x)return;if(x.startsWith('#')){html+=`<h4>${E(x.replace(/^#+\s*/,''))}</h4>`;return}const[a,b]=split(x);html+=`<li><span>${E(a)}</span>${b?`<time>${E(b)}</time>`:''}</li>`});
+    $('c-car').innerHTML=html;
+    const sv=c.services||[];
+    $('svcTabs').innerHTML=GROUPS.map(([t],i)=>`<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${E(t)}</button>`).join('');
+    $('c-svc').innerHTML=GROUPS.map(([t,ix],i)=>`<div class="svc-grid" data-p="${i}"${i?' hidden':''}>${ix.map(n=>sv[n]).filter(Boolean).map(v=>`<div class="svc"><div class="ic">${(window.iconSvg&&iconSvg(v.ic))||''}</div><h3>${E(v.title)}</h3><p>${E(v.desc)}</p><ul>${(v.items||[]).map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`).join('')}</div>`).join('');
+    const rv=(c.reviews||[]).map(r=>typeof r==='string'?(([t,w])=>({text:t,who:w}))(split(r)):r).filter(r=>r&&r.text);
+    $('reviews').hidden=!rv.length;
+    $('c-reviews').innerHTML=rv.map(r=>`<div class="rv"><span class="st">★★★★★</span><p>${E(r.text)}</p><small>${E(r.who)}</small></div>`).join('');
     const tel='tel:'+String(k.phone||'').replace(/[^0-9+]/g,'');
     $('c-phone').textContent=k.phone||'';$('c-phone').href=tel;$('c-float').href=tel;
     $('c-fax').textContent=k.fax||'';
     $('c-email').textContent=k.email||'';$('c-email').href='mailto:'+(k.email||'');
     $('c-addr').textContent=k.address||'';$('c-hours').innerHTML=BR(k.hours);
+    if(/^https:\/\//.test(k.kakao||''))$('c-kakao').href=k.kakao;
     $('c-foot').innerHTML=`대표 세무사 최주은 | 이메일 ${E(k.email)}<br>주소 ${E(k.address)} | 전화 ${E(k.phone)} | 팩스 ${E(k.fax)}`;
     const ns=(c.notices||[]).slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||String(b.date).localeCompare(String(a.date)));
     $('notice').hidden=!ns.length;$('nav-notice').hidden=!ns.length;
     $('c-notice').innerHTML=ns.map(n=>`<details class="nt"><summary><time>${E(n.date)}</time>${n.pinned?'<span class="pin">중요</span>':''}<span>${E(n.title)}</span></summary><div class="bd">${E(n.body)}</div></details>`).join('');
   }
+  $('svcTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    $('svcTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    document.querySelectorAll('#c-svc .svc-grid').forEach(g=>g.hidden=g.dataset.p!==b.dataset.i)});
+  /* 세무 칼럼: 서버가 네이버 블로그 새 글을 1시간마다 확인해 보내 줍니다 */
+  fetch('/api/blog',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+    const ps=(d.posts||[]).filter(x=>/^https:\/\/(m\.)?blog\.naver\.com\//.test(x.u)).slice(0,6);
+    $('c-col').innerHTML=ps.map(x=>`<a class="cc" href="${E(x.u)}" target="_blank" rel="noopener"><div class="cv">${x.c?`<span class="tg">${E(x.c)}</span>`:'<span></span>'}<b>${E(x.t)}</b></div><div class="bd"><p>${E(x.d)}</p><div><time>${E(x.dt)}</time><span>읽어보기 →</span></div></div></a>`).join('');
+  if(!ps.length)$('c-col').innerHTML='<p class="lead">블로그에서 최근 세무 칼럼을 확인하실 수 있습니다.</p>';}).catch(()=>{});
   let draft=null;
   if(location.hash==='#preview'){try{draft=JSON.parse(localStorage.getItem('choitax-draft'))}catch(e){}}
   if(draft){render(draft);document.body.insertAdjacentHTML('afterbegin','<div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#f59e0b;color:#111;text-align:center;padding:8px;font-weight:700">관리자 미리보기 화면입니다 (아직 저장되지 않은 내용)</div>')}
@@ -487,6 +575,7 @@
     finally{btn.disabled=false;btn.textContent='상담 신청하기'}
   });
   }
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
   document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
 </script>
 </body>
