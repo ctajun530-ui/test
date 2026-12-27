@@ -469,7 +469,7 @@
     $('c-kw').textContent=h.keyword||'';$('c-kw').hidden=!h.keyword;
     $('c-hero-d').textContent=h.desc||'';
     const ttl=t=>{const ls=String(t||'').split('\n');const last=ls.pop();return (ls.length?ls.map(E).join('<br>')+'<br>':'')+`<b>${E(last)}</b>`};
-    {const bl=Array.isArray(g.blocks)?g.blocks:[];$('c-about').innerHTML=bl.map((b,i)=>{const ps=String(b.body||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);if(i===bl.length-1&&g.advisor){if(ps.length)ps[ps.length-1]+=' '+String(g.advisor).trim();else ps.push(String(g.advisor).trim())}return `<div class="ab"><h2>${ttl(b.title)}</h2>${ps.map(x=>`<p>${BR(x)}</p>`).join('')}</div>`}).join('')}
+    {const bl=Array.isArray(g.blocks)?g.blocks:[];$('c-about').innerHTML=bl.map((b,i)=>{const ps=String(b.body||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);if(i===bl.length-1&&g.advisor){if(ps.length)ps[ps.length-1]+='\n'+String(g.advisor).trim();else ps.push(String(g.advisor).trim())}return `<div class="ab"><h2>${ttl(b.title)}</h2>${ps.map(x=>`<p>${BR(x)}</p>`).join('')}</div>`}).join('')}
     if(p.heading){const ls=String(p.heading).split('\n');$('c-pf-h').innerHTML=ls.length>1?`${E(ls[0])}<br><em>${E(ls.slice(1).join(' '))}</em>`:E(ls[0])}
     $('c-quote').textContent=p.quote||'';
     $('c-keys').innerHTML=(p.keys||[]).map(x=>{const[a,b]=split(x);return `<li><b>${E(a)}</b>${b?`<p>${E(b)}</p>`:''}</li>`}).join('');
