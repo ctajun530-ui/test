@@ -419,8 +419,10 @@
           <p id="smsMsg" class="sms-msg" hidden role="status"></p>
           <label for="type">상담 분야</label>
           <select id="type" name="type">
-            <option>기장대리</option><option>종합소득세·법인세 신고</option><option>양도소득세</option>
-            <option>상속·증여세</option><option>세무조사 대응</option><option>조세불복·경정청구</option><option>기타</option>
+            <optgroup label="기장 · 신고"><option>기장대리</option><option>급여 · 4대보험</option><option>법인전환</option></optgroup>
+            <optgroup label="양도 · 상속 · 증여"><option>양도소득세</option><option>상속세</option><option>증여세</option></optgroup>
+            <optgroup label="세무컨설팅"><option>세무조사 대응</option><option>경정청구(환급)</option><option>가업승계</option></optgroup>
+            <option>기타</option>
           </select>
           <label for="msg">문의 내용</label>
           <textarea id="msg" name="msg" placeholder="예) 아버지가 돌아가셨는데 무엇부터 해야 할지 모르겠어요."></textarea>
@@ -476,6 +478,7 @@
     $('c-car').innerHTML=grps.map(gp=>`<div class="grp"><h4>${E(gp.t)}</h4><ul>${gp.i.map(x=>{const[a,b]=split(x);return `<li><span>${E(a)}</span>${b?`<time${/현재/.test(b)?' class="now"':''}>${E(b)}</time>`:''}</li>`}).join('')}</ul></div>`).join('');
     $('c-why').innerHTML=(c.why||[]).map((x,i)=>{const[a,b]=split(x);return `<div class="wy"><div class="num">${String(i+1).padStart(2,'0')}</div><h3>${E(a)}</h3><p>${E(b)}</p></div>`}).join('');
     const sv=c.services||[];
+    if(sv.length){const sel=$('type'),cur=sel.value;sel.innerHTML=GROUPS.map(([t,ix])=>`<optgroup label="${E(t)}">${ix.map(n=>sv[n]).filter(Boolean).map(v=>`<option>${E(v.title)}</option>`).join('')}</optgroup>`).join('')+'<option>기타</option>';if([...sel.options].some(o=>o.value===cur))sel.value=cur}
     $('svcTabs').innerHTML=GROUPS.map(([t],i)=>`<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${E(t)}</button>`).join('');
     $('c-svc').innerHTML=GROUPS.map(([t,ix],i)=>`<div class="svc-grid" data-p="${i}"${i?' hidden':''}>${ix.map(n=>sv[n]).filter(Boolean).map(v=>`<div class="svc"><div class="ic">${(window.iconSvg&&iconSvg(v.ic))||''}</div><h3>${E(v.title)}</h3><p>${E(v.desc)}</p><ul>${(v.items||[]).map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`).join('')}</div>`).join('');
     const rv=(c.reviews||[]).map(r=>typeof r==='string'?(([t,w])=>({text:t,who:w}))(split(r)):r).filter(r=>r&&r.text);
