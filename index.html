@@ -77,13 +77,14 @@
   .ab h2 b{display:inline;font-weight:800;color:var(--tq-x);background:linear-gradient(transparent 82%,rgba(26,143,214,.25) 82%)}
   .ab p{color:var(--sub);font-size:17px;margin-top:20px;max-width:760px}
   .ab p.adv{margin-top:12px}
-  .abg{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:start}
-  .abp{position:relative;margin-top:30px}
+  .abg{display:grid;grid-template-columns:.7fr 1.3fr;gap:64px;align-items:start}
+  .abp{position:relative;margin-top:30px;order:-1}
   .abp img{width:100%;border-radius:22px;aspect-ratio:4/5;object-fit:cover;object-position:top}
-  .abp::before{content:"";position:absolute;inset:20px -20px -20px 20px;border-radius:22px;background:var(--o-t);z-index:-1}
+  .abp::before{content:"";position:absolute;inset:20px 20px -20px -20px;border-radius:22px;background:var(--o-t);z-index:-1}
 
   /* profile */
   .profile{background:var(--soft)}
+  .services{background:var(--soft)}
   .pf{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:start;margin-top:44px}
   .pf-photo{position:relative;border-radius:22px;overflow:hidden;background:#e9ecef}
   .pf-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
@@ -238,7 +239,7 @@
     .hero .wrap,.pf,.faq .wrap,.contact .grid{grid-template-columns:1fr}
     .svc-grid,.all{grid-template-columns:1fr 1fr}
     .pf-photo{max-width:440px}
-    .abg{grid-template-columns:1fr}.abp{max-width:380px;margin:10px auto 0}
+    .abg{grid-template-columns:1fr}.abp{max-width:380px;margin:10px auto 0;order:0}
     .hero{padding:110px 0 70px}
     .hero-photo{margin:10px auto 0;max-width:340px}
     .why-grid,.rv-grid,.col-grid{grid-template-columns:1fr 1fr}
@@ -262,8 +263,8 @@
     <nav id="nav">
       <ul>
         <li><a href="#story">소개</a></li>
-        <li><a href="#profile">경력</a></li>
         <li><a href="#services">업무</a></li>
+        <li><a href="#profile">경력</a></li>
         <li><a href="#column">세무 칼럼</a></li>
         <li id="nav-notice" hidden><a href="#notice">공지사항</a></li>
         <li><a href="#contact" class="nav-cta">상담 신청</a></li>
@@ -302,6 +303,26 @@
   </div>
 </section>
 
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <span class="kick">SERVICES</span>
+    <h2 class="h2">사업의 세금부터 가족의 재산까지,<br><em>한곳에서 상담하세요.</em></h2>
+    <div class="tabs" role="tablist" id="svcTabs"></div>
+    <div id="c-svc"></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <span class="kick">WHY CHOITAX</span>
+    <h2 class="h2">세무사최주은사무소가<br>일하는 방식</h2>
+    <p class="lead">처음 상담부터 신고를 마칠 때까지, 대표 세무사가 직접 챙깁니다.</p>
+    <div class="why-grid" id="c-why"></div>
+  </div>
+</section>
+
 <!-- PROFILE -->
 <section class="profile" id="profile">
   <div class="wrap">
@@ -320,26 +341,6 @@
       </div>
     </div>
     <details class="more"><summary>전체 이력 보기</summary><div class="all" id="c-car"></div></details>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services" id="services">
-  <div class="wrap">
-    <span class="kick">SERVICES</span>
-    <h2 class="h2">사업의 세금부터 가족의 재산까지,<br><em>한곳에서 상담하세요.</em></h2>
-    <div class="tabs" role="tablist" id="svcTabs"></div>
-    <div id="c-svc"></div>
-  </div>
-</section>
-
-<!-- WHY -->
-<section class="why" id="why">
-  <div class="wrap">
-    <span class="kick">WHY CHOITAX</span>
-    <h2 class="h2">세무사최주은사무소가<br>일하는 방식</h2>
-    <p class="lead">처음 상담부터 신고를 마칠 때까지, 대표 세무사가 직접 챙깁니다.</p>
-    <div class="why-grid" id="c-why"></div>
   </div>
 </section>
 
