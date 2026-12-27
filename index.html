@@ -88,10 +88,9 @@
   .pf{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:start;margin-top:44px}
   .pf-photo{position:relative;border-radius:22px;overflow:hidden;background:#e9ecef}
   .pf-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
-  .abp-in{position:relative;border-radius:22px;overflow:hidden}
-  .abp .q{position:absolute;left:0;right:0;bottom:0;margin:0;padding:60px 24px 22px;background:linear-gradient(transparent,rgba(20,32,44,.82));color:#fff;font-weight:700;font-size:16.5px;line-height:1.55}
-  .abp .q:empty{display:none}
-  .abp .q::before{content:"“";display:block;font-size:44px;line-height:.6;color:var(--o);margin-bottom:10px}
+  .pf-photo .q{position:absolute;left:0;right:0;bottom:0;margin:0;padding:70px 30px 28px;background:linear-gradient(transparent,rgba(20,32,44,.82));color:#fff;font-weight:700;font-size:18px;line-height:1.55}
+  .pf-photo .q:empty{display:none}
+  .pf-photo .q::before{content:"“";display:block;font-size:44px;line-height:.6;color:var(--o);margin-bottom:10px}
   .keys{list-style:none}
   .keys li{position:relative;padding:20px 0 20px 22px;border-bottom:1px solid var(--line)}
   .keys li:first-child{padding-top:4px}
@@ -300,7 +299,7 @@
 <section class="about" id="story">
   <div class="wrap">
     <span class="kick">ABOUT</span>
-    <div class="abg"><div id="c-about"></div><div class="abp"><div class="abp-in"><img src="images/hero-1.jpg" alt="최주은 세무사" width="840" height="1050" loading="lazy"><p class="q" id="c-quote"></p></div></div></div>
+    <div class="abg"><div id="c-about"></div><div class="abp"><img src="images/hero-1.jpg" alt="최주은 세무사" width="840" height="1050" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -332,6 +331,7 @@
     <div class="pf">
       <div class="pf-photo">
         <img src="images/profile-3.jpg" alt="최주은 세무사" width="1200" height="1499">
+        <p class="q" id="c-quote"></p>
       </div>
       <div>
         <ul class="keys" id="c-keys"></ul>
