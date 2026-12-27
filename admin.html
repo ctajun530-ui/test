@@ -140,18 +140,21 @@
           <div><label for="h3">셋째 줄</label><input type="text" id="h3" data-k="hero.line3"></div>
         </div>
         <label for="hd">설명 문구</label><textarea id="hd" data-k="hero.desc"></textarea>
-        <label for="hb">사진 옆 작은 배지 (한 줄에 하나)</label><textarea id="hb" data-l="hero.badges"></textarea>
+        <label for="he">맨 위 작은 글씨 (지역 · 업무)</label><input type="text" id="he" data-k="hero.eyebrow">
+        <label for="hk">키워드 (제목 아래 강조 문구)</label><input type="text" id="hk" data-k="hero.keyword">
       </div>
       <div class="card">
         <h2>인사말</h2><p class="hint">제목은 줄바꿈이 그대로 반영됩니다. 본문은 빈 줄로 문단을 나눕니다.</p>
-        <label for="gt">제목</label><textarea id="gt" data-k="greeting.title" style="min-height:70px"></textarea>
-        <label for="gb">본문</label><textarea id="gb" data-k="greeting.body" style="min-height:220px"></textarea>
+        <label for="gt">소개 1 제목 (마지막 줄이 밑줄 강조)</label><textarea id="gt" data-k="greeting.blocks.0.title" style="min-height:70px"></textarea>
+        <label for="gb">소개 1 본문 (빈 줄로 문단 나눔)</label><textarea id="gb" data-k="greeting.blocks.0.body" style="min-height:180px"></textarea>
+        <label for="gt2">소개 2 제목</label><textarea id="gt2" data-k="greeting.blocks.1.title" style="min-height:70px"></textarea>
+        <label for="gb2">소개 2 본문</label><textarea id="gb2" data-k="greeting.blocks.1.body" style="min-height:120px"></textarea>
       </div>
     </section>
 
     <section class="panel" data-t="업무분야">
       <div class="card">
-        <div class="row-h"><div><h2>업무분야</h2><p class="hint">카드 순서대로 홈페이지에 보입니다. 세부 항목은 한 줄에 하나씩 적어주세요.</p></div>
+        <div class="row-h"><div><h2>업무분야</h2><p class="hint">1~3번은 ‘기장 · 신고’, 4~6번은 ‘양도 · 상속 · 증여’, 7~9번은 ‘세무컨설팅’ 탭에 보입니다. 세부 항목은 한 줄에 하나씩 적어주세요.</p></div>
         <button class="btn b-main" type="button" id="addSvc">+ 업무 추가</button></div>
         <div id="svcs"></div>
       </div>
@@ -160,13 +163,14 @@
     <section class="panel" data-t="세무사 소개">
       <div class="card">
         <h2>세무사 소개</h2><p class="hint">학력·경력·자격은 한 줄에 하나씩 적어주세요.</p>
-        <label for="pt">한 줄 소개</label><input type="text" id="pt" data-k="profile.tag">
-        <label for="pe">학력</label><textarea id="pe" data-l="profile.education"></textarea>
+        <label for="ph">경력 칸 제목 (둘째 줄이 강조)</label><textarea id="ph" data-k="profile.heading" style="min-height:70px"></textarea>
+        <label for="pq">사진 위 문구</label><input type="text" id="pq" data-k="profile.quote">
+        <label for="pa">고문 안내 (비우면 숨김)</label><input type="text" id="pa" data-k="profile.advisor">
         <label for="pk">고객에게 보여 줄 대표 경력 (한 줄에 하나, ‘경력 이름 | 고객에게 어떤 도움이 되는지’)</label><textarea id="pk" data-l="profile.keys" style="min-height:200px"></textarea>
         <label for="rv">고객 후기 (한 줄에 하나, ‘후기 내용 | 김○○ 님 · 음식점 운영’) — 실제 고객이 남긴 후기만, 동의를 받고 넣어 주세요. 비워 두면 후기 칸이 보이지 않습니다.</label><textarea id="rv" data-l="reviews" style="min-height:140px"></textarea>
-        <label for="ps">경력 숫자 (한 줄에 하나, 예: 4년 | 대구광역시 마을세무사)</label><textarea id="ps" data-l="profile.stats"></textarea>
-        <label for="pc">전체 경력 — ‘전체 경력 보기’를 누르면 펼쳐집니다 (‘## 묶음 이름’ 줄로 묶음을 나누고, ‘내용 | 기간’으로 쓰면 기간이 오른쪽에 표시됩니다)</label><textarea id="pc" data-l="profile.career" style="min-height:320px"></textarea>
-        <label for="pl">자격</label><textarea id="pl" data-l="profile.license"></textarea>
+        <label for="pw">일하는 방식 6가지 (한 줄에 하나, ‘제목 | 설명’)</label><textarea id="pw" data-l="why" style="min-height:180px"></textarea>
+        <label for="pc">전체 경력 — ‘전체 이력 보기’를 누르면 펼쳐집니다 (‘## 묶음 이름’ 줄로 묶음을 나누고, ‘내용 | 기간’으로 쓰면 기간이 오른쪽에 표시됩니다)</label><textarea id="pc" data-l="profile.career" style="min-height:320px"></textarea>
+
       </div>
     </section>
 
