@@ -76,6 +76,9 @@
   .ab h2{font-size:clamp(26px,3.2vw,38px);font-weight:500;letter-spacing:-.04em;line-height:1.38}
   .ab h2 b{display:inline;font-weight:800;color:var(--tq-x);background:linear-gradient(transparent 82%,rgba(12,188,191,.35) 82%)}
   .ab p{color:var(--sub);font-size:17px;margin-top:20px;max-width:760px}
+  .adv{display:flex;gap:16px;align-items:center;max-width:760px;margin-top:28px;background:var(--soft);border-radius:14px;padding:18px 22px}
+  .adv span{flex-shrink:0;background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px}
+  .adv p{color:#3d4248;font-size:15.5px;font-weight:600}
 
   /* profile */
   .profile{background:var(--soft)}
@@ -289,7 +292,7 @@
 <!-- ABOUT -->
 <section class="about" id="story">
   <div class="wrap">
-    <span class="kick">OUR PROMISE</span>
+    <span class="kick">ABOUT</span>
     <div id="c-about"></div>
   </div>
 </section>
@@ -459,7 +462,7 @@
     $('c-kw').textContent=h.keyword||'';$('c-kw').hidden=!h.keyword;
     $('c-hero-d').textContent=h.desc||'';
     const ttl=t=>{const ls=String(t||'').split('\n');const last=ls.pop();return (ls.length?ls.map(E).join('<br>')+'<br>':'')+`<b>${E(last)}</b>`};
-    $('c-about').innerHTML=(Array.isArray(g.blocks)?g.blocks:[]).map(b=>`<div class="ab"><h2>${ttl(b.title)}</h2>${String(b.body||'').split(/\n\s*\n/).map(x=>`<p>${BR(x.trim())}</p>`).join('')}</div>`).join('');
+    $('c-about').innerHTML=(Array.isArray(g.blocks)?g.blocks:[]).map(b=>`<div class="ab"><h2>${ttl(b.title)}</h2>${String(b.body||'').split(/\n\s*\n/).map(x=>`<p>${BR(x.trim())}</p>`).join('')}</div>`).join('')+(g.advisor?`<div class="adv"><span>고문</span><p>${E(g.advisor)}</p></div>`:'');
     if(p.heading){const ls=String(p.heading).split('\n');$('c-pf-h').innerHTML=ls.length>1?`${E(ls[0])}<br><em>${E(ls.slice(1).join(' '))}</em>`:E(ls[0])}
     $('c-quote').textContent=p.quote||'';
     $('c-keys').innerHTML=(p.keys||[]).map(x=>{const[a,b]=split(x);return `<li><b>${E(a)}</b>${b?`<p>${E(b)}</p>`:''}</li>`}).join('');
