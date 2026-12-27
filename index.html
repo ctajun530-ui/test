@@ -10,11 +10,11 @@
 <link rel="icon" href="/images/logo.png">
 <style>
   @font-face{font-family:'SUIT Variable';font-weight:100 900;font-display:swap;src:url('/fonts/SUIT-Variable.woff2') format('woff2-variations'),url('/fonts/SUIT-Variable.woff2') format('woff2')}
-  /* 포인트: 오렌지 #F58227 + 터키 블루 #0CBCBF / 나머지: 흰색 · 연회색 · 먹색 */
+  /* 포인트: 오렌지 #F58227 + 블루 #1A8FD6 / 나머지: 흰색 · 연회색 · 먹색 */
   :root{
     --o:#f58227;--o-d:#dd6c12;--o-t:#fef3ea;
-    --tq:#0cbcbf;--tq-d:#0a9a9d;--tq-t:#e8f8f8;--tq-x:#08807f;
-    --ink:#1e2329;--sub:#565c64;--muted:#8a9098;--line:#e5e8ec;--soft:#f6f7f8;--deep:#17282b;
+    --tq:#1a8fd6;--tq-d:#1479b8;--tq-t:#ebf5fc;--tq-x:#14709f;
+    --ink:#1e2329;--sub:#565c64;--muted:#8a9098;--line:#e5e8ec;--soft:#f6f7f8;--deep:#14202c;
     --kakao:#ffd66e;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -62,10 +62,10 @@
   .btns{display:flex;gap:12px;flex-wrap:wrap}
   .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
   .badges span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--sub)}
-  .hero-photo{position:relative;max-width:420px;width:100%;margin-left:auto}
-  .hero-photo::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:26px;background:var(--tq);opacity:.2}
-  .hero-photo img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:26px;background:#e9ecef}
-  .hero-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;border-radius:0 0 26px 26px;background:linear-gradient(transparent,rgba(23,40,43,.78));color:#fff}
+  .hero-photo{position:relative;max-width:400px;width:100%;margin-left:auto}
+  .hero-photo::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:999px 999px 26px 26px;background:var(--tq);opacity:.25}
+  .hero-photo img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:999px 999px 26px 26px;background:#e9ecef}
+  .hero-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;border-radius:0 0 26px 26px;background:linear-gradient(transparent,rgba(20,32,44,.78));color:#fff}
   .hero-photo .cap b{display:block;font-size:22px;letter-spacing:-.02em}
   .hero-photo .cap span{font-size:14px;opacity:.85}
 
@@ -74,18 +74,20 @@
   .ab{max-width:860px;margin-top:20px}
   .ab+.ab{margin-top:64px}
   .ab h2{font-size:clamp(26px,3.2vw,38px);font-weight:500;letter-spacing:-.04em;line-height:1.38}
-  .ab h2 b{display:inline;font-weight:800;color:var(--tq-x);background:linear-gradient(transparent 82%,rgba(12,188,191,.35) 82%)}
+  .ab h2 b{display:inline;font-weight:800;color:var(--tq-x);background:linear-gradient(transparent 82%,rgba(26,143,214,.25) 82%)}
   .ab p{color:var(--sub);font-size:17px;margin-top:20px;max-width:760px}
-  .adv{display:flex;gap:16px;align-items:center;max-width:760px;margin-top:28px;background:var(--soft);border-radius:14px;padding:18px 22px}
-  .adv span{flex-shrink:0;background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px}
-  .adv p{color:#3d4248;font-size:15.5px;font-weight:600}
+  .ab p.adv{margin-top:12px}
+  .abg{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:start}
+  .abp{position:relative;margin-top:30px}
+  .abp img{width:100%;border-radius:22px;aspect-ratio:4/5;object-fit:cover;object-position:top}
+  .abp::before{content:"";position:absolute;inset:20px -20px -20px 20px;border-radius:22px;background:var(--o-t);z-index:-1}
 
   /* profile */
   .profile{background:var(--soft)}
   .pf{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:start;margin-top:44px}
   .pf-photo{position:relative;border-radius:22px;overflow:hidden;background:#e9ecef}
   .pf-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
-  .pf-photo .q{position:absolute;left:0;right:0;bottom:0;padding:70px 30px 28px;background:linear-gradient(transparent,rgba(23,40,43,.82));color:#fff;font-weight:700;font-size:18px;line-height:1.55}
+  .pf-photo .q{position:absolute;left:0;right:0;bottom:0;padding:70px 30px 28px;background:linear-gradient(transparent,rgba(20,32,44,.82));color:#fff;font-weight:700;font-size:18px;line-height:1.55}
   .pf-photo .q::before{content:"“";display:block;font-size:44px;line-height:.6;color:var(--o);margin-bottom:10px}
   .pf-photo .nm{position:absolute;right:24px;top:22px;color:#fff;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.25)}
   .keys{list-style:none}
@@ -163,7 +165,7 @@
   .cc:hover{transform:translateY(-4px);border-color:var(--tq)}
   .cc .cv{position:relative;background:var(--deep);color:#fff;padding:26px 24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
   .cc .cv::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--tq);opacity:.18}
-  .cc .cv .tg{align-self:flex-start;background:var(--tq);color:#06302f;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+  .cc .cv .tg{align-self:flex-start;background:var(--tq);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
   .cc .cv b{position:relative;font-size:19px;line-height:1.45;letter-spacing:-.02em;margin-top:18px}
   .cc .bd{padding:18px 24px 20px;display:flex;flex-direction:column;flex:1}
   .cc .bd p{color:var(--sub);font-size:14px;flex:1}
@@ -234,6 +236,7 @@
     .hero .wrap,.pf,.faq .wrap,.contact .grid{grid-template-columns:1fr}
     .svc-grid,.all{grid-template-columns:1fr 1fr}
     .pf-photo{max-width:440px}
+    .abg{grid-template-columns:1fr}.abp{max-width:380px;margin:10px auto 0}
     .hero{padding:110px 0 70px}
     .hero-photo{margin:10px auto 0;max-width:340px}
     .why-grid,.rv-grid,.col-grid{grid-template-columns:1fr 1fr}
@@ -283,7 +286,7 @@
       </div>
     </div>
     <div class="hero-photo">
-      <img src="images/profile-3.jpg" alt="최주은 대표 세무사" width="1200" height="1499">
+      <img src="images/profile-2.jpg" alt="최주은 대표 세무사" width="1200" height="1499">
       <div class="cap"><b>최주은 세무사</b><span>세무사최주은사무소 대표</span></div>
     </div>
   </div>
@@ -293,7 +296,7 @@
 <section class="about" id="story">
   <div class="wrap">
     <span class="kick">ABOUT</span>
-    <div id="c-about"></div>
+    <div class="abg"><div id="c-about"></div><div class="abp"><img src="images/hero-1.jpg" alt="최주은 세무사" width="840" height="1050" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -304,7 +307,7 @@
     <h2 class="h2" id="c-pf-h">10년의 실무,<br><em>최주은 세무사만의 경험</em></h2>
     <div class="pf">
       <div class="pf-photo">
-        <img src="images/hero-1.jpg" alt="최주은 세무사" width="840" height="1050">
+        <img src="images/profile-3.jpg" alt="최주은 세무사" width="1200" height="1499">
         <span class="nm">최주은 세무사</span>
         <p class="q" id="c-quote"></p>
       </div>
@@ -462,7 +465,7 @@
     $('c-kw').textContent=h.keyword||'';$('c-kw').hidden=!h.keyword;
     $('c-hero-d').textContent=h.desc||'';
     const ttl=t=>{const ls=String(t||'').split('\n');const last=ls.pop();return (ls.length?ls.map(E).join('<br>')+'<br>':'')+`<b>${E(last)}</b>`};
-    $('c-about').innerHTML=(Array.isArray(g.blocks)?g.blocks:[]).map(b=>`<div class="ab"><h2>${ttl(b.title)}</h2>${String(b.body||'').split(/\n\s*\n/).map(x=>`<p>${BR(x.trim())}</p>`).join('')}</div>`).join('')+(g.advisor?`<div class="adv"><span>고문</span><p>${E(g.advisor)}</p></div>`:'');
+    {const bl=Array.isArray(g.blocks)?g.blocks:[];$('c-about').innerHTML=bl.map((b,i)=>`<div class="ab"><h2>${ttl(b.title)}</h2>${String(b.body||'').split(/\n\s*\n/).map(x=>`<p>${BR(x.trim())}</p>`).join('')}${i===bl.length-1&&g.advisor?`<p class="adv">${E(g.advisor)}</p>`:''}</div>`).join('')}
     if(p.heading){const ls=String(p.heading).split('\n');$('c-pf-h').innerHTML=ls.length>1?`${E(ls[0])}<br><em>${E(ls.slice(1).join(' '))}</em>`:E(ls[0])}
     $('c-quote').textContent=p.quote||'';
     $('c-keys').innerHTML=(p.keys||[]).map(x=>{const[a,b]=split(x);return `<li><b>${E(a)}</b>${b?`<p>${E(b)}</p>`:''}</li>`}).join('');
