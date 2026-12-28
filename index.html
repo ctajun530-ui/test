@@ -187,6 +187,10 @@
   .sec-head p{color:var(--sub);margin-top:12px}
   .contact{background:var(--soft)}
   .promo{display:flex;gap:16px;align-items:center;max-width:860px;margin:-14px auto 34px;background:#fff;border:1px solid var(--o);border-radius:16px;padding:20px 24px}
+  .promo>div{flex:1}
+  .nv-book{flex-shrink:0;background:var(--nv);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:12px 20px;text-decoration:none;white-space:nowrap}
+  .nv-book:hover{background:var(--nv-d)}
+  .nv-book[hidden]{display:none}
   .promo .gift{font-size:30px}.promo b{color:var(--o-d);font-size:18px}.promo p{color:var(--sub);font-size:15px}
   .info-row{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
   .info-row:last-child{border-bottom:0}
@@ -246,6 +250,7 @@
     section{padding:80px 0}
   }
   @media(max-width:600px){
+    .promo{flex-wrap:wrap}.nv-book{width:100%;text-align:center}
     .hero .desc{white-space:normal}
     .eb-sep{display:block;height:0;overflow:hidden}
     .why-grid,.rv-grid,.col-grid,.svc-grid,.all{grid-template-columns:1fr}
@@ -383,7 +388,7 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="sec-head"><small>CONTACT</small><h2>상담 신청 · 오시는 길</h2><p>무엇을 여쭤야 할지 정리되지 않으셔도 괜찮습니다. 지금 상황만 남겨 주세요.</p></div>
-    <div class="promo"><span class="gift" aria-hidden="true">🎁</span><div><b>네이버 예약 시 첫 달 기장료 무료</b><p>네이버 예약으로 기장 상담을 신청하고 계약하시면 첫 달 기장료를 받지 않습니다.</p></div></div>
+    <div class="promo"><span class="gift" aria-hidden="true">🎁</span><div><b>네이버 예약 시 첫 달 기장료 무료</b><p>네이버 예약으로 기장 상담을 신청하고 계약하시면 첫 달 기장료를 받지 않습니다.</p></div><a class="nv-book" id="c-booking" href="#" target="_blank" rel="noopener" hidden>네이버 예약하기</a></div>
     <div class="grid">
       <div class="card">
         <h3>사무소 안내</h3>
@@ -492,6 +497,7 @@
     $('c-email').textContent=k.email||'';$('c-email').href='mailto:'+(k.email||'');
     $('c-addr').textContent=k.address||'';$('c-hours').innerHTML=BR(k.hours);
     if(/^https:\/\//.test(k.kakao||''))$('c-kakao').href=k.kakao;
+    {const bk=$('c-booking');if(/^https:\/\/((m\.)?booking\.naver\.com|naver\.me)\//.test(k.booking||'')){bk.href=k.booking;bk.hidden=false}else bk.hidden=true}
     $('c-foot').innerHTML=`대표 세무사 최주은 | 이메일 ${E(k.email)}<br>주소 ${E(k.address)} | 전화 ${E(k.phone)} | 팩스 ${E(k.fax)}`;
     const ns=(c.notices||[]).slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||String(b.date).localeCompare(String(a.date)));
     $('notice').hidden=!ns.length;$('nav-notice').hidden=!ns.length;
