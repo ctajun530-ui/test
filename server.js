@@ -202,7 +202,7 @@ async function blogRefresh() {
   try { fs.writeFileSync(BLOG_FILE, JSON.stringify(blogSaved)); } catch {}
 }
 async function blogPosts() {
-  if (Date.now() - blogAt > 3600e3 && !blogBusy) {
+  if (Date.now() - blogAt > 900e3 && !blogBusy) {
     blogBusy = blogRefresh().catch(() => {}).finally(() => { blogAt = Date.now(); blogBusy = null; });
     if (!blogAt) await blogBusy;   // 서버를 켠 뒤 처음 한 번만 기다림
   }
