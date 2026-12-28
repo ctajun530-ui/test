@@ -51,7 +51,7 @@
   /* hero */
   .hero{background:var(--soft);padding:140px 0 90px;position:relative;overflow:hidden}
   .hero::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:var(--tq-t)}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:60px;align-items:center}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--tq-x)}
   .eyebrow::before{content:"";width:24px;height:2px;background:var(--o)}
   .hero h1{font-size:clamp(36px,5vw,58px);line-height:1.24;font-weight:800;letter-spacing:-.045em;margin:20px 0 24px}
@@ -62,7 +62,8 @@
   .btns{display:flex;gap:12px;flex-wrap:wrap}
   .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
   .badges span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--sub)}
-  .hero-photo{position:relative;max-width:400px;width:100%;margin-left:auto}
+  .eb-sep{font-style:normal}
+  .hero-photo{position:relative;max-width:500px;width:100%;margin-left:auto}
   .hero-photo::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:999px 999px 26px 26px;background:var(--tq);opacity:.25}
   .hero-photo img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:999px 999px 26px 26px;background:#e9ecef}
   .hero-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;border-radius:0 0 26px 26px;background:linear-gradient(transparent,rgba(20,32,44,.78));color:#fff}
@@ -240,12 +241,13 @@
     .pf-photo{max-width:440px}
     .abg{grid-template-columns:1fr}.abp{max-width:380px;margin:10px auto 0;order:0}
     .hero{padding:110px 0 70px}
-    .hero-photo{margin:10px auto 0;max-width:340px}
+    .hero-photo{margin:10px auto 0;max-width:380px}
     .why-grid,.rv-grid,.col-grid{grid-template-columns:1fr 1fr}
     section{padding:80px 0}
   }
   @media(max-width:600px){
     .hero .desc{white-space:normal}
+    .eb-sep{display:block;height:0;overflow:hidden}
     .why-grid,.rv-grid,.col-grid,.svc-grid,.all{grid-template-columns:1fr}
     .svc ul{grid-template-columns:1fr}
     .card,.pf-card{padding:26px 22px}
@@ -277,7 +279,7 @@
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow" id="c-eyebrow">대구 세무사 · 달서구 | 기장 · 양도 · 상속 · 증여 · 가업승계</span>
+      <span class="eyebrow" id="c-eyebrow"><span>TAX PARTNER<i class="eb-sep"> | </i>기장 · 양도 · 상속 · 증여 · 가업승계</span></span>
       <h1 id="c-hero-h">사업의 모든 순간,<br><em>믿을 수 있는</em><br>세무 파트너</h1>
       <p class="kw" id="c-kw">듣는 만큼 보입니다</p>
       <p class="desc" id="c-hero-d">결정이 필요한 순간마다 대표님의 이야기를 먼저 듣고,
@@ -288,7 +290,7 @@
       </div>
     </div>
     <div class="hero-photo">
-      <img src="images/profile-2.jpg" alt="최주은 대표 세무사" width="1200" height="1499">
+      <img src="images/hero-main.jpg" alt="최주은 대표 세무사" width="1000" height="1250">
       <div class="cap"><b>최주은 세무사</b><span>세무사최주은사무소 대표</span></div>
     </div>
   </div>
@@ -464,7 +466,7 @@
   const GROUPS=[['기장 · 신고',[0,1,2]],['양도 · 상속 · 증여',[3,4,5]],['세무컨설팅',[6,7,8]]];
   function render(c){
     const h=c.hero||{},g=c.greeting||{},p=c.profile||{},k=c.contact||{};
-    if(h.eyebrow)$('c-eyebrow').textContent=h.eyebrow;
+    if(h.eyebrow)$('c-eyebrow').innerHTML=String(h.eyebrow).split(/\s*\|\s*/).map(E).join('<i class="eb-sep"> | </i>').replace(/^/,'<span>')+'</span>';
     $('c-hero-h').innerHTML=`${E(h.line1)}<br><em>${E(h.line2)}</em><br>${E(h.line3)}`;
     $('c-kw').textContent=h.keyword||'';$('c-kw').hidden=!h.keyword;
     $('c-hero-d').textContent=h.desc||'';
